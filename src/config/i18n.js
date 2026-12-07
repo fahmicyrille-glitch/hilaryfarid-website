@@ -51,6 +51,12 @@ function canonicalUrl(pathname) {
   return pathname === "/" ? SITE_URL : `${SITE_URL}${pathname}`;
 }
 
+// Pages volontairement non reliées au reste du site (accessibles seulement par leur URL) :
+// on n'y ajoute PAS de canonical, pour qu'elles restent strictement identiques à leur version d'origine.
+const NO_CANONICAL = new Set(["/visio", "/en/visio"]);
+const withCanonical = (pathname) =>
+  NO_CANONICAL.has(pathname) ? {} : { canonical: canonicalUrl(pathname) };
+
 /**
  * Construit l'objet `alternates` des metadata Next.js d'une page FR : canonical vers SA PROPRE URL
  * + hreflang si un équivalent EN existe.
@@ -59,9 +65,9 @@ function canonicalUrl(pathname) {
  */
 export function hreflangFor(pathnameFr) {
   const en = FR_TO_EN[pathnameFr];
-  if (!en) return { canonical: canonicalUrl(pathnameFr) };
+  if (!en) return withCanonical(pathnameFr);
   return {
-    canonical: canonicalUrl(pathnameFr),
+    ...withCanonical(pathnameFr),
     languages: {
       "fr-FR": `${SITE_URL}${pathnameFr}`,
       "en-US": `${SITE_URL}${en}`,
@@ -73,9 +79,9 @@ export function hreflangFor(pathnameFr) {
 /** Idem pour une page EN : canonical vers SA PROPRE URL EN. */
 export function hreflangForEn(pathnameEn) {
   const fr = EN_TO_FR[pathnameEn];
-  if (!fr) return { canonical: canonicalUrl(pathnameEn) };
+  if (!fr) return withCanonical(pathnameEn);
   return {
-    canonical: canonicalUrl(pathnameEn),
+    ...withCanonical(pathnameEn),
     languages: {
       "fr-FR": `${SITE_URL}${fr}`,
       "en-US": `${SITE_URL}${pathnameEn}`,
