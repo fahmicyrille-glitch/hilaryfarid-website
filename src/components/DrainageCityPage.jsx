@@ -245,8 +245,9 @@ export default function DrainageCityPage({ c }) {
     <main className="relative">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
 
-      {/* ========= HERO ========= */}
-      <FadeIn>
+      {/* ========= HERO =========
+          Volontairement SANS FadeIn/.reveal : le H1, la photo et le CTA doivent être
+          visibles dès le premier rendu (sinon opacity 0 jusqu'à l'IntersectionObserver → LCP dégradé). */}
         <section className="bg-offwhite py-16 px-6">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
             <div>
@@ -282,7 +283,6 @@ export default function DrainageCityPage({ c }) {
             </div>
           </div>
         </section>
-      </FadeIn>
 
       <div className="bg-offwhite pb-16 px-4 md:px-6">
         <div className="max-w-5xl mx-auto space-y-12">
