@@ -284,7 +284,7 @@ export default function SevresEnPage() {
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">Do you offer Renata França drainage in Sèvres?</summary>
-                    <p className="mt-2 text-graywarm text-sm">Yes. Renata França drainage is a specific manual technique, different from medical lymphatic drainage reimbursed by French Social Security. Sessions take place at the Sèvres clinic and in Paris 15.</p>
+                    <p className="mt-2 text-graywarm text-sm">Yes. Renata França drainage is a specific manual technique, different from medical lymphatic drainage reimbursed by French Social Security. Sessions take place at the Sèvres clinic and in Paris 15.{" "}<Link href="/en/drainage/sevres" className="text-secondary font-semibold underline underline-offset-4 hover:text-primary">Renata França drainage in Sèvres →</Link></p>
                   </details>
                 </div>
               </section>

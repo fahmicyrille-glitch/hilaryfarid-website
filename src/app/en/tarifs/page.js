@@ -192,6 +192,10 @@ export default function TarifsEnPage() {
                       </div>
                     ))}
                   </div>
+                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 px-2">
+                    <a href="/en/drainage/paris15" className="text-sm text-secondary font-semibold underline underline-offset-4 hover:text-primary">Renata França drainage in Paris 15 →</a>
+                    <a href="/en/drainage/sevres" className="text-sm text-secondary font-semibold underline underline-offset-4 hover:text-primary">Renata França drainage in Sèvres →</a>
+                  </div>
 
                   {/* ===== 5-SESSION COURSE ===== */}
                   <div className="mt-8 pt-8 border-t border-graywarm/20">

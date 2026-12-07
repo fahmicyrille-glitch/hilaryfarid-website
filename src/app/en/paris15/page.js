@@ -349,6 +349,9 @@ export default function Paris15EnPage() {
                   <Link href="/en/tarifs" className="text-sm text-secondary font-semibold underline underline-offset-4 hover:text-primary">
                     See all prices →
                   </Link>
+                  <Link href="/en/drainage/paris15" className="text-sm text-secondary font-semibold underline underline-offset-4 hover:text-primary">
+                    Renata França drainage in Paris 15 →
+                  </Link>
                 </div>
               </section>
             </SlideUp>

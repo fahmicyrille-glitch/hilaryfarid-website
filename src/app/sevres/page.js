@@ -282,7 +282,7 @@ export default function SevresPage() {
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">Proposez-vous le drainage Renata França à Sèvres ?</summary>
-                    <p className="mt-2 text-graywarm text-sm">Oui. Le drainage Renata França est une technique manuelle spécifique différente du drainage lymphatique médical remboursé par la Sécurité sociale. Les séances ont lieu au cabinet de Sèvres et à Paris 15.</p>
+                    <p className="mt-2 text-graywarm text-sm">Oui. Le drainage Renata França est une technique manuelle spécifique différente du drainage lymphatique médical remboursé par la Sécurité sociale. Les séances ont lieu au cabinet de Sèvres et à Paris 15.{" "}<Link href="/drainage/sevres" className="text-secondary font-semibold underline underline-offset-4 hover:text-primary">Drainage Renata França à Sèvres →</Link></p>
                   </details>
                 </div>
               </section>
