@@ -104,7 +104,7 @@ export default function SevresEnPage() {
           className="absolute inset-0 object-cover"
         />
         <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-6">
-          <FadeIn>
+          <div>{/* hero hors .reveal : visible dès le premier rendu (LCP) */}
             <h1 className="text-4xl md:text-5xl font-semibold text-offwhite drop-shadow-lg">
               Osteopathy Clinic – Sèvres (92)
             </h1>
@@ -123,7 +123,7 @@ export default function SevresEnPage() {
             >
               Book via Doctolib
             </button>
-          </FadeIn>
+          </div>
         </div>
       </section>
 

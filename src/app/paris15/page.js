@@ -134,7 +134,7 @@ export default function Paris15Page() {
           className="absolute inset-0 object-cover"
         />
         <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-6">
-          <FadeIn>
+          <div>{/* hero hors .reveal : visible dès le premier rendu (LCP) */}
             <h1 className="text-4xl md:text-5xl font-semibold text-offwhite drop-shadow-lg">
               Ostéopathe Paris 15 – Cabinet rue Letellier
             </h1>
@@ -153,7 +153,7 @@ export default function Paris15Page() {
             >
               Prendre RDV Doctolib
             </button>
-          </FadeIn>
+          </div>
         </div>
       </section>
 

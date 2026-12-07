@@ -141,7 +141,7 @@ export default function Paris15EnPage() {
           className="absolute inset-0 object-cover"
         />
         <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-6">
-          <FadeIn>
+          <div>{/* hero hors .reveal : visible dès le premier rendu (LCP) */}
             <h1 className="text-4xl md:text-5xl font-semibold text-offwhite drop-shadow-lg">
               Osteopath in Paris 15 – rue Letellier Clinic
             </h1>
@@ -160,7 +160,7 @@ export default function Paris15EnPage() {
             >
               Book via Doctolib
             </button>
-          </FadeIn>
+          </div>
         </div>
       </section>
 

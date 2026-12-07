@@ -125,7 +125,7 @@ export default function DrainageLymphatiquePage() {
       <DrainageNav />
 
       {/* ========= HERO (Optimisé CRO) ========= */}
-      <FadeIn>
+      {/* Hero volontairement hors FadeIn/.reveal : visible dès le premier rendu (LCP) */}
         <section className="bg-offwhite py-16 px-6 xl:pl-72">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
             <div>
@@ -216,7 +216,6 @@ export default function DrainageLymphatiquePage() {
             </div>
           </div>
         </section>
-      </FadeIn>
 
       {/* ========= PRESENTATION ========= */}
       <SlideUp>

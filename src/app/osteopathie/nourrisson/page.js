@@ -99,7 +99,7 @@ export default function OsteopathieNourrissonPage() {
       </nav>
 
       {/* ========= HERO ========= */}
-      <FadeIn>
+      {/* Hero volontairement hors FadeIn/.reveal : visible dès le premier rendu (LCP) */}
         <section className="bg-offwhite py-16 lg:py-20 px-6">
           <div className="max-w-5xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
             <div>
@@ -143,7 +143,6 @@ export default function OsteopathieNourrissonPage() {
             </div>
           </div>
         </section>
-      </FadeIn>
 
       {/* ========= INDICATIONS ========= */}
       <SlideUp>
