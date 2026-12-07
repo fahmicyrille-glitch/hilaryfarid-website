@@ -179,14 +179,14 @@ export default function DrainageEnPage() {
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
+                <a href="/en/drainage/paris15" className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm hover:border-secondary transition">
                   <span className="text-xl font-bold text-primary">€160</span>
-                  <span className="text-xs text-graywarm leading-tight">Paris 15<br/>(full body)</span>
-                </div>
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
+                  <span className="text-xs text-graywarm leading-tight">Paris 15<br/>(full body) →</span>
+                </a>
+                <a href="/en/drainage/sevres" className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm hover:border-secondary transition">
                   <span className="text-xl font-bold text-primary">€180</span>
-                  <span className="text-xs text-graywarm leading-tight">Sèvres<br/>(full body)</span>
-                </div>
+                  <span className="text-xs text-graywarm leading-tight">Sèvres<br/>(full body) →</span>
+                </a>
                 <a href="/en/tarifs" className="text-xs text-secondary font-semibold underline underline-offset-4 hover:text-primary">
                   See all pricing →
                 </a>
@@ -259,6 +259,18 @@ export default function DrainageEnPage() {
                 </p>
               </div>
 
+            </div>
+
+            {/* Choose your clinic — dedicated pages */}
+            <div className="mt-10 grid sm:grid-cols-2 gap-4">
+              <a href="/en/drainage/paris15" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
+                <p className="text-xl font-semibold text-primary">Renata França drainage in Paris 15 →</p>
+                <p className="mt-2 text-sm text-graywarm">28 rue Letellier · Commerce metro · €160 per session</p>
+              </a>
+              <a href="/en/drainage/sevres" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
+                <p className="text-xl font-semibold text-primary">Renata França drainage in Sèvres →</p>
+                <p className="mt-2 text-sm text-graywarm">104 Grande Rue · bus 426 and 171 · €180 per session</p>
+              </a>
             </div>
           </div>
         </section>

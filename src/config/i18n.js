@@ -6,6 +6,8 @@ export const FR_TO_EN = {
   "/": "/en",
   "/drainage": "/en/drainage",
   "/drainage/bienfaits": "/en/drainage/bienfaits",
+  "/drainage/paris15": "/en/drainage/paris15",
+  "/drainage/sevres": "/en/drainage/sevres",
   "/tarifs": "/en/tarifs",
   "/contact": "/en/contact",
   "/sevres": "/en/sevres",

@@ -77,6 +77,16 @@ export const OPENING_HOURS_PARIS15 = toSchema(HOURS_PARIS15);
 export const HOURS_DISPLAY_SEVRES = toDisplay(HOURS_SEVRES);
 export const HOURS_DISPLAY_PARIS15 = toDisplay(HOURS_PARIS15);
 
+/** Texte affichable EN, 7 jours : "12:00 – 20:00" / "Closed". */
+const toDisplayEn = (h) =>
+  WEEK.map((d) => ({
+    day: d.en,
+    hours: h[d.schema] ? `${h[d.schema][0]} – ${h[d.schema][1]}` : "Closed",
+  }));
+
+export const HOURS_DISPLAY_SEVRES_EN = toDisplayEn(HOURS_SEVRES);
+export const HOURS_DISPLAY_PARIS15_EN = toDisplayEn(HOURS_PARIS15);
+
 export const OPEN_DAYS_SEVRES_FR = openDays(HOURS_SEVRES, "fr");
 export const OPEN_DAYS_PARIS15_FR = openDays(HOURS_PARIS15, "fr");
 export const OPEN_DAYS_SEVRES_EN = openDays(HOURS_SEVRES, "en");

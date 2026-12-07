@@ -239,6 +239,18 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/en/drainage/paris15`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/en/drainage/sevres`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/en/carte-cadeau`,
       lastModified: "2026-07-15",
       changeFrequency: "monthly",

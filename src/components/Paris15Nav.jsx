@@ -19,9 +19,12 @@ const SECTIONS_FR = [
 const SECTIONS_EN = [
   { id: "cabinet", label: "The Clinic & Gallery" },
   { id: "osteopathe", label: "Your Osteopath" },
+  { id: "consultation", label: "What happens" },
+  { id: "specialites", label: "Who is it for?" },
   { id: "avis", label: "Patient Reviews" },
+  { id: "tarifs", label: "Prices" },
   { id: "pourquoi", label: "Why Paris 15?" },
-  { id: "acces", label: "Address & Access" },
+  { id: "acces", label: "Address & Hours" },
   { id: "faq", label: "FAQ" },
 ];
 
