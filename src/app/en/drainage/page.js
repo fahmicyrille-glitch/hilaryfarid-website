@@ -113,6 +113,11 @@ export default function DrainageEnPage() {
                   name: "What are the main contraindications?",
                   acceptedAnswer: { "@type": "Answer", text: "Fever/acute infection, phlebitis/thrombotic risk, unstable (uncontrolled) medical conditions, very recent surgery depending on medical advice. If in doubt, contact me before booking." },
                 },
+                {
+                  "@type": "Question",
+                  name: "Brazilian massage, Brazilian drainage, Renata França method: are they the same?",
+                  acceptedAnswer: { "@type": "Answer", text: "Yes. \"Brazilian massage\" and \"Brazilian drainage\" are common names for the Renata França method, named after the Brazilian therapist who created it. This is exactly the technique I practise in Sèvres and Paris 15. Only people who have completed the original training may use the Renata França name: this certification attests to training in the original method, which a massage simply called \"Brazilian\" does not guarantee." },
+                },
               ],
             },
           ])
@@ -649,6 +654,10 @@ export default function DrainageEnPage() {
                   {
                     q: "What should I do after the session?",
                     a: "Stay hydrated, take a gentle walk if possible, and listen to your body. I'll give you advice tailored to your situation.",
+                  },
+                  {
+                    q: "Brazilian massage, Brazilian drainage, Renata França method: are they the same?",
+                    a: "Yes. \"Brazilian massage\" and \"Brazilian drainage\" are common names for the Renata França method, named after the Brazilian therapist who created it. This is exactly the technique I practise in Sèvres and Paris 15. Only people who have completed the original training may use the Renata França name: this certification attests to training in the original method, which a massage simply called \"Brazilian\" does not guarantee.",
                   },
                 ]}
               />
