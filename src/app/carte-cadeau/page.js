@@ -1,8 +1,14 @@
 // src/app/carte-cadeau/page.js — Server Component
+// « Offrir un drainage » : carte cadeau vendue toute l'année, livrée par e-mail
+// après une prise de contact (formulaire ou téléphone). Pas de paiement en ligne.
+// Le layout racine fournit déjà <main> : cette page utilise un <div>.
 import Link from "next/link";
 import { FadeInNoShift } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
-import { PHONE, PHONE_LINK } from "@/config/contact";
+import GiftCardLink from "@/components/GiftCardLink";
+import GiftPhoneLink from "@/components/GiftPhoneLink";
+import { PHONE } from "@/config/contact";
+import { PARIS15_RATING, SEVRES_RATING } from "@/config/siteConfig";
 import {
   IconGift,
   IconPhone,
@@ -10,34 +16,40 @@ import {
   IconDroplets,
   IconSparkle,
   IconCheck,
+  IconStar,
 } from "@/components/icons/UiIcons";
+
+const PAGE_URL = "https://www.hilaryfarid-osteopathe.fr/carte-cadeau";
+const CONTACT = "/contact";
+const frNum = (v) => String(v).replace(".", ",");
 
 const SCHEMA = [
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://www.hilaryfarid-osteopathe.fr/carte-cadeau#page",
-    url: "https://www.hilaryfarid-osteopathe.fr/carte-cadeau",
-    name: "Carte cadeau – Drainage Renata França",
+    "@id": `${PAGE_URL}#page`,
+    url: PAGE_URL,
+    name: "Offrir un drainage Renata França – Carte cadeau",
     description:
-      "Offrez une séance de drainage Renata França à Sèvres ou Paris 15.",
+      "Offrez une séance ou une cure de 5 séances de drainage Renata França, à Sèvres ou à Paris 15, toute l'année.",
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Accueil", item: "https://www.hilaryfarid-osteopathe.fr" },
-        { "@type": "ListItem", position: 2, name: "Carte cadeau", item: "https://www.hilaryfarid-osteopathe.fr/carte-cadeau" },
+        { "@type": "ListItem", position: 2, name: "Offrir un drainage", item: PAGE_URL },
       ],
     },
   },
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": "https://www.hilaryfarid-osteopathe.fr/carte-cadeau#service",
+    "@id": `${PAGE_URL}#service`,
+    name: "Offrir un drainage Renata França",
     serviceType: "Carte cadeau drainage Renata França",
     provider: { "@type": "Person", "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid" },
     areaServed: ["Sèvres", "Paris 15"],
     description:
-      "Carte cadeau pour une séance ou une cure de drainage Renata França, valable dans les cabinets de Sèvres et Paris 15.",
+      "Carte cadeau pour une séance ou une cure de 5 séances de drainage Renata França, valable 12 mois dans les cabinets de Sèvres et Paris 15.",
   },
 ];
 
@@ -50,9 +62,29 @@ const OCCASIONS = [
   "Simplement faire du bien",
 ];
 
+const STEPS = [
+  {
+    step: "1. Contactez Hilary",
+    text: "Par formulaire ou par téléphone, indiquez la formule, le cabinet et le prénom de la personne.",
+  },
+  {
+    step: "2. Recevez la carte par e-mail",
+    text: "Après votre prise de contact, la carte nominative vous est envoyée par e-mail, prête à offrir.",
+  },
+  {
+    step: "3. La personne réserve",
+    text: "Sur Doctolib ou par téléphone, à Sèvres ou à Paris 15, pendant 12 mois.",
+  },
+];
+
+const BTN_PRIMARY =
+  "inline-flex items-center justify-center gap-2 bg-primary text-offwhite font-bold px-7 py-3.5 rounded-full shadow-md hover:bg-secondary transition";
+const BTN_SECONDARY =
+  "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-primary/30 text-primary font-semibold hover:bg-primary/5 transition-colors";
+
 export default function CarteCadeauPage() {
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
@@ -66,32 +98,42 @@ export default function CarteCadeauPage() {
             <IconGift className="w-8 h-8 text-amber-300" />
           </span>
           <h1 className="text-4xl md:text-5xl font-semibold text-offwhite">
-            Offrez un moment de légèreté
+            Offrir un drainage Renata França
           </h1>
           <p className="mt-5 text-lg text-offwhite/90 max-w-2xl mx-auto">
-            La carte cadeau Hilary Farid : une séance de <strong>drainage Renata França</strong>,
-            le cadeau bien-être par excellence, à offrir à celles et ceux
-            qui comptent pour vous. Valable à <strong>Sèvres</strong> et <strong>Paris 15</strong>.
+            Le cadeau bien-être qui fait vraiment plaisir : une séance ou une cure de
+            drainage Renata França, à offrir à Sèvres ou à Paris 15, toute l'année.
           </p>
+
+          {/* Confiance : valeurs de siteConfig, aucun chiffre en dur */}
+          <p className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-offwhite/90 bg-white/10 border border-offwhite/20 rounded-full px-4 py-2">
+            <span className="inline-flex items-center gap-1">
+              <IconStar className="w-4 h-4 text-amber-300" />
+              <strong>Note {frNum(PARIS15_RATING.ratingValue)}/5 sur Google</strong> · {PARIS15_RATING.reviewCount} avis (Paris 15)
+            </span>
+            <span aria-hidden="true" className="opacity-50">|</span>
+            <span>
+              <strong>{frNum(SEVRES_RATING.ratingValue)}/5</strong> · {SEVRES_RATING.reviewCount} avis (Sèvres)
+            </span>
+          </p>
+
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a
-              href={`tel:${PHONE_LINK}`}
-              className="inline-flex items-center gap-2 bg-doctolib text-white px-8 py-4 rounded-full font-semibold shadow-xl hover:bg-doctolib-dark transition-all transform hover:-translate-y-1"
+            <GiftCardLink
+              href={CONTACT}
+              placement="bouton_formulaire"
+              className="inline-flex items-center gap-2 bg-offwhite text-primary px-8 py-4 rounded-full font-bold shadow-xl hover:bg-white transition"
             >
-              <IconPhone className="w-5 h-5" /> Commander : {PHONE}
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-offwhite border border-offwhite/50 bg-white/10 hover:bg-white/20 transition-colors"
-            >
-              <IconMail className="w-5 h-5" /> Via le formulaire de contact
-            </Link>
+              <IconGift className="w-5 h-5" /> Offrir un drainage
+            </GiftCardLink>
+            <GiftPhoneLink className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-offwhite border border-offwhite/50 bg-white/10 hover:bg-white/20 transition-colors">
+              <IconPhone className="w-5 h-5" /> {PHONE}
+            </GiftPhoneLink>
           </div>
         </div>
       </section>
 
       {/* ================= LES 2 FORMULES ================= */}
-      <section className="py-16 px-6 bg-offwhite">
+      <section id="formules" className="py-16 px-6 bg-offwhite">
         <FadeInNoShift>
           <div className="max-w-5xl mx-auto">
             <h2 className="text-3xl font-semibold text-primary text-center">
@@ -102,38 +144,49 @@ export default function CarteCadeauPage() {
                 <div className="w-14 h-14 bg-white text-secondary rounded-2xl flex items-center justify-center mb-6 shadow-sm">
                   <IconDroplets className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-bold text-ink">La séance découverte</h3>
+                <h3 className="text-2xl font-bold text-ink">Une séance de drainage</h3>
                 <p className="mt-3 text-graywarm flex-grow">
                   Séance de 90 minutes (dont 60 minutes de drainage Renata França
                   corps entier), sensation de légèreté immédiate. Très apprécié
                   pour un post-partum, un anniversaire ou avant un grand événement.
                 </p>
-                <p className="mt-5 text-sm text-graywarm">
-                  Dès <strong className="text-ink text-lg">160 €</strong> selon le cabinet —{" "}
-                  <Link href="/tarifs" className="underline underline-offset-4 text-secondary hover:text-primary">
-                    voir les tarifs
-                  </Link>
-                </p>
+                <p className="mt-5 text-lg font-bold text-ink">160 € à Paris 15 · 180 € à Sèvres</p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                  <GiftCardLink href={CONTACT} placement="bouton_formulaire" className={BTN_PRIMARY}>
+                    <IconGift className="w-5 h-5" /> Offrir un drainage
+                  </GiftCardLink>
+                  <GiftPhoneLink className={BTN_SECONDARY} aria-label={`Appeler Hilary au ${PHONE}`}>
+                    <IconPhone className="w-4 h-4" /> Par téléphone
+                  </GiftPhoneLink>
+                </div>
               </div>
 
               <div className="bg-white rounded-3xl p-8 border border-light/70 shadow-md flex flex-col">
                 <div className="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6">
                   <IconSparkle className="w-7 h-7" />
                 </div>
-                <h3 className="text-2xl font-bold text-primary">La cure de 5 séances</h3>
+                <h3 className="text-2xl font-bold text-primary">Une cure de 5 séances</h3>
                 <p className="mt-3 text-graywarm flex-grow">
                   Le cadeau d'exception : des résultats durables sur la rétention d'eau,
                   la silhouette et l'énergie. Un vrai programme bien-être
                   étalé sur plusieurs semaines.
                 </p>
-                <p className="mt-5 text-sm text-graywarm">
-                  <strong className="text-primary text-lg">800 €</strong> (corps entier) —{" "}
-                  <Link href="/tarifs" className="underline underline-offset-4 text-secondary hover:text-primary">
-                    voir les tarifs
-                  </Link>
-                </p>
+                <p className="mt-5 text-lg font-bold text-primary">800 € · valable 12 mois</p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                  <GiftCardLink href={CONTACT} placement="bouton_formulaire" className={BTN_PRIMARY}>
+                    <IconGift className="w-5 h-5" /> Offrir un drainage
+                  </GiftCardLink>
+                  <GiftPhoneLink className={BTN_SECONDARY} aria-label={`Appeler Hilary au ${PHONE}`}>
+                    <IconPhone className="w-4 h-4" /> Par téléphone
+                  </GiftPhoneLink>
+                </div>
               </div>
             </div>
+            <p className="mt-6 text-center text-sm text-graywarm">
+              <Link href="/tarifs" className="underline underline-offset-4 text-secondary hover:text-primary">
+                Voir tous les tarifs
+              </Link>
+            </p>
           </div>
         </FadeInNoShift>
       </section>
@@ -146,20 +199,7 @@ export default function CarteCadeauPage() {
               Comment ça marche ?
             </h2>
             <div className="mt-10 grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  step: "1. Contactez Hilary",
-                  text: `Par téléphone (${PHONE}) ou via le formulaire de contact : choisissez la formule (séance ou cure).`,
-                },
-                {
-                  step: "2. Recevez la carte",
-                  text: "Une jolie carte cadeau nominative, envoyée par e-mail ou remise au cabinet.",
-                },
-                {
-                  step: "3. Le bénéficiaire réserve",
-                  text: "La personne choisit son créneau sur Doctolib ou par téléphone, à Sèvres ou Paris 15. Carte valable 12 mois.",
-                },
-              ].map((c) => (
+              {STEPS.map((c) => (
                 <div key={c.step} className="bg-white rounded-2xl border border-light/70 p-6 shadow-sm">
                   <p className="text-xs uppercase tracking-[0.25em] text-secondary">{c.step}</p>
                   <p className="mt-3 text-base text-graywarm leading-relaxed">{c.text}</p>
@@ -198,27 +238,21 @@ export default function CarteCadeauPage() {
               Prêt(e) à offrir du bien-être ?
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-graywarm">
-              Un appel ou un message suffit — Hilary prépare la carte cadeau, vous faites des heureux.
+              Un message ou un appel suffit : Hilary prépare la carte cadeau et vous l'envoie par e-mail.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a
-                href={`tel:${PHONE_LINK}`}
-                className="inline-flex items-center gap-2 bg-primary text-offwhite font-bold px-10 py-4 rounded-full shadow-md hover:bg-secondary transition"
-              >
+              <GiftCardLink href={CONTACT} placement="bouton_formulaire" className={BTN_PRIMARY}>
+                <IconMail className="w-5 h-5" /> Offrir un drainage
+              </GiftCardLink>
+              <GiftPhoneLink className={BTN_SECONDARY}>
                 <IconPhone className="w-5 h-5" /> {PHONE}
-              </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-primary/30 text-primary font-semibold hover:bg-primary/5 transition-colors"
-              >
-                <IconMail className="w-5 h-5" /> Écrire à Hilary
-              </Link>
+              </GiftPhoneLink>
             </div>
           </div>
         </FadeInNoShift>
       </section>
 
       <BackToTop />
-    </main>
+    </div>
   );
 }

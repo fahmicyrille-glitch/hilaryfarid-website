@@ -3,14 +3,14 @@
 import { hreflangForEn } from "@/config/i18n";
 
 export const metadata = {
-  title: "Gift Card – Renata França Drainage",
+  title: { absolute: "Give a Renata França drainage session – Gift card | Hilary Farid" },
   description:
-    "Give the gift of a Renata França drainage session or course in Sèvres or Paris 15. The ideal gift card for a birthday, post-partum, or simply to treat someone. English spoken.",
+    "Give a session (€160 in Paris 15, €180 in Sèvres) or a course of 5 sessions (€800) of Renata França drainage. Gift card sent by email, valid for 12 months. English spoken.",
   alternates: hreflangForEn("/en/carte-cadeau"),
   openGraph: {
-    title: "Gift Card – Renata França Drainage | Hilary Farid",
+    title: "Give a Renata França drainage session – Gift card | Hilary Farid",
     description:
-      "Give the gift of lightness: a Renata França drainage session or course in Sèvres or Paris 15.",
+      "The wellness gift that truly delights: a single session or a course of Renata França drainage, to give in Sèvres or Paris 15, all year round.",
     url: "https://www.hilaryfarid-osteopathe.fr/en/carte-cadeau",
   },
 };

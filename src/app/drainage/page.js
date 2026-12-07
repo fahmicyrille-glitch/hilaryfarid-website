@@ -5,6 +5,7 @@ import BackToTop from "@/components/BackToTop";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import Faq from "@/components/Faq";
 import DrainageNav from "@/components/DrainageNav";
+import GiftCardLink from "@/components/GiftCardLink";
 import { IconPhone, IconAlert } from "@/components/icons/UiIcons";
 import { GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING, SEVRES_RATING, PARIS15_RATING } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
@@ -200,6 +201,12 @@ export default function DrainageLymphatiquePage() {
                   Voir tous les tarifs →
                 </a>
               </div>
+              <p className="mt-3 text-sm text-graywarm">
+                Une idée de cadeau ? Offrez une séance ou une cure de 5 séances.{" "}
+                <GiftCardLink href="/carte-cadeau" placement="bloc_drainage" className="font-semibold text-secondary underline underline-offset-4 hover:text-primary whitespace-nowrap">
+                  Offrir un drainage →
+                </GiftCardLink>
+              </p>
             </div>
 
             <div className="relative w-full h-80 md:h-[28rem] rounded-2xl overflow-hidden shadow-lg">

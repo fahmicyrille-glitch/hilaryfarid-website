@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FadeInNoShift } from "@/components/MotionWrapper";
+import GiftCardLink from "@/components/GiftCardLink";
 import BackToTop from "@/components/BackToTop";
 import GoogleReviewsCarousel from "@/components/GoogleReviewsCarousel";
 import StatsBand from "@/components/StatsBand";
@@ -24,6 +25,7 @@ import {
   IconBaby,
   IconHeartHands,
   IconSparkle,
+  IconGift,
 } from "@/components/icons/UiIcons";
 
 export const revalidate = 21600; // 6h — refreshes Google reviews
@@ -302,6 +304,25 @@ export default async function HomeEn() {
               </span>
             </Link>
 
+          </div>
+          {/* Encart « Offrir un drainage » (carte cadeau) — rendu serveur, aucun décalage */}
+          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-cream-border rounded-2xl px-6 py-5 shadow-sm">
+            <p className="flex items-center gap-3 text-graywarm text-center sm:text-left">
+              <span className="w-10 h-10 shrink-0 rounded-xl bg-cream text-secondary flex items-center justify-center">
+                <IconGift className="w-5 h-5" />
+              </span>
+              <span>
+                <strong className="text-primary">Give a drainage session</strong>{" "}
+                — a single session or a course of 5, as a gift card sent by email.
+              </span>
+            </p>
+            <GiftCardLink
+              href="/en/carte-cadeau"
+              placement="bloc_accueil"
+              className="shrink-0 inline-flex items-center gap-2 font-semibold text-secondary underline underline-offset-4 hover:text-primary"
+            >
+              Give a drainage session →
+            </GiftCardLink>
           </div>
         </FadeInNoShift>
       </section>

@@ -12,6 +12,7 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import Faq from "@/components/Faq";
 import PhoneCallLink from "@/components/PhoneCallLink";
+import GiftCardLink from "@/components/GiftCardLink";
 import { IconMapPin, IconPhone, IconAlert, IconCheck } from "@/components/icons/UiIcons";
 import { SITE_URL } from "@/config/siteConfig";
 
@@ -69,6 +70,9 @@ const T = {
     priceNote: "Le drainage Renata França est une prestation de bien-être, non remboursée par la Sécurité sociale ni par la mutuelle.",
     bookOnline: "Réserver en ligne",
     allPrices: "Voir tous les tarifs →",
+    giftHref: "/carte-cadeau",
+    giftLine: "Une idée de cadeau ? Offrez une séance ou une cure de 5 séances.",
+    giftLink: "Offrir un drainage →",
     accessTitle: "Adresse, accès et avis",
     discover: (city) => `Découvrir le cabinet de ${city} →`,
     onGoogle: "sur Google",
@@ -150,6 +154,9 @@ const T = {
     priceNote: "Renata França drainage is a wellbeing service and is not reimbursed by French Social Security or mutuelles.",
     bookOnline: "Book online",
     allPrices: "See all prices →",
+    giftHref: "/en/carte-cadeau",
+    giftLine: "Looking for a gift idea? Give a session or a course of 5 sessions.",
+    giftLink: "Give a drainage session →",
     accessTitle: "Address, access and reviews",
     discover: (city) => `Discover the ${city} clinic →`,
     onGoogle: "on Google",
@@ -391,6 +398,12 @@ export default function DrainageCityPage({ c }) {
                   {t.allPrices}
                 </Link>
               </div>
+              <p className="mt-5 text-sm text-graywarm">
+                {t.giftLine}{" "}
+                <GiftCardLink href={t.giftHref} placement="bloc_drainage" className="font-semibold text-secondary underline underline-offset-4 hover:text-primary whitespace-nowrap">
+                  {t.giftLink}
+                </GiftCardLink>
+              </p>
             </section>
           </SlideUp>
 
