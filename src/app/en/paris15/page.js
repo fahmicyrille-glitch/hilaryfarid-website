@@ -4,7 +4,7 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import Paris15Nav from "@/components/Paris15Nav";
 import { IconCheck, IconMapPin } from "@/components/icons/UiIcons";
-import { PARIS15_RATING } from "@/config/siteConfig";
+import { PARIS15_RATING, OPENING_HOURS_PARIS15, OPEN_DAYS_PARIS15_EN } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
 
 export const metadata = {
@@ -29,13 +29,7 @@ const PARIS15_SCHEMAS_EN = [
     priceRange: "€60 – €90",
     legalName: "Hilary Farid – Osteopath D.O.",
     taxID: "90179515300021",
-    openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday",   opens: "12:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Tuesday",  opens: "12:00", closes: "17:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "14:45", closes: "19:45" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday",   opens: "09:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "13:00" },
-    ],
+    openingHoursSpecification: OPENING_HOURS_PARIS15,
     sameAs: [
       "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
       "https://share.google/fQuSNhyJKa5uEN5gK",
@@ -84,7 +78,7 @@ const PARIS15_SCHEMAS_EN = [
         name: "How do I book an appointment?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Appointments are booked online via Doctolib or by phone. The clinic is open Monday to Saturday. English spoken.",
+          text: `Appointments are booked online via Doctolib or by phone. The Paris 15 clinic is open on ${OPEN_DAYS_PARIS15_EN}. English spoken.`,
         },
       },
       {
@@ -304,7 +298,7 @@ export default function Paris15EnPage() {
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">How do I book an appointment?</summary>
-                    <p className="mt-2 text-graywarm text-sm">Appointments are booked via Doctolib or by phone, Monday to Saturday.</p>
+                    <p className="mt-2 text-graywarm text-sm">Appointments are booked via Doctolib or by phone. The clinic is open on {OPEN_DAYS_PARIS15_EN}.</p>
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">Do you offer Renata França drainage in Paris 15?</summary>
@@ -318,7 +312,7 @@ export default function Paris15EnPage() {
             <FadeIn>
               <section className="bg-offwhite border border-light rounded-2xl shadow-sm p-8 md:p-10 text-center">
                 <h2 className="text-3xl font-semibold text-primary">Book an Appointment in Paris 15</h2>
-                <p className="mt-3 text-graywarm">Consultations by appointment, Monday to Saturday.</p>
+                <p className="mt-3 text-graywarm">Consultations by appointment on {OPEN_DAYS_PARIS15_EN}.</p>
                 <button
                   type="button"
                   className="trigger-booking-modal mt-6 inline-block bg-doctolib text-white font-bold px-10 py-4 rounded-full hover:bg-doctolib-dark transition shadow-md"

@@ -1,5 +1,5 @@
 import DrainageCityPage, { buildDrainageCityMetadata } from "@/components/DrainageCityPage";
-import { PARIS15_RATING, PARIS15_ID } from "@/config/siteConfig";
+import { PARIS15_RATING, PARIS15_ID, OPEN_DAYS_PARIS15_FR } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
 
 const PARIS15 = {
@@ -26,7 +26,7 @@ const PARIS15 = {
     "Métro Commerce (ligne 8) : environ 3 minutes à pied",
     "Métro La Motte-Picquet – Grenelle (lignes 6, 8 et 10)",
     "Métro Émile Zola (ligne 10)",
-    "Ouvert le lundi, mardi, jeudi, vendredi et samedi matin",
+    `Ouvert le ${OPEN_DAYS_PARIS15_FR}`,
   ],
   faqAccess:
     "Le cabinet se trouve au 28 rue Letellier, 75015 Paris, à environ 3 minutes à pied du métro Commerce (ligne 8), et proche de La Motte-Picquet – Grenelle (lignes 6, 8 et 10) et d'Émile Zola (ligne 10).",

@@ -4,7 +4,7 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import Paris15Nav from "@/components/Paris15Nav";
 import { IconCheck, IconMapPin } from "@/components/icons/UiIcons";
-import { PARIS15_RATING, HOURS_DISPLAY_PARIS15 } from "@/config/siteConfig";
+import { PARIS15_RATING, HOURS_DISPLAY_PARIS15, OPENING_HOURS_PARIS15, OPEN_DAYS_PARIS15_FR } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
@@ -31,7 +31,7 @@ const FAQ_PARIS15 = [
   },
   {
     q: "Comment prendre rendez-vous à Paris 15 ?",
-    a: "Les rendez-vous se prennent en ligne sur Doctolib, 24h/24, ou par téléphone au 06 72 01 45 39. Le cabinet de Paris 15 est ouvert le lundi, mardi, jeudi, vendredi et samedi matin.",
+    a: `Les rendez-vous se prennent en ligne sur Doctolib, 24h/24, ou par téléphone au 06 72 01 45 39. Le cabinet de Paris 15 est ouvert le ${OPEN_DAYS_PARIS15_FR}.`,
   },
   {
     q: "Proposez-vous le drainage Renata França à Paris 15 ?",
@@ -85,13 +85,7 @@ const PARIS15_SCHEMAS = [
     priceRange: "50€ – 160€",
     legalName: "Hilary Farid – Ostéopathe DO",
     taxID: "90179515300021",
-    openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday",   opens: "12:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Tuesday",  opens: "12:00", closes: "17:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "14:45", closes: "19:45" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday",   opens: "09:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "13:00" },
-    ],
+    openingHoursSpecification: OPENING_HOURS_PARIS15,
     sameAs: [
       "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
       "https://share.google/fQuSNhyJKa5uEN5gK",
@@ -443,7 +437,7 @@ export default function Paris15Page() {
               <section className="bg-offwhite border border-light rounded-2xl shadow-sm p-8 md:p-10 text-center">
                 <h2 className="text-3xl font-semibold text-primary">Prendre rendez-vous à Paris 15</h2>
                 <p className="mt-3 text-graywarm">
-                  Réservation en ligne sur Doctolib, 24h/24. Consultations du lundi au samedi, selon les horaires du cabinet.
+                  Réservation en ligne sur Doctolib, 24h/24. Consultations le {OPEN_DAYS_PARIS15_FR}.
                 </p>
                 <button
                   type="button"

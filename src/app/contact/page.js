@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Script from "next/script";
 import { PHONE, PHONE_LINK, EMAIL } from "@/config/contact";
+import { OPENING_HOURS_SEVRES, OPENING_HOURS_PARIS15 } from "@/config/siteConfig";
 import ContactForm from "@/components/ContactForm";
 import MobileSummary from "@/components/MobileSummary";
 import BackToTop from "@/components/BackToTop";
@@ -129,50 +130,7 @@ export default function ContactPage() {
                   latitude: 48.822013,
                   longitude: 2.2179,
                 },
-                openingHoursSpecification: [
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Monday",
-                    opens: "12:00",
-                    closes: "20:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Tuesday",
-                    opens: "00:00",
-                    closes: "00:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Wednesday",
-                    opens: "15:00",
-                    closes: "20:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Thursday",
-                    opens: "00:00",
-                    closes: "00:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Friday",
-                    opens: "09:00",
-                    closes: "20:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Saturday",
-                    opens: "10:00",
-                    closes: "13:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Sunday",
-                    opens: "00:00",
-                    closes: "00:00",
-                  },
-                ],
+                openingHoursSpecification: OPENING_HOURS_SEVRES,
                 sameAs: [
                   "https://www.doctolib.fr/osteopathe/sevres/hilary-farid",
                   "https://g.page/r/CfEVH_swFUP2EB0/review",
@@ -202,50 +160,7 @@ export default function ContactPage() {
                   latitude: 48.847151,
                   longitude: 2.293107,
                 },
-                openingHoursSpecification: [
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Monday",
-                    opens: "12:00",
-                    closes: "20:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Tuesday",
-                    opens: "00:00",
-                    closes: "00:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Wednesday",
-                    opens: "15:00",
-                    closes: "20:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Thursday",
-                    opens: "00:00",
-                    closes: "00:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Friday",
-                    opens: "09:00",
-                    closes: "20:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Saturday",
-                    opens: "10:00",
-                    closes: "13:00",
-                  },
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: "Sunday",
-                    opens: "00:00",
-                    closes: "00:00",
-                  },
-                ],
+                openingHoursSpecification: OPENING_HOURS_PARIS15,
                 sameAs: [
                   "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
                   "https://share.google/fQuSNhyJKa5uEN5gK",

@@ -4,7 +4,7 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import SevresNav from "@/components/SevresNav";
 import { IconCheck, IconMapPin } from "@/components/icons/UiIcons";
-import { SEVRES_RATING } from "@/config/siteConfig";
+import { SEVRES_RATING, OPENING_HOURS_SEVRES, OPEN_DAYS_SEVRES_EN } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
 
 export const metadata = {
@@ -29,12 +29,7 @@ const SEVRES_SCHEMAS_EN = [
     priceRange: "€60 – €90",
     legalName: "Hilary Farid – Osteopath D.O.",
     taxID: "90179515300013",
-    openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday",    opens: "12:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "15:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday",    opens: "09:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday",  opens: "10:00", closes: "13:00" },
-    ],
+    openingHoursSpecification: OPENING_HOURS_SEVRES,
     sameAs: [
       "https://www.doctolib.fr/osteopathe/sevres/hilary-farid",
       "https://share.google/vyqDUNKOo1q0HmayO",
@@ -75,7 +70,7 @@ const SEVRES_SCHEMAS_EN = [
         name: "How do I book an appointment at the Sèvres clinic?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Appointments are booked via Doctolib or by phone. Consultations are open Monday to Saturday. English spoken.",
+          text: `Appointments are booked via Doctolib or by phone. The Sèvres clinic is open on ${OPEN_DAYS_SEVRES_EN}. English spoken.`,
         },
       },
       {
@@ -299,7 +294,7 @@ export default function SevresEnPage() {
             <FadeIn>
               <section className="bg-offwhite border border-light rounded-2xl shadow-sm p-8 md:p-10 text-center">
                 <h2 className="text-3xl font-semibold text-primary">Book an Appointment in Sèvres</h2>
-                <p className="mt-3 text-graywarm">Consultations available Monday to Saturday.</p>
+                <p className="mt-3 text-graywarm">Consultations on {OPEN_DAYS_SEVRES_EN}.</p>
                 <button
                   type="button"
                   className="trigger-booking-modal mt-6 inline-block bg-doctolib text-white font-bold px-10 py-4 rounded-full hover:bg-doctolib-dark transition shadow-md"

@@ -4,7 +4,7 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import SevresNav from "@/components/SevresNav";
 import { IconCheck, IconMapPin } from "@/components/icons/UiIcons";
-import { SEVRES_RATING } from "@/config/siteConfig";
+import { SEVRES_RATING, OPENING_HOURS_SEVRES, OPEN_DAYS_SEVRES_FR } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
@@ -26,12 +26,7 @@ const SEVRES_SCHEMAS = [
     priceRange: "60€ – 90€",
     legalName: "Hilary Farid – Ostéopathe DO",
     taxID: "90179515300013",
-    openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday",    opens: "12:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "15:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday",    opens: "09:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday",  opens: "10:00", closes: "13:00" },
-    ],
+    openingHoursSpecification: OPENING_HOURS_SEVRES,
     sameAs: [
       "https://www.doctolib.fr/osteopathe/sevres/hilary-farid",
       "https://share.google/vyqDUNKOo1q0HmayO",
@@ -72,7 +67,7 @@ const SEVRES_SCHEMAS = [
         name: "Comment prendre rendez-vous au cabinet d'ostéopathie de Sèvres ?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Les rendez-vous se prennent via Doctolib ou par téléphone. Les consultations sont ouvertes du lundi au samedi.",
+          text: `Les rendez-vous se prennent via Doctolib ou par téléphone. Le cabinet de Sèvres est ouvert le ${OPEN_DAYS_SEVRES_FR}.`,
         },
       },
       {
@@ -297,7 +292,7 @@ export default function SevresPage() {
             <FadeIn>
               <section className="bg-offwhite border border-light rounded-2xl shadow-sm p-8 md:p-10 text-center">
                 <h2 className="text-3xl font-semibold text-primary">Prendre rendez-vous à Sèvres</h2>
-                <p className="mt-3 text-graywarm">Consultations disponibles du lundi au samedi.</p>
+                <p className="mt-3 text-graywarm">Consultations le {OPEN_DAYS_SEVRES_FR}.</p>
                 <button
                   type="button"
                   className="trigger-booking-modal mt-6 inline-block bg-doctolib text-white font-bold px-10 py-4 rounded-full hover:bg-doctolib-dark transition shadow-md"
