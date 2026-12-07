@@ -8,9 +8,9 @@ export const metadata = {
     canonical: "https://www.hilaryfarid-osteopathe.fr/paris15",
   },
   openGraph: {
-    title: "Cabinet d'Ostéopathie Paris 15 - Hilary Farid Ostéopathe DO",
+    title: "Ostéopathe Paris 15 - Hilary Farid Ostéopathe DO",
     description:
-      "Besoin d'un ostéopathe à Paris 15 ? Consultations douces au 28 Rue Letellier. Spécialisée en périnatilité et sport. Accès facile Métro Commerce / Émile Zola.",
+      "Besoin d'un ostéopathe à Paris 15 ? Consultations douces au 28 Rue Letellier. Spécialisée en périnatalité et sport. Accès facile Métro Commerce / La Motte-Picquet.",
     url: "https://www.hilaryfarid-osteopathe.fr/paris15",
     images: [
       {

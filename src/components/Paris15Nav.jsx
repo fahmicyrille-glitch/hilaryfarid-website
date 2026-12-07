@@ -7,9 +7,12 @@ import MobileSummary from "@/components/MobileSummary";
 const SECTIONS_FR = [
   { id: "cabinet", label: "Le cabinet & Galerie" },
   { id: "osteopathe", label: "Votre ostéopathe" },
+  { id: "consultation", label: "Déroulé d'une séance" },
+  { id: "specialites", label: "Pour qui ?" },
   { id: "avis", label: "Avis patients" },
+  { id: "tarifs", label: "Tarifs" },
   { id: "pourquoi", label: "Pourquoi à Paris 15 ?" },
-  { id: "acces", label: "Adresse & accès" },
+  { id: "acces", label: "Adresse & horaires" },
   { id: "faq", label: "FAQ" },
 ];
 
