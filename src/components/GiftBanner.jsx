@@ -18,7 +18,7 @@ export default function GiftBanner({ isEn }) {
       <GiftCardLink
         href={href}
         placement="bandeau"
-        className="h-full max-w-[1400px] mx-auto px-4 flex items-center justify-center gap-2 text-[13px] sm:text-sm whitespace-nowrap hover:bg-white/5 transition-colors"
+        className="h-full max-w-[1400px] mx-auto px-4 flex items-center justify-center gap-2 text-[13px] sm:text-sm whitespace-nowrap text-offwhite hover:text-white hover:bg-white/5 transition-colors"
       >
         <IconGift className="w-4 h-4 shrink-0 text-amber-300" />
         {isEn ? (
