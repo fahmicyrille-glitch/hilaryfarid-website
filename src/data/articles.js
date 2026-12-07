@@ -353,7 +353,7 @@ export const articles = [
         type: "callout",
         icon: "⚠️",
         title: "Drainage Renata França ≠ Drainage médical kinésithérapeute",
-        text: "Le drainage lymphatique médical est un acte paramédical pratiqué par des kinésithérapeutes sur prescription médicale, remboursé par la Sécurité Sociale pour des pathologies spécifiques (lymphœdème, insuffisance veineuse sévère). Le drainage Renata França est une prestation de bien-être non médicale, non remboursée, sans indication thérapeutique au sens médical. Ces deux pratiques sont complémentaires mais distinctes.",
+        text: "Le drainage lymphatique médical est un acte paramédical pratiqué par des kinésithérapeutes sur prescription médicale, remboursé par la Sécurité Sociale pour des pathologies spécifiques (lymphœdème, insuffisance veineuse sévère). Le drainage Renata França est une prestation de bien-être non médicale et non remboursée. Ces deux pratiques sont complémentaires mais distinctes.",
       },
       {
         type: "h2",
