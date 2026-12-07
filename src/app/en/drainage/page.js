@@ -126,13 +126,14 @@ export default function DrainageEnPage() {
         <section className="bg-offwhite py-16 px-6 xl:pl-72">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
             <div>
-              <p className="uppercase tracking-[0.25em] text-sm text-secondary mb-3">
-                Lymphatic Drainage • Renata França Method
-              </p>
-
-              <h1 className="text-4xl md:text-5xl font-semibold text-primary leading-tight">
-                Lightness, comfort <br /> & a feeling of a lighter body.
+              <h1 className="uppercase tracking-[0.25em] text-sm text-secondary mb-3 font-normal">
+                Renata França Lymphatic Drainage in Sèvres &amp; Paris 15
               </h1>
+
+              {/* Subtitle: same visual style as the former H1 */}
+              <p className="text-4xl md:text-5xl font-semibold text-primary leading-tight">
+                Lightness, comfort <br /> & a feeling of a lighter body.
+              </p>
 
               <p className="mt-6 text-lg text-graywarm leading-relaxed">
                 Combining the <strong>Renata França</strong> method with the anatomical expertise of an <strong>Osteopath D.O.</strong> A precise, tailored method for a feeling of lighter legs, a flatter tummy and wellbeing. English spoken throughout.

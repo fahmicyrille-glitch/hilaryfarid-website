@@ -129,13 +129,14 @@ export default function DrainageLymphatiquePage() {
         <section className="bg-offwhite py-16 px-6 xl:pl-72">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
             <div>
-              <p className="uppercase tracking-[0.25em] text-sm text-secondary mb-3">
-                Drainage lymphatique • Méthode Renata França
-              </p>
-
-              <h1 className="text-4xl md:text-5xl font-semibold text-primary leading-tight">
-                Légèreté, confort <br /> & sensation de corps plus léger.
+              <h1 className="uppercase tracking-[0.25em] text-sm text-secondary mb-3 font-normal">
+                Drainage lymphatique Renata França à Sèvres &amp; Paris 15
               </h1>
+
+              {/* Sous-titre : même style visuel que l'ancien H1 */}
+              <p className="text-4xl md:text-5xl font-semibold text-primary leading-tight">
+                Légèreté, confort <br /> & sensation de corps plus léger.
+              </p>
 
               {/* TEXTE MODIFIÉ POUR LA CONVERSION */}
               <p className="mt-6 text-lg text-graywarm leading-relaxed">
