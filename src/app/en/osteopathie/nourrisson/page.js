@@ -249,7 +249,7 @@ export default function OsteopathieNourrissonEnPage() {
                 {[
                   ["Full case history", "Discussion about the pregnancy, birth, feeding and symptoms. Parents are fully involved throughout the session."],
                   ["Osteopathic assessment", "Observation of posture, neck and cranial mobility. Gentle palpation, respectful of the infant's fragility."],
-                  ["Gentle treatment", "Extremely gentle techniques, often carried out while baby sleeps. Total duration: 45 to 60 minutes."],
+                  ["Gentle treatment", "Extremely gentle techniques, often carried out while baby sleeps."],
                   ["Advice & follow-up", "Personalised advice for parents to help maintain the benefits at home (babywearing, positioning, feeding)."],
                 ].map(([titre, texte], i) => (
                   <li key={i} className="flex gap-4">

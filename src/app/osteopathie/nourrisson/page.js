@@ -248,7 +248,7 @@ export default function OsteopathieNourrissonPage() {
                 {[
                   ["Anamnèse complète", "Discussion sur la grossesse, l'accouchement, l'allaitement et les symptômes. Les parents sont pleinement intégrés à la séance."],
                   ["Bilan ostéopathique", "Observation de la posture, mobilité cervicale et crânienne. Palpation douce et respectueuse de la fragilité du nourrisson."],
-                  ["Traitement doux", "Manœuvres ultra-douces souvent réalisées pendant que bébé dort. Durée totale : 45 à 60 min."],
+                  ["Traitement doux", "Manœuvres ultra-douces souvent réalisées pendant que bébé dort."],
                   ["Conseils & suivi", "Conseils personnalisés aux parents pour prolonger les effets à la maison (portage, positionnement, allaitement)."],
                 ].map(([titre, texte], i) => (
                   <li key={i} className="flex gap-4">
