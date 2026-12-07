@@ -3,7 +3,7 @@
 export const metadata = {
   title: "Ostéopathe Sèvres (92310) ⭐ Cabinet Grande Rue",
   description:
-    "Cabinet d'ostéopathie au 104 Grande Rue à Sèvres. Nourrissons, grossesse, sportifs, adultes. Proche tram T2. RDV en ligne avec Hilary Farid.",
+    "Cabinet d'ostéopathie au 104 Grande Rue à Sèvres. Nourrissons, grossesse, sportifs, adultes. Bus 426 et 171 à proximité. RDV en ligne avec Hilary Farid.",
   alternates: {
     canonical: "https://www.hilaryfarid-osteopathe.fr/sevres",
   },

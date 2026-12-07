@@ -355,7 +355,7 @@ export default function ContactEnPage() {
                     </h3>
                     <p className="text-graywarm">
                       104 Grande Rue, 92310 Sèvres <br />
-                      Tram T2 • Sèvres-Ville-d'Avray station • Nearby bus stops
+                      Bus 426 (Square de la Forge, 1-min walk) • Bus 171 (Place Gabriel Péri, 3 min) • Transilien N, L and U (Sèvres stations, 12–14-min walk)
                     </p>
 
                     <div className="mt-4 rounded-lg overflow-hidden shadow-md border border-light">

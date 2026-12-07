@@ -5,7 +5,7 @@ import { FR_TO_EN, SITE_URL } from "@/config/i18n";
 export const metadata = {
   title: "Contact & RDV ⭐ Ostéopathe Sèvres & Paris 15",
   description:
-    "Prenez rendez-vous en ligne avec Hilary Farid, Ostéopathe D.O. à Sèvres et Paris 15. Horaires, accès (Métro/Tram) et formulaire de contact direct.",
+    "Prenez rendez-vous en ligne avec Hilary Farid, Ostéopathe D.O. à Sèvres et Paris 15. Horaires, accès (métro, bus, Transilien) et formulaire de contact direct.",
   alternates: {
     canonical: "https://www.hilaryfarid-osteopathe.fr/contact",
     languages: {

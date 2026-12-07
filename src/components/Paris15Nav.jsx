@@ -7,18 +7,24 @@ import MobileSummary from "@/components/MobileSummary";
 const SECTIONS_FR = [
   { id: "cabinet", label: "Le cabinet & Galerie" },
   { id: "osteopathe", label: "Votre ostéopathe" },
+  { id: "consultation", label: "Déroulé d'une séance" },
+  { id: "specialites", label: "Pour qui ?" },
   { id: "avis", label: "Avis patients" },
+  { id: "tarifs", label: "Tarifs" },
   { id: "pourquoi", label: "Pourquoi à Paris 15 ?" },
-  { id: "acces", label: "Adresse & accès" },
+  { id: "acces", label: "Adresse & horaires" },
   { id: "faq", label: "FAQ" },
 ];
 
 const SECTIONS_EN = [
   { id: "cabinet", label: "The Clinic & Gallery" },
   { id: "osteopathe", label: "Your Osteopath" },
+  { id: "consultation", label: "What happens" },
+  { id: "specialites", label: "Who is it for?" },
   { id: "avis", label: "Patient Reviews" },
+  { id: "tarifs", label: "Prices" },
   { id: "pourquoi", label: "Why Paris 15?" },
-  { id: "acces", label: "Address & Access" },
+  { id: "acces", label: "Address & Hours" },
   { id: "faq", label: "FAQ" },
 ];
 

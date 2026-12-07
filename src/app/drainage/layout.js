@@ -10,7 +10,7 @@ export const metadata = {
   openGraph: {
     title: "Drainage Lymphatique Renata França | Hilary Farid Ostéopathe",
     description:
-      "L'expertise du drainage Renata França combinée à une approche ostéopathique. Résultats immédiats sur les gonflements et la silhouette à Sèvres & Paris 15.",
+      "L'expertise du drainage Renata França combinée à une approche ostéopathique. Sensation de légèreté dès la première séance, à Sèvres & Paris 15.",
     url: "https://www.hilaryfarid-osteopathe.fr/drainage",
     type: "website",
   },

@@ -4,7 +4,7 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import SevresNav from "@/components/SevresNav";
 import { IconCheck, IconMapPin } from "@/components/icons/UiIcons";
-import { SEVRES_RATING } from "@/config/siteConfig";
+import { SEVRES_RATING, OPENING_HOURS_SEVRES, OPEN_DAYS_SEVRES_FR } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
@@ -26,12 +26,7 @@ const SEVRES_SCHEMAS = [
     priceRange: "60€ – 90€",
     legalName: "Hilary Farid – Ostéopathe DO",
     taxID: "90179515300013",
-    openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday",    opens: "12:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "15:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday",    opens: "09:00", closes: "20:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday",  opens: "10:00", closes: "13:00" },
-    ],
+    openingHoursSpecification: OPENING_HOURS_SEVRES,
     sameAs: [
       "https://www.doctolib.fr/osteopathe/sevres/hilary-farid",
       "https://share.google/vyqDUNKOo1q0HmayO",
@@ -64,7 +59,7 @@ const SEVRES_SCHEMAS = [
         name: "Le cabinet est-il accessible en transports depuis Sèvres ?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Oui, situé au 104 Grande Rue, le cabinet est proche de la gare de Sèvres, du tramway T2 et de plusieurs lignes de bus.",
+          text: "Oui. Le cabinet se trouve au 104 Grande Rue, 92310 Sèvres, à 1 min à pied de l'arrêt « Square de la Forge » (bus 426) et à 3 min de l'arrêt « Place Gabriel Péri » (bus 171). Les gares de Sèvres Rive Gauche (Transilien N) et de Sèvres – Ville-d'Avray (Transilien L et U) sont à environ 12 et 14 min à pied. Depuis le métro Pont de Sèvres (ligne 9) ou le tramway T2 (Musée de Sèvres), comptez environ 7 min de trajet en bus 426 ou 171.",
         },
       },
       {
@@ -72,7 +67,7 @@ const SEVRES_SCHEMAS = [
         name: "Comment prendre rendez-vous au cabinet d'ostéopathie de Sèvres ?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Les rendez-vous se prennent via Doctolib ou par téléphone. Les consultations sont ouvertes du lundi au samedi.",
+          text: `Les rendez-vous se prennent via Doctolib ou par téléphone. Le cabinet de Sèvres est ouvert le ${OPEN_DAYS_SEVRES_FR}.`,
         },
       },
       {
@@ -107,7 +102,7 @@ export default function SevresPage() {
           className="absolute inset-0 object-cover"
         />
         <div className="absolute inset-0 bg-black/50 flex flex-col justify-center items-center text-center px-6">
-          <FadeIn>
+          <div>{/* hero hors .reveal : visible dès le premier rendu (LCP) */}
             <h1 className="text-4xl md:text-5xl font-semibold text-offwhite drop-shadow-lg">
               Cabinet d'Ostéopathie – Sèvres (92)
             </h1>
@@ -126,7 +121,7 @@ export default function SevresPage() {
             >
               Prendre RDV Doctolib
             </button>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
@@ -254,7 +249,7 @@ export default function SevresPage() {
                 <p className="text-center text-graywarm mt-4 text-base md:text-lg">
                   <IconMapPin className="w-5 h-5 text-primary inline-block align-text-bottom mr-1" /><strong>104 Grande Rue, 92310 Sèvres</strong>
                   <br />
-                  À proximité immédiate de la gare, du tramway T2 et de plusieurs lignes de bus.
+                  À 1 min à pied du bus 426 (Square de la Forge) et à 3 min du bus 171 (Place Gabriel Péri).
                 </p>
                 <div className="mt-10 rounded-lg overflow-hidden shadow-xl">
                   <iframe
@@ -279,7 +274,7 @@ export default function SevresPage() {
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">Comment accéder au cabinet en transports en commun ?</summary>
-                    <p className="mt-2 text-graywarm text-sm">Le cabinet est situé sur la Grande Rue de Sèvres, à proximité de la gare, du tramway T2 et de plusieurs lignes de bus. L'adresse exacte est : 104 Grande Rue, 92310 Sèvres.</p>
+                    <p className="mt-2 text-graywarm text-sm">Le cabinet se trouve au 104 Grande Rue, 92310 Sèvres, à 1 min à pied de l'arrêt « Square de la Forge » (bus 426) et à 3 min de l'arrêt « Place Gabriel Péri » (bus 171). Les gares de Sèvres Rive Gauche (Transilien N) et de Sèvres – Ville-d'Avray (Transilien L et U) sont à environ 12 et 14 min à pied. Depuis le métro Pont de Sèvres (ligne 9) ou le tramway T2 (Musée de Sèvres), comptez environ 7 min de trajet en bus 426 ou 171.</p>
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">Puis-je venir avec une poussette ou mon nourrisson ?</summary>
@@ -287,7 +282,7 @@ export default function SevresPage() {
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">Proposez-vous le drainage Renata França à Sèvres ?</summary>
-                    <p className="mt-2 text-graywarm text-sm">Oui. Le drainage Renata França est une technique manuelle spécifique différente du drainage lymphatique médical remboursé par la Sécurité sociale. Les séances ont lieu au cabinet de Sèvres et à Paris 15.</p>
+                    <p className="mt-2 text-graywarm text-sm">Oui. Le drainage Renata França est une technique manuelle spécifique différente du drainage lymphatique médical remboursé par la Sécurité sociale. Les séances ont lieu au cabinet de Sèvres et à Paris 15.{" "}<Link href="/drainage/sevres" className="text-secondary font-semibold underline underline-offset-4 hover:text-primary">Drainage Renata França à Sèvres →</Link></p>
                   </details>
                 </div>
               </section>
@@ -297,7 +292,7 @@ export default function SevresPage() {
             <FadeIn>
               <section className="bg-offwhite border border-light rounded-2xl shadow-sm p-8 md:p-10 text-center">
                 <h2 className="text-3xl font-semibold text-primary">Prendre rendez-vous à Sèvres</h2>
-                <p className="mt-3 text-graywarm">Consultations disponibles du lundi au samedi.</p>
+                <p className="mt-3 text-graywarm">Consultations le {OPEN_DAYS_SEVRES_FR}.</p>
                 <button
                   type="button"
                   className="trigger-booking-modal mt-6 inline-block bg-doctolib text-white font-bold px-10 py-4 rounded-full hover:bg-doctolib-dark transition shadow-md"

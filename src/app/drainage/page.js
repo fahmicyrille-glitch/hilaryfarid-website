@@ -18,11 +18,8 @@ import {
   IconCellulite,
   IconDetox,
   IconRelax,
-  IconImmunity,
   IconDigestion,
-  IconRecovery,
   IconPregnancy,
-  IconFertility,
 } from "@/components/icons/BenefitIcons";
 
 export default function DrainageLymphatiquePage() {
@@ -58,7 +55,7 @@ export default function DrainageLymphatiquePage() {
               provider: { "@type": "Person", "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid" },
               areaServed: ["Paris 15", "Sèvres"],
               description:
-                "Séance de drainage Renata França réalisée par Hilary Farid, ostéopathe DO. Technique manuelle spécifique, différente du drainage lymphatique médical. Objectifs : sensation de légèreté, confort circulatoire, détente.",
+                "Séance de drainage Renata França réalisée par Hilary Farid, ostéopathe DO. Technique manuelle spécifique, différente du drainage lymphatique médical. Objectifs : sensation de légèreté, détente.",
             },
             {
               "@context": "https://schema.org",
@@ -106,7 +103,7 @@ export default function DrainageLymphatiquePage() {
                 {
                   "@type": "Question",
                   name: "Peut-on faire un drainage Renata França pendant la grossesse ?",
-                  acceptedAnswer: { "@type": "Answer", text: "Selon le terme et votre situation, cela peut être envisagé pour améliorer le confort circulatoire. Un avis médical peut être recommandé en cas de doute." },
+                  acceptedAnswer: { "@type": "Answer", text: "Selon le terme et votre situation, cela peut être envisagé pour une sensation de jambes plus légères. Un avis médical peut être recommandé en cas de doute." },
                 },
                 {
                   "@type": "Question",
@@ -128,21 +125,22 @@ export default function DrainageLymphatiquePage() {
       <DrainageNav />
 
       {/* ========= HERO (Optimisé CRO) ========= */}
-      <FadeIn>
+      {/* Hero volontairement hors FadeIn/.reveal : visible dès le premier rendu (LCP) */}
         <section className="bg-offwhite py-16 px-6 xl:pl-72">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
             <div>
-              <p className="uppercase tracking-[0.25em] text-sm text-secondary mb-3">
-                Drainage lymphatique • Méthode Renata França
-              </p>
-
-              <h1 className="text-4xl md:text-5xl font-semibold text-primary leading-tight">
-                Légèreté, confort <br /> & silhouette visiblement affinée.
+              <h1 className="uppercase tracking-[0.25em] text-sm text-secondary mb-3 font-normal">
+                Drainage lymphatique Renata França à Sèvres &amp; Paris 15
               </h1>
+
+              {/* Sous-titre : même style visuel que l'ancien H1 */}
+              <p className="text-4xl md:text-5xl font-semibold text-primary leading-tight">
+                Légèreté, confort <br /> & sensation de corps plus léger.
+              </p>
 
               {/* TEXTE MODIFIÉ POUR LA CONVERSION */}
               <p className="mt-6 text-lg text-graywarm leading-relaxed">
-                Alliez l’efficacité spectaculaire de la méthode <strong>Renata França</strong> à l'expertise anatomique d’une <strong>ostéopathe D.O</strong>. Un drainage profond, précis et sécuritaire pour relancer votre métabolisme, soulager vos jambes lourdes et affiner votre silhouette.
+                Alliez la méthode <strong>Renata França</strong> à l'expertise anatomique d’une <strong>ostéopathe D.O</strong>. Une méthode précise et adaptée, pour une sensation de jambes légères, de ventre dégonflé et de bien-être.
               </p>
 
               {/* En bref — résumé factuel court, format citable par les moteurs IA */}
@@ -188,16 +186,16 @@ export default function DrainageLymphatiquePage() {
                 ))}
               </div>
 
-              {/* Tarifs visibles */}
+              {/* Tarifs visibles — chaque prix mène à la page du cabinet */}
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
+                <a href="/drainage/paris15" className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm hover:border-secondary transition">
                   <span className="text-xl font-bold text-primary">160 €</span>
-                  <span className="text-xs text-graywarm leading-tight">Paris 15<br/>(corps entier)</span>
-                </div>
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
+                  <span className="text-xs text-graywarm leading-tight">Paris 15<br/>(corps entier) →</span>
+                </a>
+                <a href="/drainage/sevres" className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm hover:border-secondary transition">
                   <span className="text-xl font-bold text-primary">180 €</span>
-                  <span className="text-xs text-graywarm leading-tight">Sèvres<br/>(corps entier)</span>
-                </div>
+                  <span className="text-xs text-graywarm leading-tight">Sèvres<br/>(corps entier) →</span>
+                </a>
                 <a href="/tarifs" className="text-xs text-secondary font-semibold underline underline-offset-4 hover:text-primary">
                   Voir tous les tarifs →
                 </a>
@@ -218,7 +216,6 @@ export default function DrainageLymphatiquePage() {
             </div>
           </div>
         </section>
-      </FadeIn>
 
       {/* ========= PRESENTATION ========= */}
       <SlideUp>
@@ -233,10 +230,7 @@ export default function DrainageLymphatiquePage() {
 
               <p className="mt-4 text-base text-graywarm leading-relaxed">
                 Le système lymphatique est un réseau essentiel à l’équilibre du corps.
-                Il participe à l’<strong>immunité</strong>, à l’
-                <strong>évacuation des liquides</strong>, à l’
-                <strong>élimination de certains déchets</strong> et au
-                <strong> confort digestif</strong>.
+                Il participe notamment à l’<strong>évacuation des liquides</strong>.
               </p>
             </div>
 
@@ -276,6 +270,18 @@ export default function DrainageLymphatiquePage() {
 
             </div>
 
+            {/* Choix du cabinet — pages dédiées */}
+            <div className="mt-10 grid sm:grid-cols-2 gap-4">
+              <a href="/drainage/paris15" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
+                <p className="text-xl font-semibold text-primary">Drainage Renata França à Paris 15 →</p>
+                <p className="mt-2 text-sm text-graywarm">28 rue Letellier · métro Commerce · 160 € la séance</p>
+              </a>
+              <a href="/drainage/sevres" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
+                <p className="text-xl font-semibold text-primary">Drainage Renata França à Sèvres →</p>
+                <p className="mt-2 text-sm text-graywarm">104 Grande Rue · bus 426 et 171 · 180 € la séance</p>
+              </a>
+            </div>
+
             {/* Qui est Renata França */}
             <div className="mt-10 rounded-2xl border bg-white p-7 shadow-sm">
               <h3 className="text-xl font-semibold text-primary">
@@ -285,7 +291,7 @@ export default function DrainageLymphatiquePage() {
                 <strong>Renata França</strong> est une thérapeute brésilienne à l’origine du <strong>massage brésilien</strong> qui porte aujourd’hui son nom dans le monde entier. Formée aux techniques traditionnelles de drainage au Brésil, elle a développé une méthode propre — parfois appelée simplement <strong>« massage Renata »</strong> ou <strong>« drainage brésilien »</strong> — aujourd’hui enseignée dans plusieurs pays via son centre de formation, le SPA Renata França.
               </p>
               <p className="mt-3 text-base text-graywarm leading-relaxed">
-                En France, la méthode Renata França s’est imposée comme une référence du bien-être corporel, entre confort circulatoire et sensation de légèreté immédiate.
+                En France, la méthode Renata França s’est imposée comme une référence du bien-être corporel, entre détente et sensation de légèreté.
               </p>
             </div>
           </div>
@@ -324,13 +330,13 @@ export default function DrainageLymphatiquePage() {
                   icon: IconLegs,
                 },
                 {
-                  title: "Cellulite",
-                  text: "Peut contribuer à améliorer l’aspect peau d’orange et raffermir.",
+                  title: "Peau",
+                  text: "Sensation de peau plus lisse et tonique.",
                   icon: IconCellulite,
                 },
                 {
-                  title: "Détoxification",
-                  text: "Aide l’organisme à éliminer certains déchets et toxines stockés.",
+                  title: "Sensation de légèreté",
+                  text: "Un corps qui se sent plus léger après la séance.",
                   icon: IconDetox,
                 },
                 {
@@ -339,29 +345,14 @@ export default function DrainageLymphatiquePage() {
                   icon: IconRelax,
                 },
                 {
-                  title: "Immunité",
-                  text: "Le système lymphatique étant lié à l’immunité, l’objectif est de soutenir ses fonctions.",
-                  icon: IconImmunity,
-                },
-                {
-                  title: "Digestion",
-                  text: "Peut aider à diminuer les ballonnements et améliorer le confort digestif.",
+                  title: "Ventre",
+                  text: "Sensation de ventre dégonflé et plus confortable.",
                   icon: IconDigestion,
                 },
                 {
-                  title: "Cicatrisation / post-op",
-                  text: "Dans certains contextes, peut accompagner la récupération (selon avis médical).",
-                  icon: IconRecovery,
-                },
-                {
                   title: "Grossesse",
-                  text: "Selon le terme, peut aider à soulager inconfort circulatoire et gonflements.",
+                  text: "Selon le terme, sensation de jambes plus légères (avis médical en cas de doute).",
                   icon: IconPregnancy,
-                },
-                {
-                  title: "Fertilité / PMA",
-                  text: "Peut contribuer au bien-être global et à la gestion du stress (accompagnement).",
-                  icon: IconFertility,
                 },
               ].map((b) => (
                 <FadeIn key={b.title}>
@@ -480,9 +471,8 @@ export default function DrainageLymphatiquePage() {
                   "Grossesse & Post-partum",
                   "Récupération Sportive",
                   "Sédentarité & Télétravail",
-                  "Troubles hormonaux (PMA, Ménopause)",
+                  "Moments de vie (grossesse, ménopause)",
                   "Jambes lourdes & Rétention",
-                  "Préparation & Récupération Post-Opératoire",
                 ].map((t) => (
                   <div key={t} className="rounded-2xl border bg-white p-4 shadow-sm flex items-center">
                     <p className="text-sm font-medium text-primary">{t}</p>
@@ -535,7 +525,7 @@ export default function DrainageLymphatiquePage() {
                 {
                   /* TITRE ET TEXTE MODIFIÉS POUR LA CONVERSION */
                   title: "La sécurité d'une Ostéopathe D.O.",
-                  text: "Contrairement à un institut classique, ma connaissance approfondie de l’anatomie et du système vasculaire me permet d'adapter parfaitement la pression et les manœuvres à votre physiologie.",
+                  text: "Contrairement à un institut classique, ma connaissance de l’anatomie me permet d'adapter la pression et les gestes à votre morphologie.",
                 },
                 {
                   title: "Méthode Renata França",
@@ -592,7 +582,7 @@ export default function DrainageLymphatiquePage() {
                   />
                 </div>
                 <p className="mt-3 text-xs text-graywarm">
-                  Exemple visuel – sensation de légèreté et diminution des gonflements.
+                  Exemple visuel – sensation de jambes plus légères.
                 </p>
               </div>
 
@@ -607,7 +597,7 @@ export default function DrainageLymphatiquePage() {
                   />
                 </div>
                 <p className="mt-3 text-xs text-graywarm">
-                  Exemple visuel – amélioration possible du confort abdominal.
+                  Exemple visuel – sensation de ventre dégonflé.
                 </p>
               </div>
             </div>
@@ -681,7 +671,7 @@ export default function DrainageLymphatiquePage() {
                   },
                   {
                     q: "Peut-on faire un drainage pendant la grossesse ?",
-                    a: "Selon le terme et votre situation, cela peut être envisagé pour améliorer le confort circulatoire. En cas de doute, un avis médical peut être recommandé.",
+                    a: "Selon le terme et votre situation, cela peut être envisagé pour une sensation de jambes plus légères. En cas de doute, un avis médical peut être recommandé.",
                   },
                   {
                     q: "Quelle différence avec un massage classique ?",

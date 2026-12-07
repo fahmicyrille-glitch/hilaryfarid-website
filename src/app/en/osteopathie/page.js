@@ -419,7 +419,7 @@ export default function OsteopathieEnPage() {
 
             <div className="mt-10 bg-white/60 backdrop-blur-sm border border-light/80 rounded-xl p-5 max-w-md mx-auto text-center shadow-sm">
               <p className="text-graywarm text-base">
-                ⏱ An osteopathy session lasts on average <strong className="text-primary font-bold">55 minutes</strong>.
+                A consultation includes <strong className="text-primary font-bold">a discussion, an assessment and then the appropriate hands-on treatment</strong>.
               </p>
             </div>
           </div>

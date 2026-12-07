@@ -14,11 +14,8 @@ import {
   IconCellulite,
   IconDetox,
   IconRelax,
-  IconImmunity,
   IconDigestion,
-  IconRecovery,
   IconPregnancy,
-  IconFertility,
 } from "@/components/icons/BenefitIcons";
 
 export const metadata = {
@@ -61,7 +58,7 @@ export default function DrainageEnPage() {
               provider: { "@type": "Person", "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid" },
               areaServed: ["Paris 15", "Sèvres"],
               description:
-                "A Renata França drainage session performed by Hilary Farid, Osteopath D.O. A specific manual technique, different from medical lymphatic drainage. Goals: a feeling of lightness, circulatory comfort, relaxation.",
+                "A Renata França drainage session performed by Hilary Farid, Osteopath D.O. A specific manual technique, different from medical lymphatic drainage. Goals: a feeling of lightness, relaxation.",
             },
             {
               "@context": "https://schema.org",
@@ -109,7 +106,7 @@ export default function DrainageEnPage() {
                 {
                   "@type": "Question",
                   name: "Can I have Renata França drainage during pregnancy?",
-                  acceptedAnswer: { "@type": "Answer", text: "Depending on your stage of pregnancy and situation, it may be considered to improve circulatory comfort. Medical advice is recommended if in doubt." },
+                  acceptedAnswer: { "@type": "Answer", text: "Depending on your stage of pregnancy and situation, it may be considered for a feeling of lighter legs. Medical advice is recommended if in doubt." },
                 },
                 {
                   "@type": "Question",
@@ -125,20 +122,21 @@ export default function DrainageEnPage() {
       <DrainageNav />
 
       {/* ========= HERO ========= */}
-      <FadeIn>
+      {/* Hero volontairement hors FadeIn/.reveal : visible dès le premier rendu (LCP) */}
         <section className="bg-offwhite py-16 px-6 xl:pl-72">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
             <div>
-              <p className="uppercase tracking-[0.25em] text-sm text-secondary mb-3">
-                Lymphatic Drainage • Renata França Method
-              </p>
-
-              <h1 className="text-4xl md:text-5xl font-semibold text-primary leading-tight">
-                Lightness, comfort <br /> & a visibly slimmer figure.
+              <h1 className="uppercase tracking-[0.25em] text-sm text-secondary mb-3 font-normal">
+                Renata França Lymphatic Drainage in Sèvres &amp; Paris 15
               </h1>
 
+              {/* Subtitle: same visual style as the former H1 */}
+              <p className="text-4xl md:text-5xl font-semibold text-primary leading-tight">
+                Lightness, comfort <br /> & a feeling of a lighter body.
+              </p>
+
               <p className="mt-6 text-lg text-graywarm leading-relaxed">
-                Combining the striking effectiveness of the <strong>Renata França</strong> method with the anatomical expertise of an <strong>Osteopath D.O.</strong> Deep, precise, safe drainage to boost your metabolism, relieve heavy legs and sculpt your figure. English spoken throughout.
+                Combining the <strong>Renata França</strong> method with the anatomical expertise of an <strong>Osteopath D.O.</strong> A precise, tailored method for a feeling of lighter legs, a flatter tummy and wellbeing. English spoken throughout.
               </p>
 
               <div className="mt-6 flex items-center gap-2">
@@ -179,14 +177,14 @@ export default function DrainageEnPage() {
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
+                <a href="/en/drainage/paris15" className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm hover:border-secondary transition">
                   <span className="text-xl font-bold text-primary">€160</span>
-                  <span className="text-xs text-graywarm leading-tight">Paris 15<br/>(full body)</span>
-                </div>
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
+                  <span className="text-xs text-graywarm leading-tight">Paris 15<br/>(full body) →</span>
+                </a>
+                <a href="/en/drainage/sevres" className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm hover:border-secondary transition">
                   <span className="text-xl font-bold text-primary">€180</span>
-                  <span className="text-xs text-graywarm leading-tight">Sèvres<br/>(full body)</span>
-                </div>
+                  <span className="text-xs text-graywarm leading-tight">Sèvres<br/>(full body) →</span>
+                </a>
                 <a href="/en/tarifs" className="text-xs text-secondary font-semibold underline underline-offset-4 hover:text-primary">
                   See all pricing →
                 </a>
@@ -206,7 +204,6 @@ export default function DrainageEnPage() {
             </div>
           </div>
         </section>
-      </FadeIn>
 
       {/* ========= WHAT IS LYMPH ========= */}
       <SlideUp>
@@ -220,9 +217,7 @@ export default function DrainageEnPage() {
 
               <p className="mt-4 text-base text-graywarm leading-relaxed">
                 The lymphatic system is a network essential to the body's balance.
-                It plays a role in <strong>immunity</strong>, <strong>fluid drainage</strong>,
-                the <strong>elimination of certain waste products</strong>, and
-                <strong> digestive comfort</strong>.
+                Among other things, it plays a role in <strong>fluid drainage</strong>.
               </p>
             </div>
 
@@ -260,6 +255,18 @@ export default function DrainageEnPage() {
               </div>
 
             </div>
+
+            {/* Choose your clinic — dedicated pages */}
+            <div className="mt-10 grid sm:grid-cols-2 gap-4">
+              <a href="/en/drainage/paris15" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
+                <p className="text-xl font-semibold text-primary">Renata França drainage in Paris 15 →</p>
+                <p className="mt-2 text-sm text-graywarm">28 rue Letellier · Commerce metro · €160 per session</p>
+              </a>
+              <a href="/en/drainage/sevres" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
+                <p className="text-xl font-semibold text-primary">Renata França drainage in Sèvres →</p>
+                <p className="mt-2 text-sm text-graywarm">104 Grande Rue · bus 426 and 171 · €180 per session</p>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -296,13 +303,13 @@ export default function DrainageEnPage() {
                   icon: IconLegs,
                 },
                 {
-                  title: "Cellulite",
-                  text: "May help improve the appearance of cellulite and firm the skin.",
+                  title: "Skin",
+                  text: "A feeling of smoother, more toned skin.",
                   icon: IconCellulite,
                 },
                 {
-                  title: "Detoxification",
-                  text: "Helps the body eliminate certain stored waste and toxins.",
+                  title: "Feeling of Lightness",
+                  text: "A body that feels lighter after the session.",
                   icon: IconDetox,
                 },
                 {
@@ -311,29 +318,14 @@ export default function DrainageEnPage() {
                   icon: IconRelax,
                 },
                 {
-                  title: "Immunity",
-                  text: "As the lymphatic system is linked to immunity, the goal is to support its function.",
-                  icon: IconImmunity,
-                },
-                {
-                  title: "Digestion",
-                  text: "May help reduce bloating and improve digestive comfort.",
+                  title: "Tummy",
+                  text: "A feeling of a flatter, more comfortable tummy.",
                   icon: IconDigestion,
                 },
                 {
-                  title: "Healing / Post-Surgery",
-                  text: "In some contexts, may support recovery (subject to medical advice).",
-                  icon: IconRecovery,
-                },
-                {
                   title: "Pregnancy",
-                  text: "Depending on the stage, may help relieve circulatory discomfort and swelling.",
+                  text: "Depending on the stage, a feeling of lighter legs (medical advice if in doubt).",
                   icon: IconPregnancy,
-                },
-                {
-                  title: "Fertility / IVF",
-                  text: "May contribute to overall wellbeing and stress management (supportive care).",
-                  icon: IconFertility,
                 },
               ].map((b) => (
                 <FadeIn key={b.title}>
@@ -451,9 +443,8 @@ export default function DrainageEnPage() {
                   "Pregnancy & Post-partum",
                   "Sports Recovery",
                   "Sedentary Lifestyle & Remote Work",
-                  "Hormonal Changes (IVF, Menopause)",
+                  "Life Stages (Pregnancy, Menopause)",
                   "Heavy Legs & Retention",
-                  "Pre/Post-Surgery Recovery",
                 ].map((t) => (
                   <div key={t} className="rounded-2xl border bg-white p-4 shadow-sm flex items-center">
                     <p className="text-sm font-medium text-primary">{t}</p>
@@ -505,7 +496,7 @@ export default function DrainageEnPage() {
               {[
                 {
                   title: "The safety of an Osteopath D.O.",
-                  text: "Unlike a standard spa or beauty salon, my in-depth knowledge of anatomy and the vascular system lets me perfectly adapt pressure and movements to your physiology.",
+                  text: "Unlike a standard spa or beauty salon, my knowledge of anatomy lets me adapt pressure and movements to your body.",
                 },
                 {
                   title: "The Renata França Method",
@@ -561,7 +552,7 @@ export default function DrainageEnPage() {
                   />
                 </div>
                 <p className="mt-3 text-xs text-graywarm">
-                  Visual example – a feeling of lightness and reduced swelling.
+                  Visual example – a feeling of lighter legs.
                 </p>
               </div>
 
@@ -575,7 +566,7 @@ export default function DrainageEnPage() {
                   />
                 </div>
                 <p className="mt-3 text-xs text-graywarm">
-                  Visual example – possible improvement in abdominal comfort.
+                  Visual example – a feeling of a flatter tummy.
                 </p>
               </div>
             </div>
@@ -649,7 +640,7 @@ export default function DrainageEnPage() {
                   },
                   {
                     q: "Can I have drainage during pregnancy?",
-                    a: "Depending on your stage and situation, it may be considered to improve circulatory comfort. If in doubt, medical advice may be recommended.",
+                    a: "Depending on your stage and situation, it may be considered for a feeling of lighter legs. If in doubt, medical advice may be recommended.",
                   },
                   {
                     q: "How is it different from a regular massage?",

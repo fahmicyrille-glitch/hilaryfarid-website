@@ -190,6 +190,10 @@ export default function TarifsPage() {
                       </div>
                     ))}
                   </div>
+                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 px-2">
+                    <a href="/drainage/paris15" className="text-sm text-secondary font-semibold underline underline-offset-4 hover:text-primary">Drainage Renata França à Paris 15 →</a>
+                    <a href="/drainage/sevres" className="text-sm text-secondary font-semibold underline underline-offset-4 hover:text-primary">Drainage Renata França à Sèvres →</a>
+                  </div>
 
                   {/* ===== CURE DE 5 SÉANCES ===== */}
                   <div className="mt-8 pt-8 border-t border-graywarm/20">

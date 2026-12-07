@@ -82,6 +82,18 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/drainage/paris15`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/drainage/sevres`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/carte-cadeau`,
       lastModified: "2026-06-11",
       changeFrequency: "monthly",
@@ -134,19 +146,7 @@ export default function sitemap() {
       lastModified: "2026-06-07",
       changeFrequency: "monthly",
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/mentions-legales`,
-      lastModified: "2025-01-01",
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
-    {
-      url: `${baseUrl}/politique-confidentialite`,
-      lastModified: "2025-01-01",
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
+    },
     // ===== English pages (full site) =====
     {
       url: `${baseUrl}/en`,
@@ -227,6 +227,18 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/en/drainage/paris15`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/en/drainage/sevres`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/en/carte-cadeau`,
       lastModified: "2026-07-15",
       changeFrequency: "monthly",
@@ -279,18 +291,6 @@ export default function sitemap() {
       lastModified: "2026-07-15",
       changeFrequency: "monthly",
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/en/mentions-legales`,
-      lastModified: "2026-07-15",
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
-    {
-      url: `${baseUrl}/en/politique-confidentialite`,
-      lastModified: "2026-07-15",
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
+    },
   ];
 }
