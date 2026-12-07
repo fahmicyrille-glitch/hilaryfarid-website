@@ -44,11 +44,22 @@ export function getAlternatePath(pathname) {
   return FR_TO_EN[pathname] ?? null;
 }
 
-/** Construit l'objet `alternates.languages` pour les metadata Next.js d'une page FR qui a un équivalent EN. */
+/** URL canonique absolue d'un chemin (l'accueil garde la forme sans slash final du layout racine). */
+function canonicalUrl(pathname) {
+  return pathname === "/" ? SITE_URL : `${SITE_URL}${pathname}`;
+}
+
+/**
+ * Construit l'objet `alternates` des metadata Next.js d'une page FR : canonical vers SA PROPRE URL
+ * + hreflang si un équivalent EN existe.
+ * Le canonical est indispensable ici : un `alternates` déclaré par une page remplace entièrement
+ * celui des layouts parents (dont le canonical vers l'accueil du layout racine).
+ */
 export function hreflangFor(pathnameFr) {
   const en = FR_TO_EN[pathnameFr];
-  if (!en) return undefined;
+  if (!en) return { canonical: canonicalUrl(pathnameFr) };
   return {
+    canonical: canonicalUrl(pathnameFr),
     languages: {
       "fr-FR": `${SITE_URL}${pathnameFr}`,
       "en-US": `${SITE_URL}${en}`,
@@ -57,11 +68,12 @@ export function hreflangFor(pathnameFr) {
   };
 }
 
-/** Idem pour une page EN. */
+/** Idem pour une page EN : canonical vers SA PROPRE URL EN. */
 export function hreflangForEn(pathnameEn) {
   const fr = EN_TO_FR[pathnameEn];
-  if (!fr) return undefined;
+  if (!fr) return { canonical: canonicalUrl(pathnameEn) };
   return {
+    canonical: canonicalUrl(pathnameEn),
     languages: {
       "fr-FR": `${SITE_URL}${fr}`,
       "en-US": `${SITE_URL}${pathnameEn}`,
