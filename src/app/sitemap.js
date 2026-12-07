@@ -82,6 +82,18 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/drainage/paris15`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/drainage/sevres`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/carte-cadeau`,
       lastModified: "2026-06-11",
       changeFrequency: "monthly",

@@ -188,16 +188,16 @@ export default function DrainageLymphatiquePage() {
                 ))}
               </div>
 
-              {/* Tarifs visibles */}
+              {/* Tarifs visibles — chaque prix mène à la page du cabinet */}
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
+                <a href="/drainage/paris15" className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm hover:border-secondary transition">
                   <span className="text-xl font-bold text-primary">160 €</span>
-                  <span className="text-xs text-graywarm leading-tight">Paris 15<br/>(corps entier)</span>
-                </div>
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
+                  <span className="text-xs text-graywarm leading-tight">Paris 15<br/>(corps entier) →</span>
+                </a>
+                <a href="/drainage/sevres" className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm hover:border-secondary transition">
                   <span className="text-xl font-bold text-primary">180 €</span>
-                  <span className="text-xs text-graywarm leading-tight">Sèvres<br/>(corps entier)</span>
-                </div>
+                  <span className="text-xs text-graywarm leading-tight">Sèvres<br/>(corps entier) →</span>
+                </a>
                 <a href="/tarifs" className="text-xs text-secondary font-semibold underline underline-offset-4 hover:text-primary">
                   Voir tous les tarifs →
                 </a>
@@ -274,6 +274,18 @@ export default function DrainageLymphatiquePage() {
                 </p>
               </div>
 
+            </div>
+
+            {/* Choix du cabinet — pages dédiées */}
+            <div className="mt-10 grid sm:grid-cols-2 gap-4">
+              <a href="/drainage/paris15" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
+                <p className="text-xl font-semibold text-primary">Drainage Renata França à Paris 15 →</p>
+                <p className="mt-2 text-sm text-graywarm">28 rue Letellier · métro Commerce · 160 € la séance</p>
+              </a>
+              <a href="/drainage/sevres" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
+                <p className="text-xl font-semibold text-primary">Drainage Renata França à Sèvres →</p>
+                <p className="mt-2 text-sm text-graywarm">104 Grande Rue · gare et tramway T2 · 180 € la séance</p>
+              </a>
             </div>
 
             {/* Qui est Renata França */}
