@@ -5,7 +5,7 @@ import { hreflangForEn } from "@/config/i18n";
 export const metadata = {
   title: "Contact & Appointments — Osteopath Sèvres & Paris 15",
   description:
-    "Book an appointment online with Hilary Farid, Osteopath D.O. in Sèvres and Paris 15. Hours, directions (Metro/Tram) and a direct contact form. English spoken.",
+    "Book an appointment online with Hilary Farid, Osteopath D.O. in Sèvres and Paris 15. Hours, directions (metro, bus, Transilien) and a direct contact form. English spoken.",
   alternates: hreflangForEn("/en/contact"),
   openGraph: {
     title: "Book an Appointment with Hilary Farid | Osteopath Sèvres & Paris 15",

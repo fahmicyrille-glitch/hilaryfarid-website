@@ -284,7 +284,7 @@ export default function DrainageLymphatiquePage() {
               </a>
               <a href="/drainage/sevres" className="rounded-2xl border bg-white p-6 shadow-sm hover:shadow-md hover:border-secondary transition">
                 <p className="text-xl font-semibold text-primary">Drainage Renata França à Sèvres →</p>
-                <p className="mt-2 text-sm text-graywarm">104 Grande Rue · gare et tramway T2 · 180 € la séance</p>
+                <p className="mt-2 text-sm text-graywarm">104 Grande Rue · bus 426 et 171 · 180 € la séance</p>
               </a>
             </div>
 

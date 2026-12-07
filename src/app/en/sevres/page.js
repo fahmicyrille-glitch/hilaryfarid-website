@@ -67,7 +67,7 @@ const SEVRES_SCHEMAS_EN = [
         name: "Is the clinic accessible by public transport from Sèvres?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, located at 104 Grande Rue, the clinic is close to Sèvres train station, the T2 tramway and several bus lines.",
+          text: "Yes. The clinic is at 104 Grande Rue, 92310 Sèvres, a 1-minute walk from the \"Square de la Forge\" stop (bus 426) and 3 minutes from the \"Place Gabriel Péri\" stop (bus 171). Sèvres Rive Gauche station (Transilien N) and Sèvres – Ville-d'Avray station (Transilien L and U) are about a 12- and 14-minute walk away. From Pont de Sèvres metro (line 9) or the T2 tram (Musée de Sèvres), take bus 426 or 171, about 7 minutes.",
         },
       },
       {
@@ -256,7 +256,7 @@ export default function SevresEnPage() {
                 <p className="text-center text-graywarm mt-4 text-base md:text-lg">
                   <IconMapPin className="w-5 h-5 text-primary inline-block align-text-bottom mr-1" /><strong>104 Grande Rue, 92310 Sèvres, France</strong>
                   <br />
-                  A short walk from the train station, the T2 tramway and several bus lines.
+                  A 1-minute walk from bus 426 (Square de la Forge) and 3 minutes from bus 171 (Place Gabriel Péri).
                 </p>
                 <div className="mt-10 rounded-lg overflow-hidden shadow-xl">
                   <iframe
@@ -281,7 +281,7 @@ export default function SevresEnPage() {
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">How do I get to the clinic by public transport?</summary>
-                    <p className="mt-2 text-graywarm text-sm">The clinic is on Sèvres' Grande Rue, close to the train station, the T2 tramway and several bus lines. The exact address is: 104 Grande Rue, 92310 Sèvres.</p>
+                    <p className="mt-2 text-graywarm text-sm">The clinic is at 104 Grande Rue, 92310 Sèvres, a 1-minute walk from the "Square de la Forge" stop (bus 426) and 3 minutes from the "Place Gabriel Péri" stop (bus 171). Sèvres Rive Gauche station (Transilien N) and Sèvres – Ville-d'Avray station (Transilien L and U) are about a 12- and 14-minute walk away. From Pont de Sèvres metro (line 9) or the T2 tram (Musée de Sèvres), take bus 426 or 171, about 7 minutes.</p>
                   </details>
                   <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
                     <summary className="font-semibold text-primary cursor-pointer">Can I bring a stroller or my infant?</summary>
