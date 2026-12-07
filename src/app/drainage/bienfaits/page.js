@@ -71,7 +71,7 @@ export default function DrainageBienfaitsPage() {
                 {
                   "@type": "Question",
                   name: "Peut-on faire un drainage Renata França pendant la grossesse ?",
-                  acceptedAnswer: { "@type": "Answer", text: "Selon le terme et votre situation, le drainage peut être envisagé pour améliorer le confort circulatoire, réduire les gonflements des jambes et apporter un effet relaxant. Un avis médical est recommandé en cas de doute." },
+                  acceptedAnswer: { "@type": "Answer", text: "Le drainage peut être envisagé, sauf pendant le 1er trimestre, pour améliorer le confort circulatoire, réduire les gonflements des jambes et apporter un effet relaxant. Un avis médical est recommandé en cas de doute." },
                 },
                 {
                   "@type": "Question",
@@ -215,11 +215,11 @@ export default function DrainageBienfaitsPage() {
                   bienfaits: [
                     {
                       titre: "Grossesse & post-partum",
-                      texte: "Selon le terme, peut aider à soulager les jambes lourdes, réduire les œdèmes de grossesse et apporter un effet relaxant bénéfique.",
+                      texte: "Sauf pendant le 1er trimestre, peut aider à soulager les jambes lourdes, réduire les œdèmes de grossesse et apporter un effet relaxant bénéfique.",
                     },
                     {
                       titre: "PMA & fertilité",
-                      texte: "Accompagnement du bien-être global et gestion du stress en période de PMA. Aucune promesse médicale — uniquement un soutien au confort.",
+                      texte: "Accompagnement du bien-être global et gestion du stress en période de PMA, pour un soutien au confort.",
                     },
                     {
                       titre: "Récupération post-opératoire",
@@ -336,7 +336,7 @@ export default function DrainageBienfaitsPage() {
                 ],
                 [
                   "Peut-on faire un drainage Renata França pendant la grossesse ?",
-                  "Selon le terme et votre situation, le drainage peut être envisagé pour le confort circulatoire et réduire les gonflements. Un avis médical est recommandé en cas de doute.",
+                  "Le drainage peut être envisagé, sauf pendant le 1er trimestre, pour le confort circulatoire et réduire les gonflements. Un avis médical est recommandé en cas de doute.",
                 ],
                 [
                   "Quelle différence avec le drainage lymphatique médical remboursé ?",

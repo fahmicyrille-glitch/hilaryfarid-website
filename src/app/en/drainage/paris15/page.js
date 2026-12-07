@@ -32,7 +32,6 @@ const PARIS15_EN = {
   faqAccess:
     "The clinic is at 28 rue Letellier, 75015 Paris, about a 3-minute walk from Commerce metro (line 8), and close to La Motte-Picquet – Grenelle (lines 6, 8 and 10) and Émile Zola (line 10).",
   cabinetPage: "/en/paris15",
-  otherCityNote: "At the Sèvres clinic, a session is €180.",
   phoneSource: "drainage_paris15_page_en",
 };
 

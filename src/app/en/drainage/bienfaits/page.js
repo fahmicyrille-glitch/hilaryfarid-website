@@ -67,7 +67,7 @@ export default function DrainageBienfaitsEnPage() {
                 {
                   "@type": "Question",
                   name: "Can I have Renata França drainage during pregnancy?",
-                  acceptedAnswer: { "@type": "Answer", text: "Depending on your stage of pregnancy and situation, drainage may be considered to improve circulatory comfort, reduce pregnancy-related swelling, and provide a relaxing effect. Medical advice is recommended if in doubt." },
+                  acceptedAnswer: { "@type": "Answer", text: "Drainage can be considered, except during the first trimester, to improve circulatory comfort, reduce pregnancy-related swelling, and provide a relaxing effect. Medical advice is recommended if in doubt." },
                 },
                 {
                   "@type": "Question",
@@ -211,11 +211,11 @@ export default function DrainageBienfaitsEnPage() {
                   bienfaits: [
                     {
                       titre: "Pregnancy & Post-partum",
-                      texte: "Depending on the stage, may help relieve heavy legs, reduce pregnancy swelling and provide a beneficial relaxing effect.",
+                      texte: "Except during the first trimester, may help relieve heavy legs, reduce pregnancy swelling and provide a beneficial relaxing effect.",
                     },
                     {
                       titre: "IVF & Fertility",
-                      texte: "Supports overall wellbeing and stress management during fertility treatment — purely for comfort and wellbeing, not a medical treatment.",
+                      texte: "Supports overall wellbeing and stress management during fertility treatment, for comfort and support.",
                     },
                     {
                       titre: "Post-Surgery Recovery",
@@ -332,7 +332,7 @@ export default function DrainageBienfaitsEnPage() {
                 ],
                 [
                   "Can I have Renata França drainage during pregnancy?",
-                  "Depending on your stage and situation, drainage may be considered for circulatory comfort and to reduce swelling. Medical advice is recommended if in doubt.",
+                  "Drainage can be considered, except during the first trimester, for circulatory comfort and to reduce swelling. Medical advice is recommended if in doubt.",
                 ],
                 [
                   "How is it different from medically reimbursed lymphatic drainage?",

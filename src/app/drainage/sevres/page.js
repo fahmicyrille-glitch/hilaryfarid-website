@@ -34,7 +34,6 @@ const SEVRES = {
   faqAccess:
     "Le cabinet se trouve au 104 Grande Rue, 92310 Sèvres, à 1 min à pied de l'arrêt « Square de la Forge » (bus 426) et à 3 min de l'arrêt « Place Gabriel Péri » (bus 171). Les gares de Sèvres Rive Gauche (Transilien N) et de Sèvres – Ville-d'Avray (Transilien L et U) sont à environ 12 et 14 min à pied. Depuis le métro Pont de Sèvres (ligne 9) ou le tramway T2 (Musée de Sèvres), comptez environ 7 min de trajet en bus 426 ou 171.",
   cabinetPage: "/sevres",
-  otherCityNote: "Au cabinet de Paris 15, la séance est à 160 €.",
   phoneSource: "drainage_sevres_page",
 };
 

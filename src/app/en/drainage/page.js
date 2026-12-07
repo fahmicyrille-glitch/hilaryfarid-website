@@ -106,7 +106,7 @@ export default function DrainageEnPage() {
                 {
                   "@type": "Question",
                   name: "Can I have Renata França drainage during pregnancy?",
-                  acceptedAnswer: { "@type": "Answer", text: "Depending on your stage of pregnancy and situation, it may be considered for a feeling of lighter legs. Medical advice is recommended if in doubt." },
+                  acceptedAnswer: { "@type": "Answer", text: "It can be considered, except during the first trimester, for a feeling of lighter legs. Medical advice is recommended if in doubt." },
                 },
                 {
                   "@type": "Question",
@@ -324,7 +324,7 @@ export default function DrainageEnPage() {
                 },
                 {
                   title: "Pregnancy",
-                  text: "Depending on the stage, a feeling of lighter legs (medical advice if in doubt).",
+                  text: "Except the first trimester, a feeling of lighter legs (medical advice if in doubt).",
                   icon: IconPregnancy,
                 },
               ].map((b) => (
@@ -640,7 +640,7 @@ export default function DrainageEnPage() {
                   },
                   {
                     q: "Can I have drainage during pregnancy?",
-                    a: "Depending on your stage and situation, it may be considered for a feeling of lighter legs. If in doubt, medical advice may be recommended.",
+                    a: "It can be considered, except during the first trimester, for a feeling of lighter legs. If in doubt, medical advice may be recommended.",
                   },
                   {
                     q: "How is it different from a regular massage?",
