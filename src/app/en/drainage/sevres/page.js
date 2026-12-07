@@ -35,7 +35,6 @@ const SEVRES_EN = {
   faqAccess:
     "The clinic is at 104 Grande Rue, 92310 Sèvres, a 1-minute walk from the \"Square de la Forge\" stop (bus 426) and 3 minutes from the \"Place Gabriel Péri\" stop (bus 171). Sèvres Rive Gauche station (Transilien N) and Sèvres – Ville-d'Avray station (Transilien L and U) are about a 12- and 14-minute walk away. From Pont de Sèvres metro (line 9) or the T2 tram (Musée de Sèvres), take bus 426 or 171, about 7 minutes.",
   cabinetPage: "/en/sevres",
-  otherCityNote: "At the Paris 15 clinic, a session is €160.",
   phoneSource: "drainage_sevres_page_en",
 };
 

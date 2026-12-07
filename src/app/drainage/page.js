@@ -103,7 +103,7 @@ export default function DrainageLymphatiquePage() {
                 {
                   "@type": "Question",
                   name: "Peut-on faire un drainage Renata França pendant la grossesse ?",
-                  acceptedAnswer: { "@type": "Answer", text: "Selon le terme et votre situation, cela peut être envisagé pour une sensation de jambes plus légères. Un avis médical peut être recommandé en cas de doute." },
+                  acceptedAnswer: { "@type": "Answer", text: "Cela peut être envisagé, sauf pendant le 1er trimestre, pour une sensation de jambes plus légères. Un avis médical peut être recommandé en cas de doute." },
                 },
                 {
                   "@type": "Question",
@@ -113,7 +113,7 @@ export default function DrainageLymphatiquePage() {
                 {
                   "@type": "Question",
                   name: "Massage brésilien, drainage brésilien, méthode Renata França... c'est la même chose ?",
-                  acceptedAnswer: { "@type": "Answer", text: "Oui. « Massage brésilien » et « drainage brésilien » sont des appellations courantes pour désigner la méthode Renata França, du nom de la thérapeute brésilienne qui l'a créée. C'est exactement la technique que je pratique à Sèvres et Paris 15." },
+                  acceptedAnswer: { "@type": "Answer", text: "Oui. « Massage brésilien » et « drainage brésilien » sont des appellations courantes pour désigner la méthode Renata França, du nom de la thérapeute brésilienne qui l'a créée. C'est exactement la technique que je pratique à Sèvres et Paris 15. Seules les personnes ayant suivi la formation originale peuvent utiliser le nom Renata França : cette certification atteste d'une formation à la méthode d'origine, ce que ne garantit pas un massage dit simplement « brésilien »." },
                 },
               ],
             },
@@ -351,7 +351,7 @@ export default function DrainageLymphatiquePage() {
                 },
                 {
                   title: "Grossesse",
-                  text: "Selon le terme, sensation de jambes plus légères (avis médical en cas de doute).",
+                  text: "Sauf 1er trimestre, sensation de jambes plus légères (avis médical en cas de doute).",
                   icon: IconPregnancy,
                 },
               ].map((b) => (
@@ -671,7 +671,7 @@ export default function DrainageLymphatiquePage() {
                   },
                   {
                     q: "Peut-on faire un drainage pendant la grossesse ?",
-                    a: "Selon le terme et votre situation, cela peut être envisagé pour une sensation de jambes plus légères. En cas de doute, un avis médical peut être recommandé.",
+                    a: "Cela peut être envisagé, sauf pendant le 1er trimestre, pour une sensation de jambes plus légères. En cas de doute, un avis médical peut être recommandé.",
                   },
                   {
                     q: "Quelle différence avec un massage classique ?",
@@ -687,7 +687,7 @@ export default function DrainageLymphatiquePage() {
                   },
                   {
                     q: "Massage brésilien, drainage brésilien, méthode Renata França... c'est la même chose ?",
-                    a: "Oui. « Massage brésilien » et « drainage brésilien » sont des appellations courantes pour désigner la méthode Renata França, du nom de la thérapeute brésilienne qui l'a créée. C'est exactement la technique que je pratique à Sèvres et Paris 15.",
+                    a: "Oui. « Massage brésilien » et « drainage brésilien » sont des appellations courantes pour désigner la méthode Renata França, du nom de la thérapeute brésilienne qui l'a créée. C'est exactement la technique que je pratique à Sèvres et Paris 15. Seules les personnes ayant suivi la formation originale peuvent utiliser le nom Renata França : cette certification atteste d'une formation à la méthode d'origine, ce que ne garantit pas un massage dit simplement « brésilien ».",
                   },
                 ]}
               />

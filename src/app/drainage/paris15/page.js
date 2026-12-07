@@ -31,7 +31,6 @@ const PARIS15 = {
   faqAccess:
     "Le cabinet se trouve au 28 rue Letellier, 75015 Paris, à environ 3 minutes à pied du métro Commerce (ligne 8), et proche de La Motte-Picquet – Grenelle (lignes 6, 8 et 10) et d'Émile Zola (ligne 10).",
   cabinetPage: "/paris15",
-  otherCityNote: "Au cabinet de Sèvres, la séance est à 180 €.",
   phoneSource: "drainage_paris15_page",
 };
 

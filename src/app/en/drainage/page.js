@@ -106,12 +106,17 @@ export default function DrainageEnPage() {
                 {
                   "@type": "Question",
                   name: "Can I have Renata França drainage during pregnancy?",
-                  acceptedAnswer: { "@type": "Answer", text: "Depending on your stage of pregnancy and situation, it may be considered for a feeling of lighter legs. Medical advice is recommended if in doubt." },
+                  acceptedAnswer: { "@type": "Answer", text: "It can be considered, except during the first trimester, for a feeling of lighter legs. Medical advice is recommended if in doubt." },
                 },
                 {
                   "@type": "Question",
                   name: "What are the main contraindications?",
                   acceptedAnswer: { "@type": "Answer", text: "Fever/acute infection, phlebitis/thrombotic risk, unstable (uncontrolled) medical conditions, very recent surgery depending on medical advice. If in doubt, contact me before booking." },
+                },
+                {
+                  "@type": "Question",
+                  name: "Brazilian massage, Brazilian drainage, Renata França method: are they the same?",
+                  acceptedAnswer: { "@type": "Answer", text: "Yes. \"Brazilian massage\" and \"Brazilian drainage\" are common names for the Renata França method, named after the Brazilian therapist who created it. This is exactly the technique I practise in Sèvres and Paris 15. Only people who have completed the original training may use the Renata França name: this certification attests to training in the original method, which a massage simply called \"Brazilian\" does not guarantee." },
                 },
               ],
             },
@@ -324,7 +329,7 @@ export default function DrainageEnPage() {
                 },
                 {
                   title: "Pregnancy",
-                  text: "Depending on the stage, a feeling of lighter legs (medical advice if in doubt).",
+                  text: "Except the first trimester, a feeling of lighter legs (medical advice if in doubt).",
                   icon: IconPregnancy,
                 },
               ].map((b) => (
@@ -640,7 +645,7 @@ export default function DrainageEnPage() {
                   },
                   {
                     q: "Can I have drainage during pregnancy?",
-                    a: "Depending on your stage and situation, it may be considered for a feeling of lighter legs. If in doubt, medical advice may be recommended.",
+                    a: "It can be considered, except during the first trimester, for a feeling of lighter legs. If in doubt, medical advice may be recommended.",
                   },
                   {
                     q: "How is it different from a regular massage?",
@@ -649,6 +654,10 @@ export default function DrainageEnPage() {
                   {
                     q: "What should I do after the session?",
                     a: "Stay hydrated, take a gentle walk if possible, and listen to your body. I'll give you advice tailored to your situation.",
+                  },
+                  {
+                    q: "Brazilian massage, Brazilian drainage, Renata França method: are they the same?",
+                    a: "Yes. \"Brazilian massage\" and \"Brazilian drainage\" are common names for the Renata França method, named after the Brazilian therapist who created it. This is exactly the technique I practise in Sèvres and Paris 15. Only people who have completed the original training may use the Renata França name: this certification attests to training in the original method, which a massage simply called \"Brazilian\" does not guarantee.",
                   },
                 ]}
               />

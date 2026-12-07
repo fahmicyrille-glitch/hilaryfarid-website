@@ -353,7 +353,7 @@ export const articles = [
         type: "callout",
         icon: "⚠️",
         title: "Renata França drainage ≠ medical lymphatic drainage by a physiotherapist",
-        text: "Medical lymphatic drainage is a paramedical procedure performed by physiotherapists on medical prescription, reimbursed by French Social Security for specific conditions (lymphoedema, severe venous insufficiency). Renata França drainage is a non-medical wellness service, not reimbursed, with no therapeutic indication in the medical sense. The two practices are complementary but distinct.",
+        text: "Medical lymphatic drainage is a paramedical procedure performed by physiotherapists on medical prescription, reimbursed by French Social Security for specific conditions (lymphoedema, severe venous insufficiency). Renata França drainage is a non-medical wellness service, not reimbursed. The two practices are complementary but distinct.",
       },
       {
         type: "h2",
