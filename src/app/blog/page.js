@@ -74,11 +74,11 @@ export default function BlogPage() {
                     <span className={`${colors.text} text-xs font-bold uppercase tracking-wider`}>
                       {article.category}
                     </span>
-                    <span className="text-graywarm text-xs">{article.readTime} de lecture</span>
+                    <span className="text-graywarm text-sm md:text-xs">{article.readTime} de lecture</span>
                   </div>
 
                   <div className="p-6">
-                    <p className="text-xs text-graywarm mb-3">{formatDate(article.date)}</p>
+                    <p className="text-sm md:text-xs text-graywarm mb-3">{formatDate(article.date)}</p>
                     <h2 className="text-xl font-bold text-primary group-hover:text-secondary transition-colors leading-snug">
                       {article.title}
                     </h2>

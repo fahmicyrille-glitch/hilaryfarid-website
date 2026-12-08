@@ -162,11 +162,11 @@ export default function ArticlePage({ params }) {
       />
 
       {/* Breadcrumb */}
-      <nav aria-label="Fil d'Ariane" className="bg-offwhite border-b border-light/50 px-6 py-3">
+      <nav aria-label="Fil d'Ariane" className="bg-offwhite border-b border-light/50 px-6 py-1 md:py-3">
         <div className="max-w-3xl mx-auto text-sm text-graywarm flex items-center gap-2 flex-wrap">
-          <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
+          <Link href="/" className="inline-flex items-center min-h-[44px] md:min-h-0 hover:text-primary transition-colors">Accueil</Link>
           <span className="opacity-40">/</span>
-          <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
+          <Link href="/blog" className="inline-flex items-center min-h-[44px] md:min-h-0 hover:text-primary transition-colors">Blog</Link>
           <span className="opacity-40">/</span>
           <span className="text-primary font-medium line-clamp-1">{article.title}</span>
         </div>
@@ -247,7 +247,7 @@ export default function ArticlePage({ params }) {
 
       {/* Back to blog */}
       <div className="py-8 px-6 bg-white border-t border-light/40 text-center">
-        <Link href="/blog" className="text-secondary font-semibold hover:underline">
+        <Link href="/blog" className="inline-flex items-center min-h-[44px] md:min-h-0 text-secondary font-semibold hover:underline">
           ← Retour au blog
         </Link>
       </div>
