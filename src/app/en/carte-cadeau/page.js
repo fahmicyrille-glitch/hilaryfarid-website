@@ -7,6 +7,7 @@ import { FadeInNoShift } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import GiftCardLink from "@/components/GiftCardLink";
 import GiftPhoneLink from "@/components/GiftPhoneLink";
+import GiftDrainageIntro from "@/components/GiftDrainageIntro";
 import { PHONE } from "@/config/contact";
 import { PARIS15_RATING, SEVRES_RATING } from "@/config/siteConfig";
 import {
@@ -131,6 +132,9 @@ export default function CarteCadeauEnPage() {
           </div>
         </div>
       </section>
+
+      {/* ================= WHAT IS IT? ================= */}
+      <GiftDrainageIntro isEn />
 
       {/* ================= THE 2 OPTIONS ================= */}
       <section id="formules" className="py-16 px-6 bg-offwhite">
