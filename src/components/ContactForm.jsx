@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { PHONE, PHONE_LINK, EMAIL } from "@/config/contact";
+import { buildContactPayload, sendForm } from "@/lib/web3forms";
 
 export default function ContactForm() {
   const pathname = usePathname();
@@ -24,28 +25,29 @@ export default function ContactForm() {
 
     const form = e.target;
     const data = new FormData(form);
+    const subject = isEn
+      ? "New message from Hilary Farid's website (EN)"
+      : "Nouveau message depuis le site Hilary Farid";
 
-    try {
-      // Envoi AJAX vers FormSubmit
-      const res = await fetch(
-        "https://formsubmit.co/ajax/hilaryfarid.osteopathe@gmail.com",
-        {
-          method: "POST",
-          body: data,
-        }
-      );
+    // Envoi JSON vers Web3Forms (le champ piège n'est jamais envoyé)
+    const payload = buildContactPayload(
+      {
+        name: data.get("name"),
+        email: data.get("email"),
+        telephone: data.get("telephone"),
+        message: data.get("message"),
+      },
+      subject
+    );
 
-      if (res.ok) {
-        setSuccess(true);
-        form.reset();
-      } else {
-        setError(true);
-      }
-    } catch (err) {
+    const sent = await sendForm(payload);
+    if (sent) {
+      setSuccess(true);
+      form.reset();
+    } else {
       setError(true);
-    } finally {
-      setLoading(false);
     }
+    setLoading(false);
   };
 
   return (
@@ -86,13 +88,6 @@ export default function ContactForm() {
           className="hidden"
           value={botField}
           onChange={(e) => setBotField(e.target.value)}
-        />
-
-        <input type="hidden" name="_captcha" value="false" />
-        <input
-          type="hidden"
-          name="_subject"
-          value={isEn ? "New message from Hilary Farid's website (EN)" : "Nouveau message depuis le site Hilary Farid"}
         />
 
         {/* Nom */}

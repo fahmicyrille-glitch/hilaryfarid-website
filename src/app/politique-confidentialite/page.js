@@ -39,7 +39,7 @@ export default function PolitiqueConfidentialitePage() {
         <section>
           <h2 className="text-xl font-semibold text-primary mb-4">4. Prestataires techniques</h2>
           <p>
-            Les messages envoyés via les formulaires du site sont transmis par e-mail grâce au service FormSubmit (formsubmit.co), puis lus par Hilary Farid dans sa messagerie. Le site utilise aussi Google Analytics et Google Tag Manager (voir la section sur les cookies).
+            Les messages envoyés via les formulaires du site sont transmis par e-mail grâce au service Web3Forms (web3forms.com), puis lus par Hilary Farid dans sa messagerie. Le site utilise aussi Google Analytics et Google Tag Manager (voir la section sur les cookies).
           </p>
         </section>
 
