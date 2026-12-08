@@ -39,7 +39,7 @@ export default function PolitiqueConfidentialiteEnPage() {
         <section>
           <h2 className="text-xl font-semibold text-primary mb-4">4. Technical Service Providers</h2>
           <p>
-            Messages sent via the site's forms are forwarded by email through the FormSubmit service (formsubmit.co), then read by Hilary Farid in her mailbox. The site also uses Google Analytics and Google Tag Manager (see the section on cookies).
+            Messages sent via the site's forms are forwarded by email through the Web3Forms service (web3forms.com), then read by Hilary Farid in her mailbox. The site also uses Google Analytics and Google Tag Manager (see the section on cookies).
           </p>
         </section>
 

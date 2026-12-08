@@ -2,8 +2,8 @@
 
 // src/components/GiftRequestForm.jsx
 // Formulaire « Demander ma carte cadeau » (pages /carte-cadeau et /en/carte-cadeau).
-// Sur le modèle de ContactForm.jsx : même endpoint FormSubmit, même honeypot,
-// mêmes états chargement / succès / erreur et même repli téléphone + e-mail.
+// Sur le modèle de ContactForm.jsx : même envoi Web3Forms (src/lib/web3forms.js),
+// même honeypot, mêmes états chargement / succès / erreur et même repli téléphone + e-mail.
 // Aucun paiement en ligne : jamais de RIB, d'IBAN ni de numéro de carte.
 //
 // Présélection de la formule : les boutons des cartes de formule pointent vers
@@ -14,8 +14,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PHONE, PHONE_LINK, EMAIL } from "@/config/contact";
+import { buildGiftPayload, sendForm } from "@/lib/web3forms";
 
-const ENDPOINT = "https://formsubmit.co/ajax/hilaryfarid.osteopathe@gmail.com";
 const DEDICACE_MAX = 300;
 
 // Valeurs envoyées à Hilary : toujours en français, quelle que soit la langue de la page.
@@ -170,22 +170,17 @@ export default function GiftRequestForm({ isEn = false }) {
     const formuleKey = formule;
 
     // Champs lisibles pour l'e-mail reçu par Hilary (valeurs en français).
-    data.delete("_formule_key");
-    data.delete("_cabinet_key");
-    data.delete("_remise_key");
+    // Les champs techniques (_honey, clés des boutons radio) sont écartés par buildGiftPayload.
     data.set("Formule", FORMULES[formuleKey]?.value ?? "");
     data.set("Cabinet", CABINETS[cabinetKey]?.value ?? "");
     data.set("Remise de la carte", REMISES[remiseKey]?.value ?? "");
     data.set("Langue du formulaire", isEn ? "Anglais" : "Français");
-    data.set("_replyto", data.get("Offrant – e-mail") ?? "");
-    data.set(
-      "_subject",
-      `${t.subject} – ${FORMULES[formuleKey]?.[isEn ? "en" : "fr"] ?? ""} – ${CABINETS[cabinetKey]?.value ?? ""}`
-    );
+    const subject = `${t.subject} – ${FORMULES[formuleKey]?.[isEn ? "en" : "fr"] ?? ""} – ${CABINETS[cabinetKey]?.value ?? ""}`;
+    const payload = buildGiftPayload([...data.entries()], subject);
 
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", body: data });
-      if (res.ok) {
+      const sent = await sendForm(payload);
+      if (sent) {
         setSuccess(true);
         form.reset();
         setFormule("");
@@ -245,8 +240,6 @@ export default function GiftRequestForm({ isEn = false }) {
           value={botField}
           onChange={(e) => setBotField(e.target.value)}
         />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
 
         {/* Formule */}
         <fieldset>
