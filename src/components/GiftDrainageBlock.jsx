@@ -7,8 +7,10 @@
 // sessionPrices : prix de la séance à afficher.
 //   - page d'un cabinet : [{ price: c.price }] → jamais l'autre cabinet (règle de Hilary) ;
 //   - page générale /drainage : [{ price: 160, place: "Paris 15" }, { price: 180, place: "Sèvres" }].
-// layout : "md" (pleine largeur de carte) ou "xl" (colonne étroite du hero /drainage) :
-//   breakpoint à partir duquel le bouton passe à droite du texte.
+// Bouton pleine largeur sur mobile (< 640 px), largeur naturelle au-delà.
+// layout : "md" (pleine largeur de carte : bouton à droite du texte dès 768 px) ou
+//   "stack" (colonne étroite du hero /drainage, ~450 px : bouton sous le texte,
+//   côte à côte, le texte serait écrasé).
 import GiftCardLink from "@/components/GiftCardLink";
 import { IconGift } from "@/components/icons/UiIcons";
 import { SHOW_GIFT_BANNER } from "@/config/giftCard";
@@ -42,8 +44,8 @@ const T = {
 
 // Classes littérales (Tailwind ne génère que les classes écrites en entier).
 const LAYOUT = {
-  md: { wrap: "md:flex-row md:items-center md:justify-between", btn: "md:w-auto" },
-  xl: { wrap: "xl:flex-row xl:items-center xl:justify-between", btn: "xl:w-auto" },
+  md: { wrap: "sm:items-start md:flex-row md:items-center md:justify-between", btn: "sm:ml-16 md:ml-0" },
+  stack: { wrap: "sm:items-start", btn: "" },
 };
 
 export default function GiftDrainageBlock({ isEn = false, sessionPrices, layout = "md", className = "" }) {
@@ -60,13 +62,20 @@ export default function GiftDrainageBlock({ isEn = false, sessionPrices, layout 
     >
       <div className={`flex flex-col gap-5 ${l.wrap}`}>
         <div className="flex items-start gap-4 min-w-0">
-          <span className="w-12 h-12 shrink-0 rounded-full bg-amber-300 text-secondary flex items-center justify-center shadow-sm">
+          {/* Pastille à gauche dès 640 px ; sur mobile, l'icône passe dans l'étiquette
+              pour laisser toute la largeur au texte. */}
+          <span className="hidden sm:flex w-12 h-12 shrink-0 rounded-full bg-amber-300 text-secondary items-center justify-center shadow-sm">
             <IconGift className="w-6 h-6" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-secondary">
-              {t.label}
-              {SHOW_GIFT_BANNER ? t.season : ""}
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-secondary">
+              <span className="sm:hidden w-7 h-7 shrink-0 rounded-full bg-amber-300 flex items-center justify-center">
+                <IconGift className="w-4 h-4" />
+              </span>
+              <span>
+                {t.label}
+                {SHOW_GIFT_BANNER ? t.season : ""}
+              </span>
             </p>
             <p className="mt-1 text-xl font-semibold text-ink leading-snug">{t.title}</p>
             <p className="mt-2 text-sm sm:text-base text-ink/80 leading-relaxed">{t.text}</p>
@@ -83,7 +92,7 @@ export default function GiftDrainageBlock({ isEn = false, sessionPrices, layout 
         <GiftCardLink
           href={t.href}
           placement="bloc_drainage"
-          className={`w-full ${l.btn} shrink-0 inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-400 text-ink font-bold shadow-sm hover:bg-amber-500 hover:text-ink transition-colors whitespace-nowrap`}
+          className={`w-full sm:w-auto ${l.btn} shrink-0 inline-flex items-center justify-center px-6 py-3 rounded-full bg-amber-400 text-ink font-bold shadow-sm hover:bg-amber-500 hover:text-ink transition-colors whitespace-nowrap`}
         >
           {t.cta}
         </GiftCardLink>

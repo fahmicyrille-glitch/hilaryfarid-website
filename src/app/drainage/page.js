@@ -203,7 +203,7 @@ export default function DrainageLymphatiquePage() {
               </div>
               <GiftDrainageBlock
                 sessionPrices={[{ price: 160, place: "Paris 15" }, { price: 180, place: "Sèvres" }]}
-                layout="xl"
+                layout="stack"
                 className="mt-5"
               />
             </div>

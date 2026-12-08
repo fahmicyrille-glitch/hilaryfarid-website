@@ -197,7 +197,7 @@ export default function DrainageEnPage() {
               </div>
               <GiftDrainageBlock isEn
                 sessionPrices={[{ price: 160, place: "Paris 15" }, { price: 180, place: "Sèvres" }]}
-                layout="xl"
+                layout="stack"
                 className="mt-5"
               />
             </div>
