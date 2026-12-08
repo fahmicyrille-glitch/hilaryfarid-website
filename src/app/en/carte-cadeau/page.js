@@ -1,6 +1,6 @@
 // src/app/en/carte-cadeau/page.js — Server Component
 // "Give a drainage session": gift card sold all year round, sent by email
-// after you get in touch (form or phone). No online payment.
+// after a request (form on the page or phone). No online payment.
 // The root layout already provides <main>: this page uses a <div>.
 import Link from "next/link";
 import { FadeInNoShift } from "@/components/MotionWrapper";
@@ -8,6 +8,7 @@ import BackToTop from "@/components/BackToTop";
 import GiftCardLink from "@/components/GiftCardLink";
 import GiftPhoneLink from "@/components/GiftPhoneLink";
 import GiftDrainageIntro from "@/components/GiftDrainageIntro";
+import GiftRequestForm from "@/components/GiftRequestForm";
 import { PHONE } from "@/config/contact";
 import { PARIS15_RATING, SEVRES_RATING } from "@/config/siteConfig";
 import {
@@ -21,7 +22,9 @@ import {
 } from "@/components/icons/UiIcons";
 
 const PAGE_URL = "https://www.hilaryfarid-osteopathe.fr/en/carte-cadeau";
-const CONTACT = "/en/contact";
+// Boutons « Offrir un drainage » : vers le formulaire de la page (#demande).
+// Les boutons des cartes de formule présélectionnent la formule (#demande-seance / #demande-cure).
+const DEMANDE = "#demande";
 
 const SCHEMA = [
   {
@@ -64,18 +67,10 @@ const OCCASIONS = [
 ];
 
 const STEPS = [
-  {
-    step: "1. Contact Hilary",
-    text: "By form or by phone, tell us the option, the clinic and the first name of the person.",
-  },
-  {
-    step: "2. Receive the card by email",
-    text: "Once you have been in touch, the personalised card is sent to you by email, ready to give.",
-  },
-  {
-    step: "3. The person books",
-    text: "On Doctolib or by phone, in Sèvres or Paris 15, within 12 months.",
-  },
+  { step: "1. Fill in the request", text: "Option, clinic, the person's first name." },
+  { step: "2. Pay", text: "By bank transfer, or in cash when you drop by the practice." },
+  { step: "3. Hilary sends the card", text: "By email, to you so you can give it yourself, or directly to the person." },
+  { step: "4. The person books", text: "On Doctolib or by phone, in Sèvres or Paris 15, within 12 months." },
 ];
 
 const BTN_PRIMARY =
@@ -120,7 +115,7 @@ export default function CarteCadeauEnPage() {
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <GiftCardLink
-              href={CONTACT}
+              href={DEMANDE}
               placement="bouton_formulaire"
               className="inline-flex items-center gap-2 bg-offwhite text-primary px-8 py-4 rounded-full font-bold shadow-xl hover:bg-white transition"
             >
@@ -156,7 +151,7 @@ export default function CarteCadeauEnPage() {
                 </p>
                 <p className="mt-5 text-lg font-bold text-ink">€160 in Paris 15 · €180 in Sèvres</p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                  <GiftCardLink href={CONTACT} placement="bouton_formulaire" className={BTN_PRIMARY}>
+                  <GiftCardLink href="#demande-seance" placement="bouton_formulaire" className={BTN_PRIMARY}>
                     <IconGift className="w-5 h-5" /> Give a drainage session
                   </GiftCardLink>
                   <GiftPhoneLink className={BTN_SECONDARY} aria-label={`Call Hilary on ${PHONE}`}>
@@ -177,7 +172,7 @@ export default function CarteCadeauEnPage() {
                 </p>
                 <p className="mt-5 text-lg font-bold text-primary">€800 · valid for 12 months</p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                  <GiftCardLink href={CONTACT} placement="bouton_formulaire" className={BTN_PRIMARY}>
+                  <GiftCardLink href="#demande-cure" placement="bouton_formulaire" className={BTN_PRIMARY}>
                     <IconGift className="w-5 h-5" /> Give a drainage session
                   </GiftCardLink>
                   <GiftPhoneLink className={BTN_SECONDARY} aria-label={`Call Hilary on ${PHONE}`}>
@@ -195,14 +190,30 @@ export default function CarteCadeauEnPage() {
         </FadeInNoShift>
       </section>
 
+      {/* ================= REQUEST FORM ================= */}
+      <section id="demande" className="relative py-16 px-6 bg-light scroll-mt-24">
+        {/* Ancres de présélection de la formule (lues par GiftRequestForm) */}
+        <span id="demande-seance" className="absolute top-0 scroll-mt-24" aria-hidden="true" />
+        <span id="demande-cure" className="absolute top-0 scroll-mt-24" aria-hidden="true" />
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-3xl font-semibold text-primary text-center">Request my gift card</h2>
+          <p className="mt-3 text-center text-graywarm">
+            Fill in this form: Hilary gets back to you about payment, then prepares the gift card.
+          </p>
+          <div className="mt-8 bg-white rounded-3xl border border-light/70 shadow-md p-6 sm:p-8">
+            <GiftRequestForm isEn />
+          </div>
+        </div>
+      </section>
+
       {/* ================= HOW IT WORKS ================= */}
-      <section className="py-16 px-6 bg-light">
+      <section className="py-16 px-6 bg-offwhite">
         <FadeInNoShift>
           <div className="max-w-5xl mx-auto">
             <h2 className="text-3xl font-semibold text-primary text-center">
               How does it work?
             </h2>
-            <div className="mt-10 grid md:grid-cols-3 gap-8">
+            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {STEPS.map((c) => (
                 <div key={c.step} className="bg-white rounded-2xl border border-light/70 p-6 shadow-sm">
                   <p className="text-xs uppercase tracking-[0.25em] text-secondary">{c.step}</p>
@@ -232,7 +243,7 @@ export default function CarteCadeauEnPage() {
       </section>
 
       {/* ================= FINAL CTA ================= */}
-      <section className="py-16 md:py-20 px-6 bg-offwhite">
+      <section className="py-16 md:py-20 px-6 bg-light">
         <FadeInNoShift>
           <div className="max-w-4xl mx-auto bg-cream border border-cream-border rounded-3xl shadow-md text-center p-10 md:p-14">
             <span className="mx-auto w-14 h-14 rounded-2xl bg-white text-secondary shadow-sm flex items-center justify-center mb-6">
@@ -245,7 +256,7 @@ export default function CarteCadeauEnPage() {
               Just a message or a call: Hilary prepares the gift card and sends it to you by email.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <GiftCardLink href={CONTACT} placement="bouton_formulaire" className={BTN_PRIMARY}>
+              <GiftCardLink href={DEMANDE} placement="bouton_formulaire" className={BTN_PRIMARY}>
                 <IconMail className="w-5 h-5" /> Give a drainage session
               </GiftCardLink>
               <GiftPhoneLink className={BTN_SECONDARY}>
