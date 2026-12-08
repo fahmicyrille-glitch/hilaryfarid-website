@@ -111,21 +111,21 @@ export default function Footer() {
           {/* Colonne 2 — Navigation */}
           <div>
             <h4 className="font-semibold text-lg">{isEn ? "Navigation" : "Navigation"}</h4>
-            <ul className="mt-3 space-y-2 text-graywarm">
+            <ul className="mt-3 space-y-0 md:space-y-2 text-graywarm">
               {navLinks.map(([label, href], i) => (
                 <li key={i}>
                   {href.endsWith("/carte-cadeau") ? (
                     <GiftCardLink
                       href={href}
                       placement="footer"
-                      className="inline-block hover:text-primary transition-all duration-200 hover:translate-x-1"
+                      className="inline-flex items-center min-h-[44px] md:min-h-0 hover:text-primary transition-all duration-200 hover:translate-x-1"
                     >
                       {label}
                     </GiftCardLink>
                   ) : (
                     <Link
                       href={href}
-                      className="inline-block hover:text-primary transition-all duration-200 hover:translate-x-1"
+                      className="inline-flex items-center min-h-[44px] md:min-h-0 hover:text-primary transition-all duration-200 hover:translate-x-1"
                     >
                       {label}
                     </Link>
@@ -171,7 +171,7 @@ export default function Footer() {
 
             <button
               type="button"
-              className="trigger-booking-modal mt-3 text-xs font-semibold text-doctolib underline underline-offset-4 hover:text-doctolib-dark transition-colors"
+              className="trigger-booking-modal mt-3 inline-flex items-center min-h-[44px] md:min-h-0 text-xs font-semibold text-doctolib underline underline-offset-4 hover:text-doctolib-dark transition-colors"
             >
               {isEn ? "Book a slot on Doctolib →" : "Réserver un créneau sur Doctolib →"}
             </button>
@@ -180,16 +180,16 @@ export default function Footer() {
           {/* Colonne 4 — Contact */}
           <div>
             <h4 className="font-semibold text-lg">Contact</h4>
-            <div className="mt-3 space-y-2 text-graywarm">
+            <div className="mt-3 space-y-0 md:space-y-2 text-graywarm">
               <a
                 href={`tel:${PHONE_LINK}`}
-                className="flex items-center gap-2 text-primary hover:underline"
+                className="flex items-center min-h-[44px] md:min-h-0 gap-2 text-primary hover:underline"
               >
                 <IconPhone className="w-4 h-4 shrink-0" /> {PHONE}
               </a>
               <Link
                 href={contactHref}
-                className="flex items-center gap-2 text-primary hover:underline"
+                className="flex items-center min-h-[44px] md:min-h-0 gap-2 text-primary hover:underline"
               >
                 <IconMail className="w-4 h-4 shrink-0" /> {isEn ? "Contact form" : "Formulaire de contact"}
               </Link>
@@ -204,12 +204,12 @@ export default function Footer() {
             </button>
 
             {/* Liens Google Maps */}
-            <div className="mt-5 text-graywarm text-sm space-y-2">
+            <div className="mt-5 text-graywarm text-sm space-y-0 md:space-y-2">
               <a
                 href="https://share.google/vyqDUNKOo1q0HmayO"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 hover:text-primary hover:underline"
+                className="flex items-center min-h-[44px] md:min-h-0 gap-2 hover:text-primary hover:underline"
               >
                 <IconMapPin className="w-4 h-4 shrink-0" /> {isEn ? "Sèvres clinic (92)" : "Cabinet de Sèvres (92)"}
               </a>
@@ -217,7 +217,7 @@ export default function Footer() {
                 href="https://share.google/fQuSNhyJKa5uEN5gK"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 hover:text-primary hover:underline"
+                className="flex items-center min-h-[44px] md:min-h-0 gap-2 hover:text-primary hover:underline"
               >
                 <IconMapPin className="w-4 h-4 shrink-0" /> {isEn ? "Paris 15 clinic" : "Cabinet Paris 15"}
               </a>

@@ -304,7 +304,7 @@ export default function TemoignagesEnPage() {
                     “{currentSlide.text}”
                   </p>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 text-xs md:text-sm">
+                  <div className="mt-5 flex items-center justify-between gap-3 text-sm">
                     <div className="flex flex-col items-start">
                       <span className="font-semibold text-primary">
                         {currentSlide.name}
@@ -375,7 +375,7 @@ export default function TemoignagesEnPage() {
                     setActiveFilter(f.id);
                     setCurrentIndex(0);
                   }}
-                  className={`px-4 py-2 rounded-full text-xs md:text-sm border font-medium transition-all ${
+                  className={`px-4 py-2 rounded-full text-sm border font-medium transition-all ${
                     activeFilter === f.id
                       ? "bg-primary text-offwhite border-primary shadow-sm"
                       : "bg-white text-graywarm border-light hover:border-primary hover:text-primary"
@@ -409,7 +409,7 @@ export default function TemoignagesEnPage() {
                     “{r.text}”
                   </p>
 
-                  <div className="mt-5 pt-4 border-t border-light/50 flex items-center justify-between gap-3 text-xs">
+                  <div className="mt-5 pt-4 border-t border-light/50 flex items-center justify-between gap-3 text-sm md:text-xs">
                     <div>
                       <p className="text-primary font-bold">— {r.name}</p>
                       <p className="text-graywarm mt-1 font-medium">
@@ -429,7 +429,7 @@ export default function TemoignagesEnPage() {
                       href={r.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-3 inline-block text-[11px] text-doctolib font-semibold hover:underline underline-offset-4"
+                      className="mt-3 inline-block text-[13px] md:text-[11px] text-doctolib font-semibold hover:underline underline-offset-4"
                     >
                       See on Google
                     </a>

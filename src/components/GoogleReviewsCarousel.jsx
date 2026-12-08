@@ -110,7 +110,7 @@ export default function GoogleReviewsCarousel({ reviews = [], fallback = [] }) {
                   <div className="flex items-center gap-2">
                     <Stars rating={r.rating ?? 5} isEn={isEn} />
                     {r.relativeTime && (
-                      <span className="text-[11px] text-graywarm">{r.relativeTime}</span>
+                      <span className="text-[13px] md:text-[11px] text-graywarm">{r.relativeTime}</span>
                     )}
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export default function GoogleReviewsCarousel({ reviews = [], fallback = [] }) {
                 “{r.text}”
               </p>
 
-              <div className="mt-4 pt-3 border-t border-light/60 flex items-center justify-between text-xs">
+              <div className="mt-4 pt-3 border-t border-light/60 flex items-center justify-between text-sm md:text-xs">
                 {r.cabinetLabel ? (
                   <span className="inline-flex items-center gap-1 text-graywarm font-medium">
                     <IconMapPin className="w-3.5 h-3.5" /> {r.cabinetLabel}

@@ -1,7 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { PHONE_LINK } from "@/config/contact";
+
+const FORM_FIELD = "input, textarea, select";
 
 // Même événement que FloatingPhoneButton : ce bouton l'a remplacé sur mobile,
 // où il concentre l'essentiel des appels.
@@ -15,6 +18,33 @@ function trackPhoneClick() {
 export default function FloatingBookingButtons() {
   const pathname = usePathname();
   const isEn = pathname?.startsWith("/en") ?? false;
+
+  // Mobile : on masque les boutons flottants tant qu'un champ de formulaire a le
+  // focus (ils recouvrent sinon les champs et le clavier). Le réaffichage est
+  // légèrement différé pour ne pas clignoter quand on passe d'un champ à l'autre.
+  const [fieldFocused, setFieldFocused] = useState(false);
+  useEffect(() => {
+    let timer;
+    const onFocusIn = (e) => {
+      if (e.target instanceof Element && e.target.matches(FORM_FIELD)) {
+        clearTimeout(timer);
+        setFieldFocused(true);
+      }
+    };
+    const onFocusOut = (e) => {
+      if (e.target instanceof Element && e.target.matches(FORM_FIELD)) {
+        clearTimeout(timer);
+        timer = setTimeout(() => setFieldFocused(false), 150);
+      }
+    };
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, []);
 
   // Pages avec leur propre barre sticky mobile → on masque le bouton flottant global
   const hasCustomMobileCta = [
@@ -35,6 +65,8 @@ export default function FloatingBookingButtons() {
         className={`
           ${hasCustomMobileCta ? "hidden" : "fixed md:hidden"}
           bottom-6 right-4 z-50 flex items-center gap-2 max-w-[calc(100%-5.5rem)]
+          transition-opacity duration-200
+          ${fieldFocused ? "opacity-0 pointer-events-none" : "opacity-100"}
         `}
       >
         <button

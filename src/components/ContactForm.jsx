@@ -91,39 +91,66 @@ export default function ContactForm() {
         />
 
         {/* Nom */}
+        <div>
+        <label htmlFor="contact-name" className="text-sm font-medium text-graywarm block mb-1">
+          {isEn ? "Name" : "Nom"}
+        </label>
         <input
+          id="contact-name"
           type="text"
           name="name"
+          autoComplete="name"
           placeholder={isEn ? "Your name" : "Votre nom"}
           required
           className="w-full p-3 border rounded-lg"
         />
+        </div>
 
         {/* Email */}
+        <div>
+        <label htmlFor="contact-email" className="text-sm font-medium text-graywarm block mb-1">
+          {isEn ? "Email" : "E-mail"}
+        </label>
         <input
+          id="contact-email"
           type="email"
           name="email"
+          autoComplete="email"
           placeholder={isEn ? "Your email" : "Votre e-mail"}
           required
           className="w-full p-3 border rounded-lg"
         />
+        </div>
 
         {/* 📞 Champ téléphone (non obligatoire) */}
+        <div>
+        <label htmlFor="contact-telephone" className="text-sm font-medium text-graywarm block mb-1">
+          {isEn ? "Phone (optional)" : "Téléphone (optionnel)"}
+        </label>
         <input
+          id="contact-telephone"
           type="tel"
           name="telephone"
-          placeholder={isEn ? "Your phone number (optional)" : "Votre numéro de téléphone (optionnel)"}
+          autoComplete="tel"
+          placeholder={isEn ? "Your phone (optional)" : "Votre téléphone (optionnel)"}
           className="w-full p-3 border rounded-lg"
         />
+        </div>
 
         {/* Message */}
+        <div>
+        <label htmlFor="contact-message" className="text-sm font-medium text-graywarm block mb-1">
+          Message
+        </label>
         <textarea
+          id="contact-message"
           name="message"
           placeholder={isEn ? "Your message" : "Votre message"}
           rows={5}
           required
           className="w-full p-3 border rounded-lg"
         />
+        </div>
 
         {/* Bouton */}
         <button
