@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PHONE, PHONE_LINK, EMAIL } from "@/config/contact";
 import { buildGiftPayload, sendForm } from "@/lib/web3forms";
+import { GIFT_CABINETS, giftCabinetLabel, giftSubject } from "@/config/giftForm";
 
 const DEDICACE_MAX = 300;
 
@@ -22,10 +23,6 @@ const DEDICACE_MAX = 300;
 const FORMULES = {
   seance: { value: "Une séance de drainage", fr: "Une séance de drainage", en: "A drainage session" },
   cure: { value: "Une cure de 5 séances", fr: "Une cure de 5 séances", en: "A course of 5 sessions" },
-};
-const CABINETS = {
-  paris15: { value: "Paris 15", fr: "Paris 15", en: "Paris 15" },
-  sevres: { value: "Sèvres", fr: "Sèvres", en: "Sèvres" },
 };
 const REMISES = {
   envoi_beneficiaire: {
@@ -172,10 +169,10 @@ export default function GiftRequestForm({ isEn = false }) {
     // Champs lisibles pour l'e-mail reçu par Hilary (valeurs en français).
     // Les champs techniques (_honey, clés des boutons radio) sont écartés par buildGiftPayload.
     data.set("Formule", FORMULES[formuleKey]?.value ?? "");
-    data.set("Cabinet", CABINETS[cabinetKey]?.value ?? "");
+    data.set("Cabinet", giftCabinetLabel(cabinetKey));
     data.set("Remise de la carte", REMISES[remiseKey]?.value ?? "");
     data.set("Langue du formulaire", isEn ? "Anglais" : "Français");
-    const subject = `${t.subject} – ${FORMULES[formuleKey]?.[isEn ? "en" : "fr"] ?? ""} – ${CABINETS[cabinetKey]?.value ?? ""}`;
+    const subject = giftSubject(t.subject, FORMULES[formuleKey]?.[isEn ? "en" : "fr"], cabinetKey);
     const payload = buildGiftPayload([...data.entries()], subject);
 
     try {
@@ -265,11 +262,15 @@ export default function GiftRequestForm({ isEn = false }) {
         {/* Cabinet */}
         <fieldset>
           <legend className={LEGEND}>{t.cabinet}<Req t={t} /></legend>
-          <div className="mt-2 grid grid-cols-2 gap-3">
-            {Object.entries(CABINETS).map(([key, c]) => (
+          {/* Empilées sous 640 px pour garder l'adresse lisible ; même hauteur (grille étirée). */}
+          <div className="mt-2 grid sm:grid-cols-2 gap-3">
+            {Object.entries(GIFT_CABINETS).map(([key, c]) => (
               <label key={key} className={RADIO_CARD}>
                 <input type="radio" name="_cabinet_key" value={key} required className="w-5 h-5 accent-primary shrink-0" />
-                <span className="text-base text-ink">{isEn ? c.en : c.fr}</span>
+                <span className="flex flex-col">
+                  <span className="text-base font-semibold text-ink">{c.name}</span>
+                  <span className="text-sm text-graywarm">{c.address}</span>
+                </span>
               </label>
             ))}
           </div>
