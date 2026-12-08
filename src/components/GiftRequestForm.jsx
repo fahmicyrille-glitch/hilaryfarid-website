@@ -59,7 +59,8 @@ const T = {
     submit: "Demander ma carte cadeau",
     sending: "Envoi en cours…",
     reassurance: "Réponse de Hilary sous 24 h.",
-    privacy: "Ces informations servent uniquement à préparer et envoyer la carte cadeau. En savoir plus :",
+    privacy:
+      "Ces informations servent uniquement à préparer et envoyer la carte cadeau. En indiquant les coordonnées de la personne qui reçoit la carte, vous confirmez que vous pouvez les communiquer. En savoir plus :",
     privacyLink: "politique de confidentialité",
     privacyHref: "/politique-confidentialite",
     subject: "Demande de carte cadeau",
@@ -87,7 +88,8 @@ const T = {
     submit: "Request my gift card",
     sending: "Sending…",
     reassurance: "Hilary replies within 24 hours.",
-    privacy: "This information is only used to prepare and send the gift card. Learn more:",
+    privacy:
+      "This information is only used to prepare and send the gift card. By giving the details of the person receiving the card, you confirm you are entitled to share them. Learn more:",
     privacyLink: "privacy policy",
     privacyHref: "/en/politique-confidentialite",
     subject: "Gift card request",
