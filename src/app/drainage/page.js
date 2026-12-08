@@ -5,6 +5,7 @@ import BackToTop from "@/components/BackToTop";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import Faq from "@/components/Faq";
 import DrainageNav from "@/components/DrainageNav";
+import GiftDrainageBlock from "@/components/GiftDrainageBlock";
 import { IconPhone, IconAlert } from "@/components/icons/UiIcons";
 import { GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING, SEVRES_RATING, PARIS15_RATING } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
@@ -200,6 +201,11 @@ export default function DrainageLymphatiquePage() {
                   Voir tous les tarifs →
                 </a>
               </div>
+              <GiftDrainageBlock
+                sessionPrices={[{ price: 160, place: "Paris 15" }, { price: 180, place: "Sèvres" }]}
+                layout="stack"
+                className="mt-5"
+              />
             </div>
 
             <div className="relative w-full h-80 md:h-[28rem] rounded-2xl overflow-hidden shadow-lg">

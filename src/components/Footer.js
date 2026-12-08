@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import GiftCardLink from "@/components/GiftCardLink";
 import { usePathname } from "next/navigation";
 import { PHONE, PHONE_LINK } from "@/config/contact";
 import { HOURS_DISPLAY_SEVRES, HOURS_DISPLAY_PARIS15 } from "@/config/siteConfig";
@@ -41,7 +42,7 @@ export default function Footer() {
         ["Renata França Drainage", "/en/drainage"],
         ["Renata França drainage in Paris 15", "/en/drainage/paris15"],
         ["Renata França drainage in Sèvres", "/en/drainage/sevres"],
-        ["Gift Card", "/en/carte-cadeau"],
+        ["Give a drainage session", "/en/carte-cadeau"],
         ["Pricing", "/en/tarifs"],
         ["Blog", "/en/blog"],
         ["Testimonials", "/en/temoignages"],
@@ -58,7 +59,7 @@ export default function Footer() {
         ["Drainage Renata França", "/drainage"],
         ["Drainage Renata França à Paris 15", "/drainage/paris15"],
         ["Drainage Renata França à Sèvres", "/drainage/sevres"],
-        ["Carte cadeau", "/carte-cadeau"],
+        ["Offrir un drainage", "/carte-cadeau"],
         ["Tarifs", "/tarifs"],
         ["Blog", "/blog"],
         ["Témoignages", "/temoignages"],
@@ -113,12 +114,22 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-graywarm">
               {navLinks.map(([label, href], i) => (
                 <li key={i}>
-                  <Link
-                    href={href}
-                    className="inline-block hover:text-primary transition-all duration-200 hover:translate-x-1"
-                  >
-                    {label}
-                  </Link>
+                  {href.endsWith("/carte-cadeau") ? (
+                    <GiftCardLink
+                      href={href}
+                      placement="footer"
+                      className="inline-block hover:text-primary transition-all duration-200 hover:translate-x-1"
+                    >
+                      {label}
+                    </GiftCardLink>
+                  ) : (
+                    <Link
+                      href={href}
+                      className="inline-block hover:text-primary transition-all duration-200 hover:translate-x-1"
+                    >
+                      {label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -12,6 +12,7 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import Faq from "@/components/Faq";
 import PhoneCallLink from "@/components/PhoneCallLink";
+import GiftDrainageBlock from "@/components/GiftDrainageBlock";
 import { IconMapPin, IconPhone, IconAlert, IconCheck } from "@/components/icons/UiIcons";
 import { SITE_URL } from "@/config/siteConfig";
 
@@ -391,6 +392,7 @@ export default function DrainageCityPage({ c }) {
                   {t.allPrices}
                 </Link>
               </div>
+              <GiftDrainageBlock isEn={c.lang === "en"} sessionPrices={[{ price: c.price }]} className="mt-8" />
             </section>
           </SlideUp>
 

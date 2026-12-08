@@ -8,6 +8,9 @@ import { usePathname } from "next/navigation";
 import { IconChevronDown, IconCalendar, IconPhone, FlagFR, FlagGB } from "@/components/icons/UiIcons";
 import { PHONE, PHONE_LINK } from "@/config/contact";
 import { getAlternatePath } from "@/config/i18n";
+import GiftBanner from "@/components/GiftBanner";
+import GiftCardLink from "@/components/GiftCardLink";
+import { SHOW_GIFT_BANNER } from "@/config/giftCard";
 
 /*
   Navigation resserrée : 6 entrées + CTA "Prendre RDV".
@@ -32,7 +35,8 @@ const NAV = [
     sub: [
       ["La méthode", "/drainage"],
       ["Bienfaits", "/drainage/bienfaits"],
-      ["Carte cadeau", "/carte-cadeau"],
+      // 3e élément "gift" : lien suivi (carte_cadeau_click) + mise en avant de Noël
+      ["Offrir un drainage", "/carte-cadeau", "gift"],
     ],
   },
   {
@@ -78,7 +82,7 @@ const NAV_EN = [
     sub: [
       ["The Method", "/en/drainage"],
       ["Benefits", "/en/drainage/bienfaits"],
-      ["Gift Card", "/en/carte-cadeau"],
+      ["Give a drainage session", "/en/carte-cadeau", "gift"],
     ],
   },
   {
@@ -179,6 +183,13 @@ export default function Header() {
       active ? "text-primary font-semibold" : "text-graywarm hover:text-primary",
     ].join(" ");
 
+  // Badge de Noël du lien « Offrir un drainage » (retiré via SHOW_GIFT_BANNER)
+  const giftBadge = SHOW_GIFT_BANNER ? (
+    <span className="text-[10px] uppercase tracking-wide font-bold bg-secondary text-white rounded-full px-1.5 py-0.5 leading-none">
+      {isEn ? "Christmas" : "Noël"}
+    </span>
+  ) : null;
+
   const closeMobile = () => {
     setOpen(false);
     setMobileExpanded(null);
@@ -263,20 +274,25 @@ export default function Header() {
                 >
                   <div className="overflow-hidden">
                     <div className="pb-3 flex flex-col">
-                      {item.sub.map(([subLabel, subHref]) => (
-                        <Link
-                          key={subHref}
-                          href={subHref}
-                          onClick={closeMobile}
-                          className={`py-2.5 pl-4 border-l-2 text-[15px] font-medium transition-colors ${
-                            bestSubMatch(item.sub) === subHref
-                              ? "border-primary text-primary"
+                      {item.sub.map(([subLabel, subHref, kind]) => {
+                        const cls = `py-2.5 pl-4 border-l-2 text-[15px] font-medium transition-colors ${
+                          bestSubMatch(item.sub) === subHref
+                            ? "border-primary text-primary"
+                            : kind === "gift" && SHOW_GIFT_BANNER
+                              ? "border-secondary text-secondary font-semibold"
                               : "border-light text-graywarm"
-                          }`}
-                        >
-                          {subLabel}
-                        </Link>
-                      ))}
+                        }`;
+                        return kind === "gift" ? (
+                          <GiftCardLink key={subHref} href={subHref} placement="header" onClick={closeMobile} className={`${cls} flex items-center gap-2`}>
+                            {subLabel}
+                            {giftBadge}
+                          </GiftCardLink>
+                        ) : (
+                          <Link key={subHref} href={subHref} onClick={closeMobile} className={cls}>
+                            {subLabel}
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -334,6 +350,7 @@ export default function Header() {
 
   return (
     <>
+      <GiftBanner isEn={isEn} />
       <header
         className={`w-full sticky top-0 z-[70] bg-offwhite/95 backdrop-blur-sm border-b border-graywarm/30 transition-shadow duration-300 ${
           isScrolled ? "shadow-md" : "shadow-none"
@@ -397,20 +414,25 @@ export default function Header() {
                        le lien et le panneau → le dropdown ne se referme plus */
                     <div className="absolute top-full left-0 pt-2 z-50">
                       <div className="bg-white rounded-xl shadow-lg border border-light/60 py-2 min-w-[220px]">
-                        {item.sub.map(([subLabel, subHref]) => (
-                          <Link
-                            key={subHref}
-                            href={subHref}
-                            onClick={() => setOpenDropdown(null)}
-                            className={`block px-4 py-2 text-sm transition-colors ${
-                              bestSubMatch(item.sub) === subHref
-                                ? "text-primary font-semibold bg-light/60"
+                        {item.sub.map(([subLabel, subHref, kind]) => {
+                          const cls = `block px-4 py-2 text-sm transition-colors ${
+                            bestSubMatch(item.sub) === subHref
+                              ? "text-primary font-semibold bg-light/60"
+                              : kind === "gift" && SHOW_GIFT_BANNER
+                                ? "text-secondary font-semibold hover:text-primary hover:bg-light/50"
                                 : "text-graywarm hover:text-primary hover:bg-light/50"
-                            }`}
-                          >
-                            {subLabel}
-                          </Link>
-                        ))}
+                          }`;
+                          return kind === "gift" ? (
+                            <GiftCardLink key={subHref} href={subHref} placement="header" onClick={() => setOpenDropdown(null)} className={`${cls} flex items-center gap-2`}>
+                              {subLabel}
+                              {giftBadge}
+                            </GiftCardLink>
+                          ) : (
+                            <Link key={subHref} href={subHref} onClick={() => setOpenDropdown(null)} className={cls}>
+                              {subLabel}
+                            </Link>
+                          );
+                        })}
                       </div>
                     </div>
                   )}

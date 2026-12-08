@@ -2,17 +2,17 @@
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
-  title: "Carte cadeau – Drainage Renata França",
+  title: { absolute: "Offrir un drainage Renata França – Carte cadeau | Hilary Farid" },
   description:
-    "Offrez une séance ou une cure de drainage Renata França à Sèvres ou Paris 15. Carte cadeau idéale pour un anniversaire, un post-partum ou simplement faire plaisir.",
+    "Offrez une séance (160 € à Paris 15, 180 € à Sèvres) ou une cure de 5 séances (800 €) de drainage Renata França. Carte cadeau envoyée par e-mail, valable 12 mois.",
   alternates: {
     canonical: "https://www.hilaryfarid-osteopathe.fr/carte-cadeau",
     ...hreflangFor("/carte-cadeau"),
   },
   openGraph: {
-    title: "Carte cadeau – Drainage Renata França | Hilary Farid",
+    title: "Offrir un drainage Renata França – Carte cadeau | Hilary Farid",
     description:
-      "Offrez un moment de légèreté : séance ou cure de drainage Renata França à Sèvres ou Paris 15.",
+      "Le cadeau bien-être qui fait vraiment plaisir : une séance ou une cure de drainage Renata França, à offrir à Sèvres ou à Paris 15, toute l'année.",
     url: "https://www.hilaryfarid-osteopathe.fr/carte-cadeau",
   },
 };
