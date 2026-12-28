@@ -8,14 +8,14 @@ const STATS_FR = [
   { value: 5, suffix: "/5", label: "Note moyenne Google", decimals: 0 },
   { value: Number(GLOBAL_REVIEW_COUNT), suffix: "", label: "Avis patients 5 étoiles", decimals: 0, icon: "★" },
   { value: 2, suffix: "", label: "Cabinets — Sèvres & Paris 15", decimals: 0 },
-  { value: 1500, prefix: "+", label: "Patients accompagnés", decimals: 0 },
+  { value: 2000, prefix: "+", label: "Patients accompagnés", decimals: 0 },
 ];
 
 const STATS_EN = [
   { value: 5, suffix: "/5", label: "Average Google rating", decimals: 0 },
   { value: Number(GLOBAL_REVIEW_COUNT), suffix: "", label: "5-star patient reviews", decimals: 0, icon: "★" },
   { value: 2, suffix: "", label: "Locations — Sèvres & Paris 15", decimals: 0 },
-  { value: 1500, prefix: "+", label: "Patients treated", decimals: 0 },
+  { value: 2000, prefix: "+", label: "Patients treated", decimals: 0 },
 ];
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
