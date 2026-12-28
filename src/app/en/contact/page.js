@@ -146,8 +146,8 @@ export default function ContactEnPage() {
                 },
                 geo: {
                   "@type": "GeoCoordinates",
-                  latitude: 48.847151,
-                  longitude: 2.293107,
+                  latitude: 48.847817,
+                  longitude: 2.296096,
                 },
                 sameAs: [
                   "https://www.doctolib.fr/osteopathe/paris/hilary-farid",

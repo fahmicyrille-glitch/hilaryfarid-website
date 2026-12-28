@@ -157,8 +157,8 @@ export default function ContactPage() {
                 },
                 geo: {
                   "@type": "GeoCoordinates",
-                  latitude: 48.847151,
-                  longitude: 2.293107,
+                  latitude: 48.847817,
+                  longitude: 2.296096,
                 },
                 openingHoursSpecification: OPENING_HOURS_PARIS15,
                 sameAs: [

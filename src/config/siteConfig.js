@@ -97,10 +97,10 @@ export const OPENING_HOURS = OPENING_HOURS_SEVRES;
 
 export const RENATA_OFFICIAL_URL = "https://renatafranca.com";
 
-// Chiffres d'avis — valeurs de SECOURS, relevées sur les fiches Google le 2026-12-07.
+// Chiffres d'avis — valeurs de SECOURS, relevées sur les fiches Google le 2026-12-28.
 // Affichées partout sauf sur l'accueil quand l'API Google Places répond (voir src/lib/googleReviews.js).
 // À rafraîchir à la main : les pages cabinet n'utilisent QUE ces valeurs.
-export const SEVRES_RATING  = { ratingValue: "4.9", reviewCount: "63" };
-export const PARIS15_RATING = { ratingValue: "5", reviewCount: "23" };
-export const GLOBAL_REVIEW_COUNT = "86"; // total des deux cabinets (63 + 23)
-export const GLOBAL_REVIEW_RATING = "4.9"; // moyenne pondérée : (4,9 × 63 + 5 × 23) / 86 = 4,93
+export const SEVRES_RATING  = { ratingValue: "4.9", reviewCount: "64" };
+export const PARIS15_RATING = { ratingValue: "5", reviewCount: "24" };
+export const GLOBAL_REVIEW_COUNT = "88"; // total des deux cabinets (64 + 24)
+export const GLOBAL_REVIEW_RATING = "4.9"; // moyenne pondérée : (4,9 × 64 + 5 × 24) / 88 = 4,93

@@ -106,7 +106,7 @@ const PARIS15_SCHEMAS_EN = [
       addressRegion: "Île-de-France",
       addressCountry: "FR",
     },
-    geo: { "@type": "GeoCoordinates", latitude: 48.847151, longitude: 2.293107 },
+    geo: { "@type": "GeoCoordinates", latitude: 48.847817, longitude: 2.296096 },
     aggregateRating: { "@type": "AggregateRating", ratingValue: PARIS15_RATING.ratingValue, reviewCount: PARIS15_RATING.reviewCount },
   },
   {
@@ -118,6 +118,15 @@ const PARIS15_SCHEMAS_EN = [
       acceptedAnswer: { "@type": "Answer", text: a },
     })),
   },
+];
+
+const REASONS_EN = [
+  "Back pain, lower back pain, sciatica",
+  "Stiff neck and shoulders, torticollis",
+  "Hip, knee or ankle pain",
+  "Jaw tension and tension headaches",
+  "Babies: digestive discomfort, sucking difficulties, head always turned to the same side",
+  "Pregnancy and after the birth: back and pelvis",
 ];
 
 const CARD = "bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8";
@@ -168,38 +177,36 @@ export default function Paris15EnPage() {
       <section className="bg-offwhite py-12 px-4 md:px-6">
         <div className="max-w-6xl mx-auto flex gap-10">
           <Paris15Nav>
-            {/* ===== CLINIC + GALLERY ===== */}
+            {/* ===== SPECIALTIES ===== */}
             <SlideUp>
-              <section id="cabinet" className={CARD}>
+              <section id="specialites" className={CARD}>
                 <h2 className="text-3xl font-semibold text-primary text-center">
-                  An osteopathy clinic in the heart of the 15th arrondissement
+                  Osteopath in Paris 15: babies, pregnancy, adults and athletes
                 </h2>
-                <p className="text-graywarm text-base md:text-lg leading-relaxed mt-6 text-center max-w-3xl mx-auto">
-                  The Paris 15 osteopathy clinic welcomes you in a <strong>calm, bright and soothing</strong> space,
-                  designed to help you relax and to allow precise osteopathic work in the best conditions.
-                </p>
-                <p className="text-sm text-graywarm bg-offwhite border border-light/60 rounded-xl px-4 py-3 mt-6 mb-10 max-w-3xl mx-auto">
-                  <strong className="text-primary">In short:</strong> Hilary Farid, Osteopath D.O., sees patients at
-                  28 rue Letellier (Paris 15): adults, infants, pregnant women and athletes. Consultations from €50
-                  (child) and €70 (adult). Book online on Doctolib. English spoken.
-                </p>
-                <div className="grid md:grid-cols-3 gap-4 md:gap-6">
-                  {[
-                    { file: "cabinet-paris15-1.webp", label: "Consultation room at the Paris 15 clinic – Hilary Farid osteopath" },
-                    { file: "cabinet-paris15-2.webp", label: "Treatment table, Paris 15 osteopathy clinic – Hilary Farid" },
-                    { file: "cabinet-paris15-3.webp", label: "Waiting room of the Paris 15 osteopathy clinic, rue Letellier" },
-                  ].map((img, i) => (
-                    <div key={i} className="relative w-full h-[200px] md:h-[240px] rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                      <Image
-                        src={`/cabinet-paris15/${img.file}`}
-                        alt={img.label}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover"
-                        loading="lazy"
-                      />
-                    </div>
+                <div className="mt-8 grid md:grid-cols-2 gap-6">
+                  {SPECIALTIES_EN.map((s) => (
+                    <article key={s.title} className="rounded-xl bg-offwhite/60 border border-light/80 p-6">
+                      <h3 className="text-xl font-semibold text-primary">{s.title}</h3>
+                      <p className="mt-3 text-sm md:text-base text-graywarm leading-relaxed">{s.text}</p>
+                      <Link href={s.href} className="inline-block mt-3 text-sm font-semibold text-secondary underline underline-offset-4 hover:text-primary transition">
+                        Learn more →
+                      </Link>
+                    </article>
                   ))}
+                </div>
+                <h3 className="mt-10 text-xl font-semibold text-primary text-center">Common reasons for a visit</h3>
+                <ul className="mt-6 max-w-4xl mx-auto grid md:grid-cols-2 gap-x-8 gap-y-3 text-graywarm text-base md:text-lg">
+                  {REASONS_EN.map((m) => (
+                    <li key={m} className="flex items-start gap-2"><IconCheck className="w-5 h-5 text-secondary shrink-0 mt-1" />{m}</li>
+                  ))}
+                </ul>
+                <div className="mt-8 text-center">
+                  <button
+                    type="button"
+                    className="trigger-booking-modal inline-flex items-center gap-2 bg-doctolib text-white px-8 py-4 rounded-full font-semibold text-sm md:text-base shadow-xl hover:bg-doctolib-dark transition-all transform hover:-translate-y-1"
+                  >
+                    Book via Doctolib
+                  </button>
                 </div>
               </section>
             </SlideUp>
@@ -271,21 +278,37 @@ export default function Paris15EnPage() {
               </section>
             </SlideUp>
 
-            {/* ===== SPECIALTIES ===== */}
+            {/* ===== CLINIC + GALLERY ===== */}
             <SlideUp>
-              <section id="specialites" className={CARD}>
+              <section id="cabinet" className={CARD}>
                 <h2 className="text-3xl font-semibold text-primary text-center">
-                  Who can see the osteopath in Paris 15?
+                  An osteopathy clinic in the heart of the 15th arrondissement
                 </h2>
-                <div className="mt-8 grid md:grid-cols-2 gap-6">
-                  {SPECIALTIES_EN.map((s) => (
-                    <article key={s.title} className="rounded-xl bg-offwhite/60 border border-light/80 p-6">
-                      <h3 className="text-xl font-semibold text-primary">{s.title}</h3>
-                      <p className="mt-3 text-sm md:text-base text-graywarm leading-relaxed">{s.text}</p>
-                      <Link href={s.href} className="inline-block mt-3 text-sm font-semibold text-secondary underline underline-offset-4 hover:text-primary transition">
-                        Learn more →
-                      </Link>
-                    </article>
+                <p className="text-graywarm text-base md:text-lg leading-relaxed mt-6 text-center max-w-3xl mx-auto">
+                  The Paris 15 osteopathy clinic welcomes you in a <strong>calm, bright and soothing</strong> space,
+                  designed to help you relax and to allow precise osteopathic work in the best conditions.
+                </p>
+                <p className="text-sm text-graywarm bg-offwhite border border-light/60 rounded-xl px-4 py-3 mt-6 mb-10 max-w-3xl mx-auto">
+                  <strong className="text-primary">In short:</strong> Hilary Farid, Osteopath D.O., sees patients at
+                  28 rue Letellier (Paris 15): adults, infants, pregnant women and athletes. Consultations from €50
+                  (child) and €70 (adult). Book online on Doctolib. English spoken.
+                </p>
+                <div className="grid md:grid-cols-3 gap-4 md:gap-6">
+                  {[
+                    { file: "cabinet-paris15-1.webp", label: "Consultation room at the Paris 15 clinic – Hilary Farid osteopath" },
+                    { file: "cabinet-paris15-2.webp", label: "Treatment table, Paris 15 osteopathy clinic – Hilary Farid" },
+                    { file: "cabinet-paris15-3.webp", label: "Waiting room of the Paris 15 osteopathy clinic, rue Letellier" },
+                  ].map((img, i) => (
+                    <div key={i} className="relative w-full h-[200px] md:h-[240px] rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                      <Image
+                        src={`/cabinet-paris15/${img.file}`}
+                        alt={img.label}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                        loading="lazy"
+                      />
+                    </div>
                   ))}
                 </div>
               </section>

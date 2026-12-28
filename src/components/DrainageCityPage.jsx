@@ -35,7 +35,7 @@ const T = {
     bookDoctolib: "Prendre RDV sur Doctolib",
     fullBody: "(corps entier)",
     methodTitle: (city) => `La méthode Renata França à ${city}`,
-    method1: <>Le drainage <strong>Renata França</strong> est une technique manuelle brésilienne, précise et rythmée, qui travaille l'ensemble du corps : <strong>jambes, ventre, bras et dos</strong>. Son objectif est une sensation de légèreté et de confort.</>,
+    method1: <>Le drainage <strong>Renata França</strong> est une technique manuelle brésilienne, précise et rythmée, qui travaille l'ensemble du corps : <strong>jambes, ventre, bras et dos</strong>. Son objectif est une sensation de légèreté et de confort. On l'appelle aussi massage lymphatique ou massage drainant.</>,
     trainingTitle: "Hilary Farid, formée à la méthode originale",
     trainingText: "Hilary Farid a suivi la formation créée par Renata França, thérapeute brésilienne, pour pouvoir proposer ce drainage. Seules les personnes ayant suivi cette formation originale ont le droit d'utiliser le nom Renata França : cette certification atteste d'une formation à la méthode d'origine, ce que ne garantit pas un massage dit simplement « brésilien ».",
     method2: "Hilary Farid pratique uniquement cette méthode, avec son regard d'ostéopathe D.O. : la pression et les manœuvres sont adaptées à votre morphologie et à votre sensibilité.",
@@ -63,6 +63,8 @@ const T = {
       "Après une période d'excès alimentaires",
       "Préparation d'un événement ou d'un départ en vacances",
     ],
+    pregnancyTitle: "Drainage et femme enceinte",
+    pregnancyText: "Vous êtes enceinte ou vous venez d'accoucher ? Le drainage Renata França peut être envisagé à partir du 2e trimestre, pour une sensation de jambes plus légères. Les manœuvres sont adaptées à votre morphologie et à votre sensibilité. En cas de doute, demandez un avis médical avant de réserver.",
     priceTitle: (city) => `Tarif au cabinet de ${city}`,
     session: "Séance corps entier",
     cure: "Cure de 5 séances",
@@ -93,6 +95,7 @@ const T = {
     backToMain: "Tout savoir sur le drainage Renata França (Paris 15 et Sèvres)",
     faq: (c) => [
       { q: `Combien coûte une séance de drainage Renata França à ${c.cityShort} ?`, a: `Au cabinet de ${c.cityShort}, la séance corps entier est à ${c.price} €. Une cure de 5 séances est proposée à 800 €, valable 12 mois. Le drainage Renata França est une prestation de bien-être : il n'est remboursé ni par la Sécurité sociale ni par la mutuelle.` },
+      { q: "Massage lymphatique, massage drainant ou drainage lymphatique : quelle différence ?", a: "Ces expressions désignent souvent la même recherche : des jambes plus légères et un ventre moins gonflé. Au cabinet, Hilary Farid pratique une seule méthode, le drainage Renata França : une technique manuelle, précise et rythmée, qui travaille les jambes, le ventre, les bras et le dos. C'est une pratique de bien-être, différente du drainage lymphatique médical prescrit et remboursé." },
       { q: "En combien de séances peut-on ressentir une différence ?", a: "Beaucoup de personnes décrivent une sensation de légèreté dès la première séance. Le rythme idéal dépend de votre objectif et de votre ressenti : certaines viennent ponctuellement, d'autres préfèrent une cure." },
       { q: "Est-ce douloureux ?", a: "La technique est dynamique et tonique tout en restant confortable. L'intensité est toujours adaptée à votre sensibilité." },
       { q: "Peut-on faire un drainage pendant la grossesse ?", a: "Cela peut être envisagé, sauf pendant le 1er trimestre, pour une sensation de jambes plus légères. En cas de doute, un avis médical peut être recommandé avant de réserver." },
@@ -116,7 +119,7 @@ const T = {
     bookDoctolib: "Book on Doctolib",
     fullBody: "(full body)",
     methodTitle: (city) => `The Renata França method in ${city}`,
-    method1: <><strong>Renata França</strong> drainage is a precise, rhythmic Brazilian manual technique that works on the whole body: <strong>legs, abdomen, arms and back</strong>. Its aim is a feeling of lightness and comfort.</>,
+    method1: <><strong>Renata França</strong> drainage is a precise, rhythmic Brazilian manual technique that works on the whole body: <strong>legs, abdomen, arms and back</strong>. Its aim is a feeling of lightness and comfort. It is also called lymphatic massage or draining massage.</>,
     trainingTitle: "Hilary Farid, trained in the original method",
     trainingText: "Hilary Farid completed the training created by Renata França, a Brazilian therapist, in order to offer this drainage. Only people who have completed this original training are entitled to use the Renata França name: this certification attests to training in the original method, which a massage simply called \"Brazilian\" does not guarantee.",
     method2: "Hilary Farid practises only this method, with an Osteopath D.O.'s eye: pressure and movements are adapted to your body and your sensitivity.",
@@ -144,6 +147,8 @@ const T = {
       "After a period of overindulging in food",
       "Getting ready for an event or a holiday",
     ],
+    pregnancyTitle: "Drainage during pregnancy",
+    pregnancyText: "Are you pregnant, or have you just given birth? Renata França drainage can be considered from the second trimester, for a feeling of lighter legs. The movements are adapted to your body and your sensitivity. If in doubt, ask for medical advice before booking.",
     priceTitle: (city) => `Price at the ${city} clinic`,
     session: "Full-body session",
     cure: "Course of 5 sessions",
@@ -174,6 +179,7 @@ const T = {
     backToMain: "All about Renata França drainage (Paris 15 and Sèvres)",
     faq: (c) => [
       { q: `How much is a Renata França drainage session in ${c.cityShort}?`, a: `At the ${c.cityShort} clinic, a full-body session is €${c.price}. A course of 5 sessions is €800, valid for 12 months. Renata França drainage is a wellbeing service: it is not reimbursed by French Social Security or mutuelles.` },
+      { q: "Lymphatic massage, draining massage or lymphatic drainage: what is the difference?", a: "People using these terms are often looking for the same thing: lighter legs and a less bloated tummy. At the clinic, Hilary Farid practises a single method, Renata França drainage: a precise, rhythmic manual technique that works on the legs, abdomen, arms and back. It is a wellbeing practice, different from medical lymphatic drainage prescribed and reimbursed in France." },
       { q: "After how many sessions can you feel a difference?", a: "Many people describe a feeling of lightness from the very first session. The ideal rhythm depends on your goal and how you feel: some come occasionally, others prefer a course." },
       { q: "Does it hurt?", a: "The technique is dynamic and firm while remaining comfortable. The intensity is always adapted to your sensitivity." },
       { q: "Can I have drainage during pregnancy?", a: "It can be considered, except during the first trimester, for a feeling of lighter legs. If in doubt, medical advice may be recommended before booking." },
@@ -360,6 +366,14 @@ export default function DrainageCityPage({ c }) {
                   </li>
                 ))}
               </ul>
+            </section>
+          </SlideUp>
+
+          {/* ========= GROSSESSE ========= */}
+          <SlideUp>
+            <section id="grossesse" className={CARD}>
+              <h2 className="text-3xl font-semibold text-primary">{t.pregnancyTitle}</h2>
+              <p className="mt-4 text-base md:text-lg text-graywarm leading-relaxed">{t.pregnancyText}</p>
             </section>
           </SlideUp>
 

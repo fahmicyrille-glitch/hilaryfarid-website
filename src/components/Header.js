@@ -35,7 +35,7 @@ const NAV = [
     sub: [
       ["La méthode", "/drainage"],
       ["Bienfaits", "/drainage/bienfaits"],
-      // 3e élément "gift" : lien suivi (carte_cadeau_click) + mise en avant de Noël
+      // 3e élément "gift" : lien suivi (carte_cadeau_click) + mise en avant permanente
       ["Offrir un drainage", "/carte-cadeau", "gift"],
     ],
   },
@@ -183,10 +183,10 @@ export default function Header() {
       active ? "text-primary font-semibold" : "text-graywarm hover:text-primary",
     ].join(" ");
 
-  // Badge de Noël du lien « Offrir un drainage » (retiré via SHOW_GIFT_BANNER)
+  // Badge « Cadeau » du lien « Offrir un drainage » (retiré via SHOW_GIFT_BANNER)
   const giftBadge = SHOW_GIFT_BANNER ? (
     <span className="text-[10px] uppercase tracking-wide font-bold bg-secondary text-white rounded-full px-1.5 py-0.5 leading-none">
-      {isEn ? "Christmas" : "Noël"}
+      {isEn ? "Gift" : "Cadeau"}
     </span>
   ) : null;
 
