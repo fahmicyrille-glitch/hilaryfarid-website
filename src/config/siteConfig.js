@@ -193,3 +193,6 @@ export function clinicSchema(key, { withRating = false, extra = {} } = {}) {
     ...extra,
   };
 }
+
+/** "90179515300021" -> "901 795 153 00021" */
+export const formatSiret = (siret) => siret.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/, "$1 $2 $3 $4");

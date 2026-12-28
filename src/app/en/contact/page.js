@@ -9,6 +9,26 @@ import MobileSummary from "@/components/MobileSummary";
 import BackToTop from "@/components/BackToTop";
 import { FadeIn, SlideUp, HeroMotion } from "@/components/MotionWrapper";
 
+// Single source for the displayed FAQ and the FAQPage schema (always identical)
+const FAQ = [
+  {
+    q: "How can I contact Hilary?",
+    a: "You can contact Hilary by phone, email, or via the contact form on this page — in English or French.",
+  },
+  {
+    q: "How do I book an appointment?",
+    a: "Appointments are booked online via Doctolib or by phone.",
+  },
+  {
+    q: "Where are the clinics located?",
+    a: "Hilary sees patients at 104 Grande Rue in Sèvres and at 28 Rue Letellier in Paris 15.",
+  },
+  {
+    q: "Are the clinics suitable for infants?",
+    a: "Yes, both clinics are stroller-friendly and well-suited for infant consultations.",
+  },
+];
+
 const SECTIONS = [
   { id: "coordonnees", label: "Contact Details" },
   { id: "formulaire", label: "Contact Form" },
@@ -107,44 +127,11 @@ export default function ContactEnPage() {
               {
                 "@context": "https://schema.org",
                 "@type": "FAQPage",
-                mainEntity: [
-                  {
-                    "@type": "Question",
-                    name: "How can I contact Hilary?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text:
-                        "You can contact Hilary by phone, email, or via the contact form on this page — in English or French.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "How do I book an appointment?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text:
-                        "Appointments are booked online via Doctolib or by phone.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Where are the clinics located?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text:
-                        "Hilary sees patients at 104 Grande Rue in Sèvres and at 28 Rue Letellier in Paris 15.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Are the clinics suitable for infants?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text:
-                        "Yes, both clinics are stroller-friendly and well-suited for infant consultations.",
-                    },
-                  },
-                ],
+                mainEntity: FAQ.map(({ q, a }) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
               },
             ],
             null,
@@ -352,32 +339,12 @@ export default function ContactEnPage() {
                 </h2>
 
                 <div className="mt-10 space-y-6">
-                  <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
-                    <summary className="font-semibold text-primary cursor-pointer">
-                      How can I contact Hilary?
-                    </summary>
-                    <p className="mt-2 text-graywarm text-sm">
-                      By phone, email, or via the form on this page — in English or French.
-                    </p>
-                  </details>
-
-                  <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
-                    <summary className="font-semibold text-primary cursor-pointer">
-                      Where do I book an appointment?
-                    </summary>
-                    <p className="mt-2 text-graywarm text-sm">
-                      Directly online via Doctolib, or by phone.
-                    </p>
-                  </details>
-
-                  <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
-                    <summary className="font-semibold text-primary cursor-pointer">
-                      Can I bring a stroller?
-                    </summary>
-                    <p className="mt-2 text-graywarm text-sm">
-                      Yes, both clinics are set up to welcome parents and their infants.
-                    </p>
-                  </details>
+                  {FAQ.map(({ q, a }) => (
+                    <details key={q} className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
+                      <summary className="font-semibold text-primary cursor-pointer">{q}</summary>
+                      <p className="mt-2 text-graywarm text-sm">{a}</p>
+                    </details>
+                  ))}
                 </div>
               </section>
             </SlideUp>
