@@ -4,7 +4,8 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import Paris15Nav from "@/components/Paris15Nav";
 import { IconCheck, IconMapPin } from "@/components/icons/UiIcons";
-import { PARIS15_RATING, HOURS_DISPLAY_PARIS15, OPENING_HOURS_PARIS15, OPEN_DAYS_PARIS15_FR } from "@/config/siteConfig";
+import { PARIS15_RATING, HOURS_DISPLAY_PARIS15, CLINICS, clinicSchema, OPEN_DAYS_PARIS15_FR } from "@/config/siteConfig";
+import ClinicReviews from "@/components/ClinicReviews";
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
@@ -62,45 +63,23 @@ const SPECIALITES = [
   },
 ];
 
+const P15 = CLINICS.paris15.prices;
 const TARIFS_OSTEO = [
-  { label: "Consultation adulte", price: "70 €" },
-  { label: "Nourrisson et enfant (jusqu'à 12 ans)", price: "50 €" },
-  { label: "Offre post-accouchement maman + bébé", price: "100 €" },
-  { label: "Dimanche et jours fériés", price: "90 €" },
-  { label: "Drainage Renata França, corps entier (Paris 15)", price: "160 €" },
+  { label: "Consultation adulte", price: `${P15.adult} €` },
+  { label: "Nourrisson et enfant (jusqu'à 12 ans)", price: `${P15.child} €` },
+  { label: "Offre post-accouchement maman + bébé", price: `${P15.postnatal} €` },
+  { label: "Dimanche et jours fériés", price: `${P15.sunday} €` },
+  { label: "Drainage Renata França, corps entier (Paris 15)", price: `${P15.drainage} €` },
 ];
 
 const PARIS15_SCHEMAS = [
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-paris15",
-    name: "Cabinet d'Ostéopathie – Paris 15",
-    description:
-      "Cabinet d'ostéopathie d'Hilary Farid à Paris 15. Consultations pour adultes, nourrissons, femmes enceintes et sportifs.",
-    image: "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-    url: "https://www.hilaryfarid-osteopathe.fr/paris15",
-    telephone: "+33672014539",
-    logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-    priceRange: "50€ – 160€",
-    legalName: "Hilary Farid – Ostéopathe DO",
-    taxID: "90179515300021",
-    openingHoursSpecification: OPENING_HOURS_PARIS15,
-    sameAs: [
-      "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
-      "https://share.google/fQuSNhyJKa5uEN5gK",
-    ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "28 Rue Letellier",
-      addressLocality: "Paris",
-      postalCode: "75015",
-      addressRegion: "Île-de-France",
-      addressCountry: "FR",
+  clinicSchema("paris15", {
+    withRating: true,
+    extra: {
+      description:
+        "Cabinet d'ostéopathie d'Hilary Farid à Paris 15. Consultations pour adultes, nourrissons, femmes enceintes et sportifs.",
     },
-    geo: { "@type": "GeoCoordinates", latitude: 48.847817, longitude: 2.296096 },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: PARIS15_RATING.ratingValue, reviewCount: PARIS15_RATING.reviewCount },
-  },
+  }),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -310,33 +289,8 @@ export default function Paris15Page() {
 
             {/* ===== AVIS PATIENTS ===== */}
             <SlideUp>
-              <section id="avis" className={`${CARD} text-center`}>
-                <h2 className="text-3xl font-semibold text-primary">Ce que disent les patients</h2>
-                <p className="mt-3 text-graywarm">
-                  Le cabinet de Paris 15 est noté <strong>{PARIS15_RATING.ratingValue}/5 sur Google</strong>, sur{" "}
-                  {PARIS15_RATING.reviewCount} avis.
-                </p>
-                <div className="mt-8 grid md:grid-cols-2 gap-6 text-left">
-                  <article className="p-6 rounded-xl bg-offwhite/50 border border-light/80 shadow-sm">
-                    <div className="flex text-amber-400 text-sm mb-3">★★★★★</div>
-                    <p className="text-graywarm italic text-sm md:text-base leading-relaxed">
-                      "Consultation au cabinet de Paris 15, rue Letellier. Hilary est très professionnelle, à l'écoute et efficace. Mes douleurs cervicales ont disparu dès la 2e séance. Je recommande vivement."
-                    </p>
-                    <p className="mt-4 font-semibold text-primary text-sm">— Claire M. (Ostéopathie, Paris 15)</p>
-                  </article>
-                  <article className="p-6 rounded-xl bg-offwhite/50 border border-light/80 shadow-sm">
-                    <div className="flex text-amber-400 text-sm mb-3">★★★★★</div>
-                    <p className="text-graywarm italic text-sm md:text-base leading-relaxed">
-                      "J'ai consulté pour ma fille nourrisson (reflux et plagiocéphalie). Hilary est formidable avec les bébés, très douce et rassurante. Le cabinet du 15e est calme et bien situé près du métro."
-                    </p>
-                    <p className="mt-4 font-semibold text-primary text-sm">— Amandine R. (Ostéo nourrisson, Paris 15)</p>
-                  </article>
-                </div>
-                <div className="mt-8">
-                  <Link href="/temoignages" className="inline-block text-secondary font-medium underline underline-offset-4 hover:text-primary transition">
-                    Lire tous les avis
-                  </Link>
-                </div>
+              <section id="avis" className={CARD}>
+                <ClinicReviews cabinet="paris15" lang="fr" />
               </section>
             </SlideUp>
 

@@ -5,20 +5,26 @@ import { usePathname } from "next/navigation";
 import MobileSummary from "@/components/MobileSummary";
 
 const SECTIONS_FR = [
+  { id: "specialites", label: "Services" },
   { id: "cabinet", label: "Le cabinet & Galerie" },
   { id: "osteopathe", label: "Votre ostéopathe" },
+  { id: "consultation", label: "Déroulé d'une séance" },
   { id: "avis", label: "Avis patients" },
+  { id: "tarifs", label: "Tarifs" },
   { id: "pourquoi", label: "Pourquoi à Sèvres ?" },
-  { id: "acces", label: "Adresse & accès" },
+  { id: "acces", label: "Adresse & horaires" },
   { id: "faq", label: "FAQ" },
 ];
 
 const SECTIONS_EN = [
+  { id: "specialites", label: "Services" },
   { id: "cabinet", label: "The Clinic & Gallery" },
   { id: "osteopathe", label: "Your Osteopath" },
+  { id: "consultation", label: "What happens" },
   { id: "avis", label: "Patient Reviews" },
+  { id: "tarifs", label: "Prices" },
   { id: "pourquoi", label: "Why Sèvres?" },
-  { id: "acces", label: "Address & Access" },
+  { id: "acces", label: "Address & Hours" },
   { id: "faq", label: "FAQ" },
 ];
 
@@ -33,12 +39,12 @@ export default function SevresNav({ children }) {
   const pathname = usePathname();
   const isEn = pathname?.startsWith("/en") ?? false;
   const SECTIONS = isEn ? SECTIONS_EN : SECTIONS_FR;
-  const [activeId, setActiveId] = useState("cabinet");
+  const [activeId, setActiveId] = useState("specialites");
 
   useEffect(() => {
     const handleScroll = () => {
       const trigger = window.innerHeight * 0.25;
-      let current = "cabinet";
+      let current = "specialites";
       SECTIONS.forEach((s) => {
         const el = document.getElementById(s.id);
         if (!el) return;

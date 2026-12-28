@@ -1,43 +1,11 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback, useLayoutEffect } from "react";
-import { usePathname } from "next/navigation";
-import { IconGoogle, IconMapPin, IconExternalLink } from "@/components/icons/UiIcons";
+import ReviewCard from "@/components/ReviewCard";
 
-const AVATAR_COLORS = [
-  "bg-primary/15 text-primary",
-  "bg-secondary/15 text-secondary",
-  "bg-doctolib/10 text-doctolib",
-  "bg-cream-border/60 text-secondary",
-];
-
-const initials = (name = "") =>
-  name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join("");
-
-function Stars({ rating = 5, isEn = false }) {
-  return (
-    <div className="flex text-amber-400 text-sm" aria-label={isEn ? `${rating} out of 5 stars` : `${rating} étoiles sur 5`}>
-      {"★★★★★".slice(0, Math.round(rating))}
-      <span className="text-graywarm/30">{"★★★★★".slice(Math.round(rating))}</span>
-    </div>
-  );
-}
-
-/**
- * Carrousel d'avis Google (2 cabinets fusionnés).
- * `reviews` vient du serveur ; si vide, `fallback` (avis patients manuels) est affiché
- * sans aucun branding Google.
- */
-export default function GoogleReviewsCarousel({ reviews = [], fallback = [] }) {
-  const pathname = usePathname();
-  const isEn = pathname?.startsWith("/en") ?? false;
-  const isGoogle = reviews.length > 0;
-  const items = isGoogle ? reviews : fallback;
+/** Carrousel d'avis Google (données : src/data/googleReviews.js). */
+export default function GoogleReviewsCarousel({ reviews = [], lang = "fr" }) {
+  const isEn = lang === "en";
   const trackRef = useRef(null);
   const [paused, setPaused] = useState(false);
   // Flèches et auto-défilement seulement s'il y a réellement du contenu à
@@ -52,7 +20,7 @@ export default function GoogleReviewsCarousel({ reviews = [], fallback = [] }) {
     const ro = new ResizeObserver(check);
     ro.observe(track);
     return () => ro.disconnect();
-  }, [items.length]);
+  }, [reviews.length]);
 
   const scrollByCard = useCallback((dir) => {
     const track = trackRef.current;
@@ -75,7 +43,7 @@ export default function GoogleReviewsCarousel({ reviews = [], fallback = [] }) {
     return () => clearInterval(interval);
   }, [paused, canScroll, scrollByCard]);
 
-  if (items.length === 0) return null;
+  if (reviews.length === 0) return null;
 
   return (
     <div
@@ -90,61 +58,13 @@ export default function GoogleReviewsCarousel({ reviews = [], fallback = [] }) {
           className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 scrollbar-none"
           style={{ scrollbarWidth: "none" }}
         >
-          {items.map((r, i) => (
-            <article
-              key={`${r.author || r.name}-${i}`}
-              className="snap-start shrink-0 w-[85%] sm:w-[46%] lg:w-[31%] bg-white rounded-2xl border border-light/70 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${
-                    AVATAR_COLORS[i % AVATAR_COLORS.length]
-                  }`}
-                >
-                  {initials(r.author || r.name)}
-                </span>
-                <div className="min-w-0">
-                  <p className="font-semibold text-primary text-sm truncate">
-                    {r.author || r.name}
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <Stars rating={r.rating ?? 5} isEn={isEn} />
-                    {r.relativeTime && (
-                      <span className="text-[13px] md:text-[11px] text-graywarm">{r.relativeTime}</span>
-                    )}
-                  </div>
-                </div>
-                {isGoogle && (
-                  <span className="ml-auto text-graywarm/70" title={isEn ? "Google review" : "Avis Google"}>
-                    <IconGoogle className="w-4 h-4" />
-                  </span>
-                )}
-              </div>
-
-              <p className="mt-4 text-sm text-graywarm leading-relaxed flex-grow line-clamp-5">
-                “{r.text}”
-              </p>
-
-              <div className="mt-4 pt-3 border-t border-light/60 flex items-center justify-between text-sm md:text-xs">
-                {r.cabinetLabel ? (
-                  <span className="inline-flex items-center gap-1 text-graywarm font-medium">
-                    <IconMapPin className="w-3.5 h-3.5" /> {r.cabinetLabel}
-                  </span>
-                ) : (
-                  <span className="text-graywarm font-medium">{r.context || (isEn ? "Patient review" : "Avis patient")}</span>
-                )}
-                {isGoogle && r.sourceUrl && (
-                  <a
-                    href={r.sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-doctolib font-semibold hover:underline underline-offset-2"
-                  >
-                    {isEn ? "See on Google" : "Voir sur Google"} <IconExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
-            </article>
+          {reviews.map((r) => (
+            <ReviewCard
+              key={r.id}
+              review={r}
+              lang={lang}
+              className="snap-start shrink-0 w-[85%] sm:w-[46%] lg:w-[31%]"
+            />
           ))}
         </div>
 

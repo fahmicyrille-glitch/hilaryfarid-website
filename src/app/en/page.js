@@ -6,15 +6,15 @@ import GiftCardLink from "@/components/GiftCardLink";
 import BackToTop from "@/components/BackToTop";
 import GoogleReviewsCarousel from "@/components/GoogleReviewsCarousel";
 import StatsBand from "@/components/StatsBand";
-import { fetchGoogleReviews } from "@/lib/googleReviews";
+import NeedsLinks from "@/components/NeedsLinks";
+import { REVIEWS_HOME } from "@/data/googleReviews";
 import {
   GLOBAL_REVIEW_COUNT,
   GLOBAL_REVIEW_RATING,
   SEVRES_RATING,
   PARIS15_RATING,
   RENATA_OFFICIAL_URL,
-  OPENING_HOURS_SEVRES,
-  OPENING_HOURS_PARIS15,
+  clinicSchema,
 } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
 import {
@@ -27,8 +27,6 @@ import {
   IconSparkle,
   IconGift,
 } from "@/components/icons/UiIcons";
-
-export const revalidate = 21600; // 6h — refreshes Google reviews
 
 export const metadata = {
   title: "Osteopath D.O. in Sèvres & Paris 15 — English Spoken",
@@ -48,128 +46,32 @@ const fadeCss = `
 }
 `;
 
-const buildHomeSchemasEn = (googleStats) => {
-  const sevres = googleStats?.byCabinet?.sevres;
-  const paris15 = googleStats?.byCabinet?.paris15;
-
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
-      "@id": "https://www.hilaryfarid-osteopathe.fr/en#webpage",
-      url: "https://www.hilaryfarid-osteopathe.fr/en",
-      inLanguage: "en",
-      name: "Hilary Farid – Osteopath D.O. in Sèvres & Paris 15",
-      description:
-        "Osteopathy for adults, infants, pregnant women and athletes. Renata França lymphatic drainage. Two locations: Sèvres & Paris 15. English spoken.",
-      mainEntity: {
-        "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid",
-      },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-sevres",
-      name: "Osteopathy Clinic – Sèvres",
-      image: [
-        "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-1.webp",
-        "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-2.webp",
-        "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-3.webp",
-      ],
-      telephone: "+33672014539",
-      logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-      priceRange: "€€",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "104 Grande Rue",
-        addressLocality: "Sèvres",
-        postalCode: "92310",
-        addressCountry: "FR",
-      },
-      identifier: { "@type": "PropertyValue", name: "SIRET", value: "90179515300013" },
-      legalName: "SIREN 901795153",
-      openingHoursSpecification: OPENING_HOURS_SEVRES,
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: String(sevres?.rating ?? SEVRES_RATING.ratingValue),
-        reviewCount: String(sevres?.total ?? SEVRES_RATING.reviewCount),
-      },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-paris15",
-      name: "Osteopathy Clinic – Paris 15",
-      image: [
-        "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-        "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-2.webp",
-        "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-3.webp",
-      ],
-      telephone: "+33672014539",
-      logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-      priceRange: "€€",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "28 Rue Letellier",
-        addressLocality: "Paris",
-        postalCode: "75015",
-        addressCountry: "FR",
-      },
-      identifier: { "@type": "PropertyValue", name: "SIRET", value: "90179515300021" },
-      legalName: "SIREN 901795153",
-      openingHoursSpecification: OPENING_HOURS_PARIS15,
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: String(paris15?.rating ?? PARIS15_RATING.ratingValue),
-        reviewCount: String(paris15?.total ?? PARIS15_RATING.reviewCount),
-      },
-    },
-  ];
-};
-
-// Fallback reviews shown only if the Google API is unavailable — real patient
-// wording kept in French (these are genuine quotes), Google branding omitted.
-const FALLBACK_REVIEWS = [
+const HOME_SCHEMAS = [
   {
-    name: "Sabrina L.",
-    text: "An incredible treatment! Results visible from the very first drainage session. My legs were so heavy and my stomach bloated — I left feeling light.",
-    context: "Renata França Drainage",
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "@id": "https://www.hilaryfarid-osteopathe.fr/en#webpage",
+    url: "https://www.hilaryfarid-osteopathe.fr/en",
+    inLanguage: "en",
+    name: "Hilary Farid – Osteopath D.O. in Sèvres & Paris 15",
+    description:
+      "Osteopathy for adults, infants, pregnant women and athletes. Renata França lymphatic drainage. Two locations: Sèvres & Paris 15. English spoken.",
+    mainEntity: {
+      "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid",
+    },
   },
-  {
-    name: "Julie M.",
-    text: "I came in for my 2-month-old who had reflux and colic. My baby is so much calmer and sleeps so much better ever since!",
-    context: "Infant Osteopathy",
-  },
-  {
-    name: "Mathieu D.",
-    text: "Very attentive, skilled and effective. My chronic neck pain from working at a desk completely disappeared after two sessions.",
-    context: "Adult Osteopathy",
-  },
+  clinicSchema("sevres", { withRating: true }),
+  clinicSchema("paris15", { withRating: true }),
 ];
 
-export default async function HomeEn() {
-  let googleReviews = [];
-  let googleStats = null;
-  try {
-    const { reviews, stats } = await fetchGoogleReviews();
-    googleReviews = reviews;
-    googleStats = stats;
-  } catch {
-    // No Google reviews available → silent fallback
-  }
-
-  const reviewCountLabel = googleStats?.total
-    ? `${googleStats.total} reviews`
-    : `${GLOBAL_REVIEW_COUNT} reviews`;
-  const reviewRatingLabel = googleStats?.rating ?? GLOBAL_REVIEW_RATING;
-
+export default function HomeEn() {
   return (
     <main>
       <style>{fadeCss}</style>
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildHomeSchemasEn(googleStats)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_SCHEMAS) }}
       />
 
       {/* ================= HERO SECTION ================= */}
@@ -206,7 +108,7 @@ export default async function HomeEn() {
             <div className="mt-6 mb-2 flex items-center gap-2">
               <div className="flex text-amber-400 text-lg drop-shadow-md">★★★★★</div>
               <span className="text-offwhite/90 text-sm font-medium">
-                {reviewRatingLabel}/5 on Google ({reviewCountLabel})
+                {GLOBAL_REVIEW_RATING}/5 on Google ({GLOBAL_REVIEW_COUNT} reviews)
               </span>
             </div>
 
@@ -330,7 +232,7 @@ export default async function HomeEn() {
       {/* ================= KEY NUMBERS ================= */}
       <section className="py-12 md:py-16 bg-offwhite border-y border-light/60">
         <div className="max-w-5xl mx-auto px-6">
-          <StatsBand />
+          <StatsBand lang="en" />
         </div>
       </section>
 
@@ -402,23 +304,25 @@ export default async function HomeEn() {
         </FadeInNoShift>
       </section>
 
+      {/* ================= CONSULTATIONS PAR BESOIN ================= */}
+      <NeedsLinks lang="en" />
+
       {/* ================= GOOGLE REVIEWS (2 locations) ================= */}
       <section className="py-16 md:py-20 bg-light">
         <div className="max-w-6xl mx-auto px-6">
           <FadeInNoShift>
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-semibold text-primary">
-                What patients say
+                A selection of 5-star Google reviews
               </h2>
-              <div className="mt-4 flex items-center justify-center gap-2">
-                <span className="flex text-amber-400 text-xl">★★★★★</span>
+              <div className="mt-4 text-center">
                 <span className="text-graywarm font-medium">
-                  {reviewRatingLabel}/5 · {reviewCountLabel} · Sèvres &amp; Paris 15
+                  <span className="inline-block">Paris 15: {PARIS15_RATING.ratingValue}/5 ({PARIS15_RATING.reviewCount} reviews)</span> · <span className="inline-block">Sèvres: {SEVRES_RATING.ratingValue}/5 ({SEVRES_RATING.reviewCount} reviews)</span>
                 </span>
               </div>
             </div>
 
-            <GoogleReviewsCarousel reviews={googleReviews} fallback={FALLBACK_REVIEWS} />
+            <GoogleReviewsCarousel reviews={REVIEWS_HOME} lang="en" />
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <button
@@ -431,7 +335,7 @@ export default async function HomeEn() {
                 href="/en/temoignages"
                 className="inline-flex items-center gap-2 text-primary font-semibold underline underline-offset-4 hover:text-secondary"
               >
-                All testimonials →
+                All selected reviews →
               </Link>
             </div>
           </FadeInNoShift>

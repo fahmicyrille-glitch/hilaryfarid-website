@@ -6,10 +6,11 @@ import Paris15Nav from "@/components/Paris15Nav";
 import { IconCheck, IconMapPin } from "@/components/icons/UiIcons";
 import {
   PARIS15_RATING,
-  OPENING_HOURS_PARIS15,
+  CLINICS, clinicSchema,
   OPEN_DAYS_PARIS15_EN,
   HOURS_DISPLAY_PARIS15_EN,
 } from "@/config/siteConfig";
+import ClinicReviews from "@/components/ClinicReviews";
 import { hreflangForEn } from "@/config/i18n";
 
 export const metadata = {
@@ -70,45 +71,23 @@ const SPECIALTIES_EN = [
   },
 ];
 
+const P15 = CLINICS.paris15.prices;
 const PRICES_EN = [
-  { label: "Adult consultation", price: "€70" },
-  { label: "Infant and child (up to 12)", price: "€50" },
-  { label: "Post-natal mother + baby offer", price: "€100" },
-  { label: "Sundays and public holidays", price: "€90" },
-  { label: "Renata França drainage, full body (Paris 15)", price: "€160" },
+  { label: "Adult consultation", price: `€${P15.adult}` },
+  { label: "Infant and child (up to 12)", price: `€${P15.child}` },
+  { label: "Post-natal mother + baby offer", price: `€${P15.postnatal}` },
+  { label: "Sundays and public holidays", price: `€${P15.sunday}` },
+  { label: "Renata França drainage, full body (Paris 15)", price: `€${P15.drainage}` },
 ];
 
 const PARIS15_SCHEMAS_EN = [
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-paris15",
-    name: "Osteopathy Clinic – Paris 15",
-    description:
-      "Hilary Farid's osteopathy clinic in Paris 15. Consultations for adults, infants, pregnant women and athletes. English spoken.",
-    image: "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-    url: "https://www.hilaryfarid-osteopathe.fr/en/paris15",
-    telephone: "+33672014539",
-    logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-    priceRange: "€50 – €160",
-    legalName: "Hilary Farid – Osteopath D.O.",
-    taxID: "90179515300021",
-    openingHoursSpecification: OPENING_HOURS_PARIS15,
-    sameAs: [
-      "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
-      "https://share.google/fQuSNhyJKa5uEN5gK",
-    ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "28 Rue Letellier",
-      addressLocality: "Paris",
-      postalCode: "75015",
-      addressRegion: "Île-de-France",
-      addressCountry: "FR",
+  clinicSchema("paris15", {
+    withRating: true,
+    extra: {
+      description:
+        "Hilary Farid's osteopathy clinic in Paris 15. Consultations for adults, infants, pregnant women and athletes. English spoken.",
     },
-    geo: { "@type": "GeoCoordinates", latitude: 48.847817, longitude: 2.296096 },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: PARIS15_RATING.ratingValue, reviewCount: PARIS15_RATING.reviewCount },
-  },
+  }),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -316,33 +295,8 @@ export default function Paris15EnPage() {
 
             {/* ===== PATIENT REVIEWS ===== */}
             <SlideUp>
-              <section id="avis" className={`${CARD} text-center`}>
-                <h2 className="text-3xl font-semibold text-primary">What patients say</h2>
-                <p className="mt-3 text-graywarm">
-                  The Paris 15 clinic is rated <strong>{PARIS15_RATING.ratingValue}/5 on Google</strong>, from{" "}
-                  {PARIS15_RATING.reviewCount} reviews.
-                </p>
-                <div className="mt-8 grid md:grid-cols-2 gap-6 text-left">
-                  <article className="p-6 rounded-xl bg-offwhite/50 border border-light/80 shadow-sm">
-                    <div className="flex text-amber-400 text-sm mb-3">★★★★★</div>
-                    <p className="text-graywarm italic text-sm md:text-base leading-relaxed">
-                      "Consultation at the Paris 15 clinic, rue Letellier. Hilary is very professional, attentive and effective. My neck pain disappeared after the 2nd session. I highly recommend."
-                    </p>
-                    <p className="mt-4 font-semibold text-primary text-sm">— Claire M. (Osteopathy, Paris 15)</p>
-                  </article>
-                  <article className="p-6 rounded-xl bg-offwhite/50 border border-light/80 shadow-sm">
-                    <div className="flex text-amber-400 text-sm mb-3">★★★★★</div>
-                    <p className="text-graywarm italic text-sm md:text-base leading-relaxed">
-                      "I brought my infant daughter in for reflux and plagiocephaly. Hilary is wonderful with babies, very gentle and reassuring. The clinic in the 15th is calm and well located near the metro."
-                    </p>
-                    <p className="mt-4 font-semibold text-primary text-sm">— Amandine R. (Infant Osteopathy, Paris 15)</p>
-                  </article>
-                </div>
-                <div className="mt-8">
-                  <Link href="/en/temoignages" className="inline-block text-secondary font-medium underline underline-offset-4 hover:text-primary transition">
-                    Read all reviews
-                  </Link>
-                </div>
+              <section id="avis" className={CARD}>
+                <ClinicReviews cabinet="paris15" lang="en" />
               </section>
             </SlideUp>
 

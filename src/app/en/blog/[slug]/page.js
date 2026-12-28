@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleServiceLinks from "@/components/ArticleServiceLinks";
 import { articles, getArticleBySlug, getAllSlugs } from "@/data/articles.en";
 import { notFound } from "next/navigation";
 import { hreflangForEn } from "@/config/i18n";
@@ -200,7 +201,9 @@ export default function ArticleEnPage({ params }) {
       {/* Article body */}
       <article className="py-12 px-6 bg-white">
         <div className="max-w-3xl mx-auto prose-custom">
+          <ArticleServiceLinks slug={article.slug} lang="en" position="top" />
           {article.sections.map((section, i) => renderSection(section, i))}
+          <ArticleServiceLinks slug={article.slug} lang="en" />
         </div>
       </article>
 

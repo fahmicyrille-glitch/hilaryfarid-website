@@ -4,7 +4,7 @@ import BackToTop from "@/components/BackToTop";
 import Faq from "@/components/Faq";
 import TarifsNav from "@/components/TarifsNav";
 import { IconInfo, IconMapPin, IconGift } from "@/components/icons/UiIcons";
-import { GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING } from "@/config/siteConfig";
+import { GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING, CLINICS } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
@@ -12,16 +12,18 @@ export const metadata = {
 };
 
 const DRAINAGE_REGULAR_PRICES = {
-  "Paris 15": 160,
-  "Sèvres": 180,
+  "Paris 15": CLINICS.paris15.prices.drainage,
+  "Sèvres": CLINICS.sevres.prices.drainage,
 };
+// Tarifs identiques dans les deux cabinets, sauf la séance de drainage
+const P = CLINICS.paris15.prices;
 
 export default function TarifsPage() {
   const tarifs = [
-    { label: "Adulte - Consultation d'ostéopathie", price: "70 €" },
-    { label: "Nourrisson et enfant (jusqu'à 12 ans) - Consultation d'ostéopathie", price: "50 €" },
-    { label: "Jours fériés et Dimanches - Consultation d'ostéopathie", price: "90 €" },
-    { label: "Offre post-accouchement Maman + Bébé", price: "100 €" },
+    { label: "Adulte - Consultation d'ostéopathie", price: `${P.adult} €` },
+    { label: "Nourrisson et enfant (jusqu'à 12 ans) - Consultation d'ostéopathie", price: `${P.child} €` },
+    { label: "Jours fériés et Dimanches - Consultation d'ostéopathie", price: `${P.sunday} €` },
+    { label: "Offre post-accouchement Maman + Bébé", price: `${P.postnatal} €` },
   ];
 
   return (
@@ -58,10 +60,10 @@ export default function TarifsPage() {
                 "@type": "OfferCatalog",
                 name: "Tarifs des consultations d'ostéopathie",
                 itemListElement: [
-                  { "@type": "Offer", name: "Consultation ostéopathie adulte", price: "70", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Consultation nourrisson / enfant", price: "50", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Consultation ostéopathie jours fériés / dimanche", price: "90", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Offre post-accouchement : Maman + Bébé", price: "100", priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Consultation ostéopathie adulte", price: String(P.adult), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Consultation nourrisson / enfant", price: String(P.child), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Consultation ostéopathie jours fériés / dimanche", price: String(P.sunday), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Offre post-accouchement : Maman + Bébé", price: String(P.postnatal), priceCurrency: "EUR" },
                 ],
               },
             },
@@ -76,9 +78,9 @@ export default function TarifsPage() {
                 "@type": "OfferCatalog",
                 name: "Tarifs drainage lymphatique Renata França",
                 itemListElement: [
-                  { "@type": "Offer", name: "Séance drainage Renata França corps entier – Paris 15", price: "160", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Séance drainage Renata França corps entier – Sèvres", price: "180", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Cure 5 séances drainage Renata França", price: "800", priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Séance drainage Renata França corps entier – Paris 15", price: String(CLINICS.paris15.prices.drainage), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Séance drainage Renata França corps entier – Sèvres", price: String(CLINICS.sevres.prices.drainage), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Cure 5 séances drainage Renata França", price: String(P.drainageCourse), priceCurrency: "EUR" },
                 ],
               },
             },

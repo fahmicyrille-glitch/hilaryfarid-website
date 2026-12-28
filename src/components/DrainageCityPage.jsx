@@ -14,7 +14,7 @@ import Faq from "@/components/Faq";
 import PhoneCallLink from "@/components/PhoneCallLink";
 import GiftDrainageBlock from "@/components/GiftDrainageBlock";
 import { IconMapPin, IconPhone, IconAlert, IconCheck } from "@/components/icons/UiIcons";
-import { SITE_URL } from "@/config/siteConfig";
+import { SITE_URL, CLINICS, clinicSchema, ratingFr } from "@/config/siteConfig";
 
 const CARD = "bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8";
 
@@ -31,9 +31,8 @@ const T = {
     offerName: (city) => `Séance drainage Renata França corps entier – ${city}`,
     inShort: "En bref :",
     inShortText: (c) => <>drainage Renata França par Hilary Farid, ostéopathe D.O., au {c.addressLine}. Séance corps entier : <strong>{c.price}&nbsp;€</strong>. Réservation en ligne sur Doctolib. Pratique de bien-être, différente du drainage lymphatique médical.</>,
-    ratingLine: (c) => `${c.rating.ratingValue}/5 sur Google (${c.rating.reviewCount} avis, cabinet de ${c.cityShort})`,
+    keyFacts: (c) => [`${c.price} € la séance`, `${ratingFr(c.rating.ratingValue)}/5 sur Google (${c.rating.reviewCount} avis)`, c.streetLine],
     bookDoctolib: "Prendre RDV sur Doctolib",
-    fullBody: "(corps entier)",
     methodTitle: (city) => `La méthode Renata França à ${city}`,
     method1: <>Le drainage <strong>Renata França</strong> est une technique manuelle brésilienne, précise et rythmée, qui travaille l'ensemble du corps : <strong>jambes, ventre, bras et dos</strong>. Son objectif est une sensation de légèreté et de confort. On l'appelle aussi massage lymphatique ou massage drainant.</>,
     trainingTitle: "Hilary Farid, formée à la méthode originale",
@@ -115,9 +114,8 @@ const T = {
     offerName: (city) => `Full-body Renata França drainage session – ${city}`,
     inShort: "In short:",
     inShortText: (c) => <>Renata França drainage by Hilary Farid, Osteopath D.O., at {c.addressLine}. Full-body session: <strong>€{c.price}</strong>. Book online on Doctolib. A wellbeing practice, different from medical lymphatic drainage. English spoken.</>,
-    ratingLine: (c) => `${c.rating.ratingValue}/5 on Google (${c.rating.reviewCount} reviews, ${c.cityShort} clinic)`,
+    keyFacts: (c) => [`€${c.price} per session`, `${c.rating.ratingValue}/5 on Google (${c.rating.reviewCount} reviews)`, c.streetLine],
     bookDoctolib: "Book on Doctolib",
-    fullBody: "(full body)",
     methodTitle: (city) => `The Renata França method in ${city}`,
     method1: <><strong>Renata França</strong> drainage is a precise, rhythmic Brazilian manual technique that works on the whole body: <strong>legs, abdomen, arms and back</strong>. Its aim is a feeling of lightness and comfort. It is also called lymphatic massage or draining massage.</>,
     trainingTitle: "Hilary Farid, trained in the original method",
@@ -204,7 +202,9 @@ export function buildDrainageCityMetadata(c) {
   };
 }
 
-export default function DrainageCityPage({ c }) {
+export default function DrainageCityPage({ c: page }) {
+  const clinic = CLINICS[page.clinic];
+  const c = { ...page, price: clinic.prices.drainage, rating: clinic.rating, streetLine: clinic.streetLine };
   const t = T[c.lang === "en" ? "en" : "fr"];
   const faq = t.faq(c);
   const pageUrl = `${SITE_URL}${c.path}`;
@@ -231,22 +231,15 @@ export default function DrainageCityPage({ c }) {
       "@type": "Service",
       "@id": `${pageUrl}#service`,
       serviceType: "Drainage Renata França (méthode Renata França)",
-      provider: { "@type": "LocalBusiness", "@id": c.businessId },
+      provider: { "@type": "LocalBusiness", "@id": clinic.id },
       areaServed: c.cityShort,
       description: t.serviceDesc(c.cityShort),
       offers: { "@type": "Offer", price: String(c.price), priceCurrency: "EUR", name: t.offerName(c.cityShort) },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": c.businessId,
-      name: c.businessName,
-      telephone: "+33672014539",
-      image: `${SITE_URL}${c.heroImage}`,
-      address: { "@type": "PostalAddress", ...c.postalAddress, addressCountry: "FR" },
-      aggregateRating: { "@type": "AggregateRating", ratingValue: c.rating.ratingValue, reviewCount: c.rating.reviewCount },
-      makesOffer: { "@type": "Service", "@id": `${pageUrl}#service` },
-    },
+    clinicSchema(page.clinic, {
+      withRating: true,
+      extra: { makesOffer: { "@type": "Service", "@id": `${pageUrl}#service` } },
+    }),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -266,29 +259,24 @@ export default function DrainageCityPage({ c }) {
             <div>
               <p className="uppercase tracking-[0.25em] text-sm text-secondary mb-3">{c.eyebrow}</p>
               <h1 className="text-4xl md:text-5xl font-semibold text-primary leading-tight">{c.h1}</h1>
+              <p className="mt-4 text-base md:text-lg font-semibold text-primary leading-snug">
+                {t.keyFacts(c).map((fact, i) => (
+                  <span key={fact}>
+                    {i > 0 && <span aria-hidden="true" className="text-graywarm/60"> · </span>}
+                    <span className="inline-block">{fact}</span>
+                  </span>
+                ))}
+              </p>
+              <button
+                type="button"
+                className="trigger-booking-modal mt-5 bg-doctolib text-white px-7 py-3 rounded-lg font-semibold shadow-md hover:bg-doctolib-dark transition"
+              >
+                {t.bookDoctolib}
+              </button>
               <p className="mt-6 text-lg text-graywarm leading-relaxed">{c.intro}</p>
-
               <p className="mt-4 text-sm text-graywarm bg-white border border-light/60 rounded-xl px-4 py-3 shadow-sm">
                 <strong className="text-primary">{t.inShort}</strong> {t.inShortText(c)}
               </p>
-
-              <div className="mt-6 flex items-center gap-2">
-                <div className="flex text-amber-400 text-lg drop-shadow-sm">★★★★★</div>
-                <span className="text-graywarm text-sm font-medium">{t.ratingLine(c)}</span>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  className="trigger-booking-modal bg-doctolib text-white px-7 py-3 rounded-lg font-semibold shadow-md hover:bg-doctolib-dark transition"
-                >
-                  {t.bookDoctolib}
-                </button>
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
-                  <span className="text-xl font-bold text-primary">{t.eur(c.price)}</span>
-                  <span className="text-xs text-graywarm leading-tight">{c.cityShort}<br />{t.fullBody}</span>
-                </div>
-              </div>
             </div>
 
             <div className="relative w-full h-80 md:h-[28rem] rounded-2xl overflow-hidden shadow-lg">
@@ -433,7 +421,7 @@ export default function DrainageCityPage({ c }) {
                 </div>
                 <div className="rounded-xl bg-offwhite/60 border border-light/80 p-6 text-center">
                   <div className="flex justify-center text-amber-400 text-2xl">★★★★★</div>
-                  <p className="mt-2 text-primary font-semibold text-lg">{c.rating.ratingValue}/5 {t.onGoogle}</p>
+                  <p className="mt-2 text-primary font-semibold text-lg">{c.lang === "en" ? c.rating.ratingValue : ratingFr(c.rating.ratingValue)}/5 {t.onGoogle}</p>
                   <p className="text-sm">{t.reviewsOn(c)}</p>
                   <Link href={t.reviewsHref} className="inline-block mt-4 text-sm text-secondary font-semibold underline underline-offset-4 hover:text-primary">
                     {t.readReviews}

@@ -11,7 +11,7 @@ import FloatingBookingButtons from "@/components/FloatingBookingButtons";
 import FloatingPhoneButton from "@/components/FloatingPhoneButton";
 import Script from "next/script";
 import localFont from "next/font/local";
-import { OPENING_HOURS_SEVRES, OPENING_HOURS_PARIS15 } from "@/config/siteConfig";
+import { clinicSchema } from "@/config/siteConfig";
 
 const roboto = localFont({
   src: [
@@ -69,7 +69,7 @@ export const metadata = {
 
 const SCHEMA_PERSON = {
   "@context": "https://schema.org",
-  "@type": ["Person", "Physician"],
+  "@type": "Person",
   "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid",
   name: "Hilary Farid",
   givenName: "Hilary",
@@ -82,7 +82,6 @@ const SCHEMA_PERSON = {
   telephone: "+33672014539",
   email: "hilaryfarid.osteopathe@gmail.com",
   identifier: { "@type": "PropertyValue", name: "ADELI", value: "920014750" },
-  medicalSpecialty: { "@type": "MedicalSpecialty", name: "Osteopathic Medicine" },
   knowsAbout: [
     "Ostéopathie", "Périnatalité", "Ostéopathie nourrisson",
     "Drainage Renata França", "Drainage lymphatique méthode Renata França",
@@ -113,98 +112,48 @@ const SCHEMA_PERSON = {
   ],
 };
 
-const SCHEMA_CABINET_SEVRES = {
-  "@context": "https://schema.org",
-  "@type": ["MedicalBusiness", "LocalBusiness"],
-  "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-sevres",
-  name: "Hilary Farid – Ostéopathe DO Sèvres",
-  alternateName: "Cabinet d'ostéopathie Sèvres – Hilary Farid",
-  url: "https://www.hilaryfarid-osteopathe.fr/sevres",
-  telephone: "+33672014539",
-  email: "hilaryfarid.osteopathe@gmail.com",
-  image: "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-1.webp",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "104 Grande Rue",
-    addressLocality: "Sèvres",
-    postalCode: "92310",
-    addressRegion: "Île-de-France",
-    addressCountry: "FR",
+const SCHEMA_CABINET_SEVRES = clinicSchema("sevres", {
+  extra: {
+    alternateName: "Cabinet d'ostéopathie Sèvres – Hilary Farid",
+    employee: { "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid" },
+    areaServed: [
+      { "@type": "City", name: "Sèvres" },
+      { "@type": "City", name: "Meudon" },
+      { "@type": "City", name: "Chaville" },
+      { "@type": "City", name: "Vanves" },
+      { "@type": "City", name: "Boulogne-Billancourt" },
+      { "@type": "City", name: "Issy-les-Moulineaux" },
+    ],
+    availableService: [
+      { "@type": "MedicalTherapy", name: "Ostéopathie" },
+      { "@type": "MedicalTherapy", name: "Ostéopathie nourrisson" },
+      { "@type": "MedicalTherapy", name: "Ostéopathie femme enceinte" },
+      { "@type": "MedicalTherapy", name: "Drainage Renata França" },
+    ],
   },
-  geo: { "@type": "GeoCoordinates", latitude: 48.822013, longitude: 2.2179 },
-  openingHoursSpecification: OPENING_HOURS_SEVRES,
-  priceRange: "€€",
-  identifier: { "@type": "PropertyValue", name: "SIRET", value: "90179515300013" },
-  legalName: "SIREN 901795153",
-  medicalSpecialty: "Osteopathic",
-  hasMap: "https://share.google/vyqDUNKOo1q0HmayO",
-  sameAs: [
-    "https://www.doctolib.fr/osteopathe/sevres/hilary-farid",
-    "https://share.google/vyqDUNKOo1q0HmayO",
-  ],
-  employee: { "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid" },
-  areaServed: [
-    { "@type": "City", name: "Sèvres" },
-    { "@type": "City", name: "Meudon" },
-    { "@type": "City", name: "Chaville" },
-    { "@type": "City", name: "Vanves" },
-    { "@type": "City", name: "Boulogne-Billancourt" },
-    { "@type": "City", name: "Issy-les-Moulineaux" },
-  ],
-  availableService: [
-    { "@type": "MedicalTherapy", name: "Ostéopathie" },
-    { "@type": "MedicalTherapy", name: "Ostéopathie nourrisson" },
-    { "@type": "MedicalTherapy", name: "Ostéopathie femme enceinte" },
-    { "@type": "MedicalTherapy", name: "Drainage Renata França" },
-  ],
-};
+});
 
-const SCHEMA_CABINET_PARIS15 = {
-  "@context": "https://schema.org",
-  "@type": ["MedicalBusiness", "LocalBusiness"],
-  "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-paris15",
-  name: "Hilary Farid – Ostéopathe DO Paris 15",
-  alternateName: "Cabinet d'ostéopathie Paris 15 – Hilary Farid",
-  url: "https://www.hilaryfarid-osteopathe.fr/paris15",
-  telephone: "+33672014539",
-  email: "hilaryfarid.osteopathe@gmail.com",
-  image: "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "28 Rue Letellier",
-    addressLocality: "Paris",
-    postalCode: "75015",
-    addressRegion: "Île-de-France",
-    addressCountry: "FR",
+const SCHEMA_CABINET_PARIS15 = clinicSchema("paris15", {
+  extra: {
+    alternateName: "Cabinet d'ostéopathie Paris 15 – Hilary Farid",
+    employee: { "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid" },
+    areaServed: [
+      { "@type": "City", name: "Paris 15ème arrondissement" },
+      { "@type": "AdministrativeArea", name: "Grenelle" },
+      { "@type": "AdministrativeArea", name: "Beaugrenelle" },
+      { "@type": "AdministrativeArea", name: "Commerce" },
+      { "@type": "AdministrativeArea", name: "Javel" },
+      { "@type": "AdministrativeArea", name: "Convention" },
+      { "@type": "City", name: "Issy-les-Moulineaux" },
+    ],
+    availableService: [
+      { "@type": "MedicalTherapy", name: "Ostéopathie" },
+      { "@type": "MedicalTherapy", name: "Ostéopathie nourrisson" },
+      { "@type": "MedicalTherapy", name: "Ostéopathie femme enceinte" },
+      { "@type": "MedicalTherapy", name: "Drainage Renata França" },
+    ],
   },
-  geo: { "@type": "GeoCoordinates", latitude: 48.847817, longitude: 2.296096 },
-  openingHoursSpecification: OPENING_HOURS_PARIS15,
-  priceRange: "€€",
-  identifier: { "@type": "PropertyValue", name: "SIRET", value: "90179515300021" },
-  legalName: "SIREN 901795153",
-  medicalSpecialty: "Osteopathic",
-  hasMap: "https://share.google/fQuSNhyJKa5uEN5gK",
-  sameAs: [
-    "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
-    "https://share.google/fQuSNhyJKa5uEN5gK",
-  ],
-  employee: { "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid" },
-  areaServed: [
-    { "@type": "City", name: "Paris 15ème arrondissement" },
-    { "@type": "AdministrativeArea", name: "Grenelle" },
-    { "@type": "AdministrativeArea", name: "Beaugrenelle" },
-    { "@type": "AdministrativeArea", name: "Commerce" },
-    { "@type": "AdministrativeArea", name: "Javel" },
-    { "@type": "AdministrativeArea", name: "Convention" },
-    { "@type": "City", name: "Issy-les-Moulineaux" },
-  ],
-  availableService: [
-    { "@type": "MedicalTherapy", name: "Ostéopathie" },
-    { "@type": "MedicalTherapy", name: "Ostéopathie nourrisson" },
-    { "@type": "MedicalTherapy", name: "Ostéopathie femme enceinte" },
-    { "@type": "MedicalTherapy", name: "Drainage Renata França" },
-  ],
-};
+});
 
 export default function RootLayout({ children }) {
   return (
@@ -214,7 +163,7 @@ export default function RootLayout({ children }) {
             un <link rel="preload"> manuel provoquerait un double téléchargement */}
 
         {/* ── JSON-LD inline (dans le HTML initial, lisible par Google dès le crawl) ──
-            3 entités : Person/Physician + 2x MedicalBusiness/LocalBusiness          */}
+            3 entités : Person + 2x         MedicalBusiness/LocalBusiness          */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_PERSON) }}

@@ -549,12 +549,6 @@ export const articles = [
         text: "La majorité des parents constatent une amélioration notable dans les 24 à 48 heures suivant la première séance. En général, 1 à 3 séances suffisent pour les coliques simples. Pour des cas plus complexes ou associés à un reflux ou des freins restrictifs, un suivi adapté est proposé.",
       },
       {
-        type: "callout",
-        icon: "💬",
-        title: "Ce que disent les parents",
-        text: "\"Après une seule séance, notre fils dormait deux heures de plus la nuit et ses crises de pleurs ont diminué de moitié.\" C'est l'un des retours que nous entendons le plus fréquemment. Les résultats ne sont jamais garantis, mais la grande majorité des familles repart soulagée.",
-      },
-      {
         type: "faq",
         items: [
           {

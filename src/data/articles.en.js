@@ -549,12 +549,6 @@ export const articles = [
         text: "Most parents notice a marked improvement within 24 to 48 hours after the first session. Generally, 1 to 3 sessions are enough for simple colic. For more complex cases, or those associated with reflux or restrictive oral ties, tailored follow-up is offered.",
       },
       {
-        type: "callout",
-        icon: "💬",
-        title: "What parents say",
-        text: "\"After just one session, our son slept two extra hours at night and his crying episodes halved.\" This is one of the most common pieces of feedback we hear. Results are never guaranteed, but the vast majority of families leave feeling relieved.",
-      },
-      {
         type: "faq",
         items: [
           {

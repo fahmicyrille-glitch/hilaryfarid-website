@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Script from "next/script";
 import { PHONE, PHONE_LINK, EMAIL } from "@/config/contact";
+import { clinicSchema } from "@/config/siteConfig";
 import ContactForm from "@/components/ContactForm";
 import MobileSummary from "@/components/MobileSummary";
 import BackToTop from "@/components/BackToTop";
@@ -101,59 +102,8 @@ export default function ContactEnPage() {
                   ],
                 },
               },
-              {
-                "@context": "https://schema.org",
-                "@type": "LocalBusiness",
-                "@id": "https://www.hilaryfarid-osteopathe.fr/sevres#business",
-                name: "Osteopathy Clinic – Sèvres",
-                telephone: "+33 6 72 01 45 39",
-                priceRange: "€60 – €90",
-                image:
-                  "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-1.webp",
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: "104 Grande Rue",
-                  postalCode: "92310",
-                  addressLocality: "Sèvres",
-                  addressCountry: "FR",
-                },
-                geo: {
-                  "@type": "GeoCoordinates",
-                  latitude: 48.822013,
-                  longitude: 2.2179,
-                },
-                sameAs: [
-                  "https://www.doctolib.fr/osteopathe/sevres/hilary-farid",
-                  "https://g.page/r/CfEVH_swFUP2EB0/review",
-                ],
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "LocalBusiness",
-                "@id": "https://www.hilaryfarid-osteopathe.fr/paris15#business",
-                name: "Osteopathy Clinic – Paris 15",
-                telephone: "+33 6 72 01 45 39",
-                priceRange: "€60 – €90",
-                image:
-                  "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: "28 Rue Letellier",
-                  postalCode: "75015",
-                  addressLocality: "Paris",
-                  addressRegion: "Île-de-France",
-                  addressCountry: "FR",
-                },
-                geo: {
-                  "@type": "GeoCoordinates",
-                  latitude: 48.847817,
-                  longitude: 2.296096,
-                },
-                sameAs: [
-                  "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
-                  "https://share.google/fQuSNhyJKa5uEN5gK",
-                ],
-              },
+              clinicSchema("sevres"),
+              clinicSchema("paris15"),
               {
                 "@context": "https://schema.org",
                 "@type": "FAQPage",

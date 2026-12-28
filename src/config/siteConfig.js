@@ -104,3 +104,92 @@ export const SEVRES_RATING  = { ratingValue: "4.9", reviewCount: "64" };
 export const PARIS15_RATING = { ratingValue: "5", reviewCount: "24" };
 export const GLOBAL_REVIEW_COUNT = "88"; // total des deux cabinets (64 + 24)
 export const GLOBAL_REVIEW_RATING = "4.9"; // moyenne pondérée : (4,9 × 64 + 5 × 24) / 88 = 4,93
+
+/** "4.9" -> "4,9" pour l'affichage en français. */
+export const ratingFr = (v) => String(v).replace(".", ",");
+
+// ============================================================
+// FICHE DE CHAQUE CABINET — SOURCE UNIQUE (nom, prix, GPS, SIRET, liens)
+// Nom repris exactement de la fiche Google. Toute donnée d'un cabinet se
+// change ICI, et nulle part ailleurs.
+// ============================================================
+export const CLINICS = {
+  paris15: {
+    id: PARIS15_ID,
+    label: "Paris 15",
+    name: "Hilary Farid – Ostéopathe DO et Drainage Lymphatique Renata França (Paris 15)",
+    url: `${SITE_URL}/paris15`,
+    siret: "90179515300021",
+    geo: { latitude: 48.847817, longitude: 2.296096 },
+    postalAddress: {
+      streetAddress: "28 Rue Letellier",
+      addressLocality: "Paris",
+      postalCode: "75015",
+      addressRegion: "Île-de-France",
+      addressCountry: "FR",
+    },
+    streetLine: "28 rue Letellier",
+    priceRange: "50 € – 160 €",
+    prices: { adult: 70, child: 50, postnatal: 100, sunday: 90, drainage: 160, drainageCourse: 800 },
+    openingHours: OPENING_HOURS_PARIS15,
+    rating: PARIS15_RATING,
+    image: `${SITE_URL}/cabinet-paris15/cabinet-paris15-1.webp`,
+    doctolibUrl: "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
+    mapsUrl: "https://share.google/fQuSNhyJKa5uEN5gK",
+    googleReviewsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJG6_tHYtx5kcR1ikaCUwl3Yo",
+  },
+  sevres: {
+    id: SEVRES_ID,
+    label: "Sèvres",
+    name: "Hilary Farid – Ostéopathe DO et Drainage Lymphatique Renata França (Sèvres)",
+    url: `${SITE_URL}/sevres`,
+    siret: "90179515300013",
+    geo: { latitude: 48.823426, longitude: 2.208109 },
+    postalAddress: {
+      streetAddress: "104 Grande Rue",
+      addressLocality: "Sèvres",
+      postalCode: "92310",
+      addressRegion: "Île-de-France",
+      addressCountry: "FR",
+    },
+    streetLine: "104 Grande Rue",
+    priceRange: "50 € – 180 €",
+    prices: { adult: 70, child: 50, postnatal: 100, sunday: 90, drainage: 180, drainageCourse: 800 },
+    openingHours: OPENING_HOURS_SEVRES,
+    rating: SEVRES_RATING,
+    image: `${SITE_URL}/cabinet-sevres/cabinet-sevres-1.webp`,
+    doctolibUrl: "https://www.doctolib.fr/osteopathe/sevres/hilary-farid",
+    mapsUrl: "https://share.google/vyqDUNKOo1q0HmayO",
+    googleReviewsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJybi5K0d75kcRHNp60esW2FU",
+  },
+};
+
+/**
+ * Schéma LocalBusiness d'un cabinet, identique sur toutes les pages.
+ * @param key "paris15" | "sevres"
+ * @param options.withRating ajoute la note et le nombre d'avis de la fiche Google
+ * @param options.extra champs propres à une page (description, makesOffer…)
+ */
+export function clinicSchema(key, { withRating = false, extra = {} } = {}) {
+  const c = CLINICS[key];
+  return {
+    "@context": "https://schema.org",
+    "@type": ["MedicalBusiness", "LocalBusiness"],
+    "@id": c.id,
+    name: c.name,
+    url: c.url,
+    telephone: "+33672014539",
+    email: "hilaryfarid.osteopathe@gmail.com",
+    image: c.image,
+    logo: `${SITE_URL}/hilary-logo.svg`,
+    address: { "@type": "PostalAddress", ...c.postalAddress },
+    geo: { "@type": "GeoCoordinates", ...c.geo },
+    openingHoursSpecification: c.openingHours,
+    priceRange: c.priceRange,
+    identifier: { "@type": "PropertyValue", name: "SIRET", value: c.siret },
+    hasMap: c.mapsUrl,
+    sameAs: [c.doctolibUrl, c.mapsUrl],
+    ...(withRating && { aggregateRating: { "@type": "AggregateRating", ...c.rating } }),
+    ...extra,
+  };
+}
