@@ -31,7 +31,7 @@ export default function MentionsLegalesPage() {
                 1. Éditeur du site
               </h2>
               <p>
-                <strong>Hilary Farid</strong><br />
+                <strong>Hilary Farid</strong>, Entrepreneur individuel (EI)<br />
                 Ostéopathe D.O.<br />
                 Directeur de la publication : Hilary Farid<br />
                 SIREN : 901 795 153<br />

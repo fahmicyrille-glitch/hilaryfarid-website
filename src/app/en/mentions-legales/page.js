@@ -33,7 +33,7 @@ export default function MentionsLegalesEnPage() {
                 1. Website Publisher
               </h2>
               <p>
-                <strong>Hilary Farid</strong><br />
+                <strong>Hilary Farid</strong>, Entrepreneur individuel (EI) – sole trader<br />
                 Osteopath D.O.<br />
                 Publication director: Hilary Farid<br />
                 SIREN: 901 795 153<br />
