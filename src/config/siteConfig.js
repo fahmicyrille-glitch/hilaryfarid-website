@@ -8,7 +8,7 @@ export const PARIS15_ID = `${SITE_URL}/#cabinet-paris15`;
 
 // ============================================================
 // HORAIRES — SOURCE UNIQUE pour tout le site (FR, EN, JSON-LD)
-// Repris exactement des fiches Google, vérifiés le 2026-12-07.
+// Repris exactement des fiches Google, vérifiés le 2026-12-28.
 // Format : jour schema.org -> [ouverture, fermeture] ou null (fermé).
 // Les deux cabinets peuvent se chevaucher : c'est normal.
 // ============================================================
@@ -24,20 +24,20 @@ const WEEK = [
 
 export const HOURS_PARIS15 = {
   Monday:    ["12:00", "20:00"],
-  Tuesday:   ["12:00", "17:00"],
+  Tuesday:   ["12:00", "18:00"],
   Wednesday: null,
-  Thursday:  ["14:45", "19:45"],
-  Friday:    ["09:00", "20:00"],
-  Saturday:  ["10:00", "13:00"],
+  Thursday:  ["13:45", "19:45"],
+  Friday:    ["12:00", "20:00"],
+  Saturday:  ["10:00", "14:00"],
   Sunday:    null,
 };
 
 export const HOURS_SEVRES = {
   Monday:    ["12:00", "20:00"],
   Tuesday:   null,
-  Wednesday: ["15:00", "20:00"],
+  Wednesday: ["14:00", "20:00"],
   Thursday:  ["13:45", "19:45"],
-  Friday:    ["09:00", "20:00"],
+  Friday:    ["12:00", "20:00"],
   Saturday:  ["10:00", "14:00"],
   Sunday:    null,
 };
@@ -193,3 +193,6 @@ export function clinicSchema(key, { withRating = false, extra = {} } = {}) {
     ...extra,
   };
 }
+
+/** "90179515300021" -> "901 795 153 00021" */
+export const formatSiret = (siret) => siret.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/, "$1 $2 $3 $4");

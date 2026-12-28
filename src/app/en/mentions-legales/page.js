@@ -1,6 +1,7 @@
 // src/app/en/mentions-legales/page.js
 "use client";
 
+import { CLINICS, formatSiret } from "@/config/siteConfig";
 import { FadeIn } from "@/components/MotionWrapper";
 
 export default function MentionsLegalesEnPage() {
@@ -32,8 +33,11 @@ export default function MentionsLegalesEnPage() {
                 1. Website Publisher
               </h2>
               <p>
-                <strong>Hilary Farid</strong><br />
+                <strong>Hilary Farid</strong>, Entrepreneur individuel (EI) – sole trader<br />
                 Osteopath D.O.<br />
+                Publication director: Hilary Farid<br />
+                SIREN: 901 795 153<br />
+                RPPS number: 10010276623<br />
                 Phone: <a href="tel:+33672014539" className="text-doctolib font-medium hover:underline underline-offset-4">06 72 01 45 39</a><br />
                 Email: <a href="mailto:hilaryfarid.osteopathe@gmail.com" className="text-doctolib font-medium hover:underline underline-offset-4">hilaryfarid.osteopathe@gmail.com</a>
               </p>
@@ -44,8 +48,8 @@ export default function MentionsLegalesEnPage() {
                 2. Clinics
               </h2>
               <p>
-                <strong>Paris 15 clinic:</strong> 28 rue Letellier – 75015 Paris<br />
-                <strong>Sèvres clinic:</strong> 104 Grande Rue – 92310 Sèvres
+                <strong>Paris 15 clinic:</strong> 28 rue Letellier – 75015 Paris – SIRET: {formatSiret(CLINICS.paris15.siret)}<br />
+                <strong>Sèvres clinic:</strong> 104 Grande Rue – 92310 Sèvres – SIRET: {formatSiret(CLINICS.sevres.siret)}
               </p>
             </div>
 

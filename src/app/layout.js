@@ -81,7 +81,7 @@ const SCHEMA_PERSON = {
   url: "https://www.hilaryfarid-osteopathe.fr",
   telephone: "+33672014539",
   email: "hilaryfarid.osteopathe@gmail.com",
-  identifier: { "@type": "PropertyValue", name: "ADELI", value: "920014750" },
+  identifier: { "@type": "PropertyValue", name: "RPPS", value: "10010276623" },
   knowsAbout: [
     "Ostéopathie", "Périnatalité", "Ostéopathie nourrisson",
     "Drainage Renata França", "Drainage lymphatique méthode Renata França",

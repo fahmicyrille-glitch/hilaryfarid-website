@@ -11,6 +11,26 @@ import BackToTop from "@/components/BackToTop";
 // absent du HTML initial, invisible pour Google
 import { FadeIn, SlideUp, HeroMotion } from "@/components/MotionWrapper";
 
+// Une seule source pour la FAQ affichée et le schéma FAQPage (toujours identiques)
+const FAQ = [
+  {
+    q: "Comment puis-je contacter Hilary ?",
+    a: "Vous pouvez contacter Hilary par téléphone, par e-mail ou via le formulaire de contact disponible sur cette page.",
+  },
+  {
+    q: "Comment prendre rendez-vous ?",
+    a: "Les rendez-vous se prennent en ligne via Doctolib ou par téléphone.",
+  },
+  {
+    q: "Où se trouvent les cabinets ?",
+    a: "Hilary consulte au 104 Grande Rue à Sèvres et au 28 Rue Letellier à Paris 15.",
+  },
+  {
+    q: "Les cabinets sont-ils adaptés aux nourrissons ?",
+    a: "Oui, les deux cabinets sont adaptés aux parents avec poussette et aux consultations nourrissons.",
+  },
+];
+
 const SECTIONS = [
   { id: "coordonnees", label: "Coordonnées" },
   { id: "formulaire", label: "Formulaire de contact" },
@@ -114,44 +134,11 @@ export default function ContactPage() {
               {
                 "@context": "https://schema.org",
                 "@type": "FAQPage",
-                mainEntity: [
-                  {
-                    "@type": "Question",
-                    name: "Comment puis-je contacter Hilary ?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text:
-                        "Vous pouvez contacter Hilary par téléphone, par e-mail ou via le formulaire de contact disponible sur cette page.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Comment prendre rendez-vous ?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text:
-                        "Les rendez-vous se prennent en ligne via Doctolib ou par téléphone.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Où se trouvent les cabinets ?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text:
-                        "Hilary consulte au 104 Grande Rue à Sèvres et au 28 Rue Letellier à Paris 15.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Les cabinets sont-ils adaptés aux nourrissons ?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text:
-                        "Oui, les deux cabinets sont adaptés aux parents avec poussette et aux consultations nourrissons.",
-                    },
-                  },
-                ],
+                mainEntity: FAQ.map(({ q, a }) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
               },
             ],
             null,
@@ -363,34 +350,12 @@ export default function ContactPage() {
                 </h2>
 
                 <div className="mt-10 space-y-6">
-                  <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
-                    <summary className="font-semibold text-primary cursor-pointer">
-                      Comment contacter Hilary ?
-                    </summary>
-                    <p className="mt-2 text-graywarm text-sm">
-                      Par téléphone, e-mail ou via le formulaire présent sur
-                      cette page.
-                    </p>
-                  </details>
-
-                  <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
-                    <summary className="font-semibold text-primary cursor-pointer">
-                      Où prendre rendez-vous ?
-                    </summary>
-                    <p className="mt-2 text-graywarm text-sm">
-                      Directement en ligne via Doctolib ou par téléphone.
-                    </p>
-                  </details>
-
-                  <details className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
-                    <summary className="font-semibold text-primary cursor-pointer">
-                      Puis-je venir avec une poussette ?
-                    </summary>
-                    <p className="mt-2 text-graywarm text-sm">
-                      Oui, les deux cabinets sont adaptés pour accueillir les
-                      parents et leur nourrisson.
-                    </p>
-                  </details>
+                  {FAQ.map(({ q, a }) => (
+                    <details key={q} className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
+                      <summary className="font-semibold text-primary cursor-pointer">{q}</summary>
+                      <p className="mt-2 text-graywarm text-sm">{a}</p>
+                    </details>
+                  ))}
                 </div>
               </section>
             </SlideUp>
