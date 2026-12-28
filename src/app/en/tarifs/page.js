@@ -4,13 +4,15 @@ import BackToTop from "@/components/BackToTop";
 import Faq from "@/components/Faq";
 import TarifsNav from "@/components/TarifsNav";
 import { IconInfo, IconMapPin, IconGift } from "@/components/icons/UiIcons";
-import { GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING } from "@/config/siteConfig";
+import { GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING, CLINICS } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
 
 const DRAINAGE_REGULAR_PRICES = {
-  "Paris 15": 160,
-  "Sèvres": 180,
+  "Paris 15": CLINICS.paris15.prices.drainage,
+  "Sèvres": CLINICS.sevres.prices.drainage,
 };
+// Tarifs identiques dans les deux cabinets, sauf la séance de drainage
+const P = CLINICS.paris15.prices;
 
 export const metadata = {
   title: "Pricing — Osteopathy & Renata França Drainage",
@@ -21,10 +23,10 @@ export const metadata = {
 
 export default function TarifsEnPage() {
   const tarifs = [
-    { label: "Adult — Osteopathy Consultation", price: "€70" },
-    { label: "Infant & Child (up to 12) — Osteopathy Consultation", price: "€50" },
-    { label: "Public Holidays & Sundays — Osteopathy Consultation", price: "€90" },
-    { label: "Post-Birth Package: Mother + Baby", price: "€100" },
+    { label: "Adult — Osteopathy Consultation", price: `€${P.adult}` },
+    { label: "Infant & Child (up to 12) — Osteopathy Consultation", price: `€${P.child}` },
+    { label: "Public Holidays & Sundays — Osteopathy Consultation", price: `€${P.sunday}` },
+    { label: "Post-Birth Package: Mother + Baby", price: `€${P.postnatal}` },
   ];
 
   return (
@@ -61,10 +63,10 @@ export default function TarifsEnPage() {
                 "@type": "OfferCatalog",
                 name: "Osteopathy Consultation Pricing",
                 itemListElement: [
-                  { "@type": "Offer", name: "Adult osteopathy consultation", price: "70", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Infant / child consultation", price: "50", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Public holiday / Sunday osteopathy consultation", price: "90", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Post-birth package: Mother + Baby", price: "100", priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Adult osteopathy consultation", price: String(P.adult), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Infant / child consultation", price: String(P.child), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Public holiday / Sunday osteopathy consultation", price: String(P.sunday), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Post-birth package: Mother + Baby", price: String(P.postnatal), priceCurrency: "EUR" },
                 ],
               },
             },
@@ -79,9 +81,9 @@ export default function TarifsEnPage() {
                 "@type": "OfferCatalog",
                 name: "Renata França Lymphatic Drainage Pricing",
                 itemListElement: [
-                  { "@type": "Offer", name: "Full-body Renata França drainage session – Paris 15", price: "160", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "Full-body Renata França drainage session – Sèvres", price: "180", priceCurrency: "EUR" },
-                  { "@type": "Offer", name: "5-session Renata França drainage course", price: "800", priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Full-body Renata França drainage session – Paris 15", price: String(CLINICS.paris15.prices.drainage), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "Full-body Renata França drainage session – Sèvres", price: String(CLINICS.sevres.prices.drainage), priceCurrency: "EUR" },
+                  { "@type": "Offer", name: "5-session Renata França drainage course", price: String(P.drainageCourse), priceCurrency: "EUR" },
                 ],
               },
             },

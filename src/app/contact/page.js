@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Script from "next/script";
 import { PHONE, PHONE_LINK, EMAIL } from "@/config/contact";
-import { OPENING_HOURS_SEVRES, OPENING_HOURS_PARIS15 } from "@/config/siteConfig";
+import { clinicSchema } from "@/config/siteConfig";
 import ContactForm from "@/components/ContactForm";
 import MobileSummary from "@/components/MobileSummary";
 import BackToTop from "@/components/BackToTop";
@@ -68,7 +68,7 @@ export default function ContactPage() {
 
   return (
     <main>
-      {/* == JSON-LD : ContactPage + LocalBusiness + Physician + FAQ == */}
+      {/* == JSON-LD : ContactPage + LocalBusiness + FAQ == */}
       <Script
         id="schema-contact"
         type="application/ld+json"
@@ -108,65 +108,8 @@ export default function ContactPage() {
                 },
               },
 
-              /* === LocalBusiness SÈVRES === */
-              {
-                "@context": "https://schema.org",
-                "@type": "LocalBusiness",
-                "@id": "https://www.hilaryfarid-osteopathe.fr/sevres#business",
-                name: "Cabinet d'Ostéopathie – Sèvres",
-                telephone: "+33 6 72 01 45 39",
-                priceRange: "60€ – 90€",
-                image:
-                  "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-1.webp",
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: "104 Grande Rue",
-                  postalCode: "92310",
-                  addressLocality: "Sèvres",
-                  addressCountry: "FR",
-                },
-                geo: {
-                  "@type": "GeoCoordinates",
-                  latitude: 48.822013,
-                  longitude: 2.2179,
-                },
-                openingHoursSpecification: OPENING_HOURS_SEVRES,
-                sameAs: [
-                  "https://www.doctolib.fr/osteopathe/sevres/hilary-farid",
-                  "https://g.page/r/CfEVH_swFUP2EB0/review",
-                ],
-              },
-
-              /* === LocalBusiness PARIS 15 === */
-              {
-                "@context": "https://schema.org",
-                "@type": "LocalBusiness",
-                "@id": "https://www.hilaryfarid-osteopathe.fr/paris15#business",
-                name: "Cabinet d'Ostéopathie – Paris 15",
-                telephone: "+33 6 72 01 45 39",
-                priceRange: "60€ – 90€",
-                image:
-                  "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: "28 Rue Letellier",
-                  postalCode: "75015",
-                  addressLocality: "Paris",
-                  addressRegion: "Île-de-France",
-                  addressCountry: "FR",
-                },
-                geo: {
-                  "@type": "GeoCoordinates",
-                  latitude: 48.847151,
-                  longitude: 2.293107,
-                },
-                openingHoursSpecification: OPENING_HOURS_PARIS15,
-                sameAs: [
-                  "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
-                  "https://share.google/fQuSNhyJKa5uEN5gK",
-                ],
-              },
-
+              clinicSchema("sevres"),
+              clinicSchema("paris15"),
               /* === FAQ === */
               {
                 "@context": "https://schema.org",

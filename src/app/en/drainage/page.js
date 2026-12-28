@@ -7,7 +7,7 @@ import Faq from "@/components/Faq";
 import DrainageNav from "@/components/DrainageNav";
 import GiftDrainageBlock from "@/components/GiftDrainageBlock";
 import { IconPhone, IconAlert } from "@/components/icons/UiIcons";
-import { GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING, SEVRES_RATING, PARIS15_RATING } from "@/config/siteConfig";
+import { GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING, CLINICS, clinicSchema } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
 
 import {
@@ -20,9 +20,9 @@ import {
 } from "@/components/icons/BenefitIcons";
 
 export const metadata = {
-  title: "Renata França Lymphatic Drainage in Paris (Sèvres & Paris 15)",
+  title: { absolute: "Brazilian Lymphatic Drainage Renata França – Paris 15 & Sèvres" },
   description:
-    "Renata França lymphatic drainage: lightness, comfort, possible improvement of water retention. Sessions in Paris 15 and Sèvres. A manual technique different from medically reimbursed lymphatic drainage. English spoken.",
+    `Brazilian lymphatic drainage, Renata França method, by Hilary Farid, Osteopath D.O. €${CLINICS.paris15.prices.drainage} in Paris 15, €${CLINICS.sevres.prices.drainage} in Sèvres. Book on Doctolib.`,
   alternates: hreflangForEn("/en/drainage"),
 };
 
@@ -61,30 +61,8 @@ export default function DrainageEnPage() {
               description:
                 "A Renata França drainage session performed by Hilary Farid, Osteopath D.O. A specific manual technique, different from medical lymphatic drainage. Goals: a feeling of lightness, relaxation.",
             },
-            {
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-sevres",
-              name: "Osteopathy Clinic – Sèvres",
-              telephone: "+33672014539",
-              logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-              image: "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-1.webp",
-              address: { "@type": "PostalAddress", streetAddress: "104 Grande Rue", postalCode: "92310", addressLocality: "Sèvres", addressCountry: "FR" },
-              aggregateRating: { "@type": "AggregateRating", ratingValue: SEVRES_RATING.ratingValue, reviewCount: SEVRES_RATING.reviewCount },
-              makesOffer: { "@type": "Service", "@id": "https://www.hilaryfarid-osteopathe.fr/drainage#service" },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-paris15",
-              name: "Osteopathy Clinic – Paris 15",
-              telephone: "+33672014539",
-              logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-              image: "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-              address: { "@type": "PostalAddress", streetAddress: "28 Rue Letellier", postalCode: "75015", addressLocality: "Paris", addressRegion: "Île-de-France", addressCountry: "FR" },
-              aggregateRating: { "@type": "AggregateRating", ratingValue: PARIS15_RATING.ratingValue, reviewCount: PARIS15_RATING.reviewCount },
-              makesOffer: { "@type": "Service", "@id": "https://www.hilaryfarid-osteopathe.fr/drainage#service" },
-            },
+            clinicSchema("sevres", { withRating: true, extra: { makesOffer: { "@type": "Service", "@id": "https://www.hilaryfarid-osteopathe.fr/drainage#service" } } }),
+            clinicSchema("paris15", { withRating: true, extra: { makesOffer: { "@type": "Service", "@id": "https://www.hilaryfarid-osteopathe.fr/drainage#service" } } }),
             {
               "@context": "https://schema.org",
               "@type": "FAQPage",

@@ -1,24 +1,20 @@
 import DrainageCityPage, { buildDrainageCityMetadata } from "@/components/DrainageCityPage";
-import { PARIS15_RATING, PARIS15_ID, OPEN_DAYS_PARIS15_EN } from "@/config/siteConfig";
+import { CLINICS, OPEN_DAYS_PARIS15_EN } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
 
 const PARIS15_EN = {
   lang: "en",
   path: "/en/drainage/paris15",
   cityShort: "Paris 15",
-  metaTitle: "Renata França Lymphatic Drainage in Paris 15 – €160 | Hilary Farid",
+  metaTitle: `Renata França Lymphatic Drainage in Paris 15 – €${CLINICS.paris15.prices.drainage} | Hilary Farid`,
   metaDescription:
-    "Renata França drainage in Paris 15, 28 rue Letellier (Commerce and La Motte-Picquet metro). Lighter legs, flatter tummy. €160 per session. English spoken. Book on Doctolib.",
+    `Renata França drainage in Paris 15, 28 rue Letellier (Commerce and La Motte-Picquet metro). Lighter legs, flatter tummy. €${CLINICS.paris15.prices.drainage} per session. English spoken. Book on Doctolib.`,
   eyebrow: "Paris 15 • 28 rue Letellier",
   h1: "Renata França Lymphatic Drainage in Paris 15",
   intro:
     "At the rue Letellier clinic, Hilary Farid, Osteopath D.O., practises drainage using the Renata França method: a firm, precise session for lighter legs, a flatter tummy and a real feeling of lightness. English spoken.",
   addressLine: "28 rue Letellier, 75015 Paris",
-  postalAddress: { streetAddress: "28 Rue Letellier", postalCode: "75015", addressLocality: "Paris", addressRegion: "Île-de-France" },
-  businessId: PARIS15_ID,
-  businessName: "Clinic – Paris 15",
-  price: 160,
-  rating: PARIS15_RATING,
+  clinic: "paris15",
   heroImage: "/drainage/drainage_ventre.webp",
   heroAlt: "Renata França drainage at the Paris 15 clinic – Hilary Farid, rue Letellier",
   methodLocal:

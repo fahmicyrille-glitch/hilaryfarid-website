@@ -13,14 +13,12 @@
 //   côte à côte, le texte serait écrasé).
 import GiftCardLink from "@/components/GiftCardLink";
 import { IconGift } from "@/components/icons/UiIcons";
-import { SHOW_GIFT_BANNER } from "@/config/giftCard";
 
 const CURE_PRICE = 800;
 
 const T = {
   fr: {
     label: "Idée cadeau",
-    season: " · Noël",
     title: "Offrez un drainage Renata França",
     text: "Une séance ou une cure de 5 séances, en carte cadeau envoyée par e-mail. Valable 12 mois, toute l'année.",
     session: "Une séance",
@@ -31,7 +29,6 @@ const T = {
   },
   en: {
     label: "Gift idea",
-    season: " · Christmas",
     title: "Give a Renata França drainage session",
     text: "A single session or a course of 5, as a gift card sent by email. Valid for 12 months, all year round.",
     session: "Single session",
@@ -72,10 +69,7 @@ export default function GiftDrainageBlock({ isEn = false, sessionPrices, layout 
               <span className="sm:hidden w-7 h-7 shrink-0 rounded-full bg-amber-300 flex items-center justify-center">
                 <IconGift className="w-4 h-4" />
               </span>
-              <span>
-                {t.label}
-                {SHOW_GIFT_BANNER ? t.season : ""}
-              </span>
+              <span>{t.label}</span>
             </p>
             <p className="mt-1 text-xl font-semibold text-ink leading-snug">{t.title}</p>
             <p className="mt-2 text-sm sm:text-base text-ink/80 leading-relaxed">{t.text}</p>

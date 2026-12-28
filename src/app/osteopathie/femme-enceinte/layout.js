@@ -1,7 +1,7 @@
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
-  title: "Ostéopathie Femme Enceinte & Post-partum",
+  title: "Ostéopathe femme enceinte – Paris 15 & Sèvres",
   description:
     "Ostéopathe spécialisée grossesse à Paris 15 et Sèvres : lombalgies, sciatique, bassin, préparation à l'accouchement et post-partum. Formation CFPCO.",
   alternates: {

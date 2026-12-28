@@ -3,7 +3,7 @@
 import { hreflangForEn } from "@/config/i18n";
 
 export const metadata = {
-  title: "Infant Osteopathy Sèvres & Paris 15",
+  title: "Baby & Infant Osteopath – Paris 15 & Sèvres",
   description:
     "Osteopath specialising in infants in Paris 15 and Sèvres: colic, reflux, plagiocephaly, tongue-tie & lip-tie, torticollis. Extremely gentle techniques. English spoken.",
   alternates: hreflangForEn("/en/osteopathie/nourrisson"),

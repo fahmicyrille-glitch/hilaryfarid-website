@@ -4,7 +4,8 @@ import { FadeIn, SlideUp } from "@/components/MotionWrapper";
 import BackToTop from "@/components/BackToTop";
 import Paris15Nav from "@/components/Paris15Nav";
 import { IconCheck, IconMapPin } from "@/components/icons/UiIcons";
-import { PARIS15_RATING, HOURS_DISPLAY_PARIS15, OPENING_HOURS_PARIS15, OPEN_DAYS_PARIS15_FR } from "@/config/siteConfig";
+import { PARIS15_RATING, HOURS_DISPLAY_PARIS15, CLINICS, clinicSchema, OPEN_DAYS_PARIS15_FR } from "@/config/siteConfig";
+import ClinicReviews from "@/components/ClinicReviews";
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
@@ -62,45 +63,23 @@ const SPECIALITES = [
   },
 ];
 
+const P15 = CLINICS.paris15.prices;
 const TARIFS_OSTEO = [
-  { label: "Consultation adulte", price: "70 €" },
-  { label: "Nourrisson et enfant (jusqu'à 12 ans)", price: "50 €" },
-  { label: "Offre post-accouchement maman + bébé", price: "100 €" },
-  { label: "Dimanche et jours fériés", price: "90 €" },
-  { label: "Drainage Renata França, corps entier (Paris 15)", price: "160 €" },
+  { label: "Consultation adulte", price: `${P15.adult} €` },
+  { label: "Nourrisson et enfant (jusqu'à 12 ans)", price: `${P15.child} €` },
+  { label: "Offre post-accouchement maman + bébé", price: `${P15.postnatal} €` },
+  { label: "Dimanche et jours fériés", price: `${P15.sunday} €` },
+  { label: "Drainage Renata França, corps entier (Paris 15)", price: `${P15.drainage} €` },
 ];
 
 const PARIS15_SCHEMAS = [
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-paris15",
-    name: "Cabinet d'Ostéopathie – Paris 15",
-    description:
-      "Cabinet d'ostéopathie d'Hilary Farid à Paris 15. Consultations pour adultes, nourrissons, femmes enceintes et sportifs.",
-    image: "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-    url: "https://www.hilaryfarid-osteopathe.fr/paris15",
-    telephone: "+33672014539",
-    logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-    priceRange: "50€ – 160€",
-    legalName: "Hilary Farid – Ostéopathe DO",
-    taxID: "90179515300021",
-    openingHoursSpecification: OPENING_HOURS_PARIS15,
-    sameAs: [
-      "https://www.doctolib.fr/osteopathe/paris/hilary-farid",
-      "https://share.google/fQuSNhyJKa5uEN5gK",
-    ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "28 Rue Letellier",
-      addressLocality: "Paris",
-      postalCode: "75015",
-      addressRegion: "Île-de-France",
-      addressCountry: "FR",
+  clinicSchema("paris15", {
+    withRating: true,
+    extra: {
+      description:
+        "Cabinet d'ostéopathie d'Hilary Farid à Paris 15. Consultations pour adultes, nourrissons, femmes enceintes et sportifs.",
     },
-    geo: { "@type": "GeoCoordinates", latitude: 48.847151, longitude: 2.293107 },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: PARIS15_RATING.ratingValue, reviewCount: PARIS15_RATING.reviewCount },
-  },
+  }),
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -110,6 +89,15 @@ const PARIS15_SCHEMAS = [
       acceptedAnswer: { "@type": "Answer", text: a },
     })),
   },
+];
+
+const MOTIFS = [
+  "Mal de dos, lombalgie, sciatique",
+  "Torticolis, nuque et épaules raides",
+  "Douleurs de hanche, de genou ou de cheville",
+  "Mâchoire et maux de tête de tension",
+  "Bébé : inconfort digestif, succion, tête tournée toujours du même côté",
+  "Grossesse et après l'accouchement : dos et bassin",
 ];
 
 const CARD = "bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8";
@@ -161,39 +149,36 @@ export default function Paris15Page() {
       <section className="bg-offwhite py-12 px-4 md:px-6">
         <div className="max-w-6xl mx-auto flex gap-10">
           <Paris15Nav>
-            {/* ===== LE CABINET + GALERIE ===== */}
+            {/* ===== SPÉCIALITÉS ===== */}
             <SlideUp>
-              <section id="cabinet" className={CARD}>
+              <section id="specialites" className={CARD}>
                 <h2 className="text-3xl font-semibold text-primary text-center">
-                  Un cabinet d'ostéopathie au cœur du 15e arrondissement
+                  Ostéopathe à Paris 15 : bébés, grossesse, adultes et sportifs
                 </h2>
-                <p className="text-graywarm text-base md:text-lg leading-relaxed mt-6 text-center max-w-3xl mx-auto">
-                  Le cabinet d'ostéopathie de Paris 15 vous accueille dans un espace{" "}
-                  <strong>calme, lumineux et apaisant</strong>, pensé pour favoriser la détente et
-                  permettre un travail ostéopathique précis dans les meilleures conditions.
-                </p>
-                <p className="text-sm text-graywarm bg-offwhite border border-light/60 rounded-xl px-4 py-3 mt-6 mb-10 max-w-3xl mx-auto">
-                  <strong className="text-primary">En bref :</strong> Hilary Farid, ostéopathe D.O., consulte au
-                  28 rue Letellier (Paris 15) pour les adultes, les nourrissons, les femmes enceintes et les sportifs.
-                  Consultation à partir de 50 € (enfant) et 70 € (adulte). Rendez-vous en ligne sur Doctolib.
-                </p>
-                <div className="grid md:grid-cols-3 gap-4 md:gap-6">
-                  {[
-                    { file: "cabinet-paris15-1.webp", label: "Salle de consultation du cabinet Paris 15 – Hilary Farid ostéopathe" },
-                    { file: "cabinet-paris15-2.webp", label: "Table de soin ostéopathie Paris 15 – cabinet Hilary Farid" },
-                    { file: "cabinet-paris15-3.webp", label: "Salle d'attente du cabinet d'ostéopathie Paris 15 rue Letellier" },
-                  ].map((img, i) => (
-                    <div key={i} className="relative w-full h-[200px] md:h-[240px] rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                      <Image
-                        src={`/cabinet-paris15/${img.file}`}
-                        alt={img.label}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover"
-                        loading="lazy"
-                      />
-                    </div>
+                <div className="mt-8 grid md:grid-cols-2 gap-6">
+                  {SPECIALITES.map((s) => (
+                    <article key={s.title} className="rounded-xl bg-offwhite/60 border border-light/80 p-6">
+                      <h3 className="text-xl font-semibold text-primary">{s.title}</h3>
+                      <p className="mt-3 text-sm md:text-base text-graywarm leading-relaxed">{s.text}</p>
+                      <Link href={s.href} className="inline-block mt-3 text-sm font-semibold text-secondary underline underline-offset-4 hover:text-primary transition">
+                        En savoir plus →
+                      </Link>
+                    </article>
                   ))}
+                </div>
+                <h3 className="mt-10 text-xl font-semibold text-primary text-center">Motifs de consultation fréquents</h3>
+                <ul className="mt-6 max-w-4xl mx-auto grid md:grid-cols-2 gap-x-8 gap-y-3 text-graywarm text-base md:text-lg">
+                  {MOTIFS.map((m) => (
+                    <li key={m} className="flex items-start gap-2"><IconCheck className="w-5 h-5 text-secondary shrink-0 mt-1" />{m}</li>
+                  ))}
+                </ul>
+                <div className="mt-8 text-center">
+                  <button
+                    type="button"
+                    className="trigger-booking-modal inline-flex items-center gap-2 bg-doctolib text-white px-8 py-4 rounded-full font-semibold text-sm md:text-base shadow-xl hover:bg-doctolib-dark transition-all transform hover:-translate-y-1"
+                  >
+                    Prendre RDV Doctolib
+                  </button>
                 </div>
               </section>
             </SlideUp>
@@ -265,21 +250,38 @@ export default function Paris15Page() {
               </section>
             </SlideUp>
 
-            {/* ===== SPÉCIALITÉS ===== */}
+            {/* ===== LE CABINET + GALERIE ===== */}
             <SlideUp>
-              <section id="specialites" className={CARD}>
+              <section id="cabinet" className={CARD}>
                 <h2 className="text-3xl font-semibold text-primary text-center">
-                  Pour qui consulter l'ostéopathe de Paris 15 ?
+                  Un cabinet d'ostéopathie au cœur du 15e arrondissement
                 </h2>
-                <div className="mt-8 grid md:grid-cols-2 gap-6">
-                  {SPECIALITES.map((s) => (
-                    <article key={s.title} className="rounded-xl bg-offwhite/60 border border-light/80 p-6">
-                      <h3 className="text-xl font-semibold text-primary">{s.title}</h3>
-                      <p className="mt-3 text-sm md:text-base text-graywarm leading-relaxed">{s.text}</p>
-                      <Link href={s.href} className="inline-block mt-3 text-sm font-semibold text-secondary underline underline-offset-4 hover:text-primary transition">
-                        En savoir plus →
-                      </Link>
-                    </article>
+                <p className="text-graywarm text-base md:text-lg leading-relaxed mt-6 text-center max-w-3xl mx-auto">
+                  Le cabinet d'ostéopathie de Paris 15 vous accueille dans un espace{" "}
+                  <strong>calme, lumineux et apaisant</strong>, pensé pour favoriser la détente et
+                  permettre un travail ostéopathique précis dans les meilleures conditions.
+                </p>
+                <p className="text-sm text-graywarm bg-offwhite border border-light/60 rounded-xl px-4 py-3 mt-6 mb-10 max-w-3xl mx-auto">
+                  <strong className="text-primary">En bref :</strong> Hilary Farid, ostéopathe D.O., consulte au
+                  28 rue Letellier (Paris 15) pour les adultes, les nourrissons, les femmes enceintes et les sportifs.
+                  Consultation à partir de 50 € (enfant) et 70 € (adulte). Rendez-vous en ligne sur Doctolib.
+                </p>
+                <div className="grid md:grid-cols-3 gap-4 md:gap-6">
+                  {[
+                    { file: "cabinet-paris15-1.webp", label: "Salle de consultation du cabinet Paris 15 – Hilary Farid ostéopathe" },
+                    { file: "cabinet-paris15-2.webp", label: "Table de soin ostéopathie Paris 15 – cabinet Hilary Farid" },
+                    { file: "cabinet-paris15-3.webp", label: "Salle d'attente du cabinet d'ostéopathie Paris 15 rue Letellier" },
+                  ].map((img, i) => (
+                    <div key={i} className="relative w-full h-[200px] md:h-[240px] rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                      <Image
+                        src={`/cabinet-paris15/${img.file}`}
+                        alt={img.label}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                        loading="lazy"
+                      />
+                    </div>
                   ))}
                 </div>
               </section>
@@ -287,33 +289,8 @@ export default function Paris15Page() {
 
             {/* ===== AVIS PATIENTS ===== */}
             <SlideUp>
-              <section id="avis" className={`${CARD} text-center`}>
-                <h2 className="text-3xl font-semibold text-primary">Ce que disent les patients</h2>
-                <p className="mt-3 text-graywarm">
-                  Le cabinet de Paris 15 est noté <strong>{PARIS15_RATING.ratingValue}/5 sur Google</strong>, sur{" "}
-                  {PARIS15_RATING.reviewCount} avis.
-                </p>
-                <div className="mt-8 grid md:grid-cols-2 gap-6 text-left">
-                  <article className="p-6 rounded-xl bg-offwhite/50 border border-light/80 shadow-sm">
-                    <div className="flex text-amber-400 text-sm mb-3">★★★★★</div>
-                    <p className="text-graywarm italic text-sm md:text-base leading-relaxed">
-                      "Consultation au cabinet de Paris 15, rue Letellier. Hilary est très professionnelle, à l'écoute et efficace. Mes douleurs cervicales ont disparu dès la 2e séance. Je recommande vivement."
-                    </p>
-                    <p className="mt-4 font-semibold text-primary text-sm">— Claire M. (Ostéopathie, Paris 15)</p>
-                  </article>
-                  <article className="p-6 rounded-xl bg-offwhite/50 border border-light/80 shadow-sm">
-                    <div className="flex text-amber-400 text-sm mb-3">★★★★★</div>
-                    <p className="text-graywarm italic text-sm md:text-base leading-relaxed">
-                      "J'ai consulté pour ma fille nourrisson (reflux et plagiocéphalie). Hilary est formidable avec les bébés, très douce et rassurante. Le cabinet du 15e est calme et bien situé près du métro."
-                    </p>
-                    <p className="mt-4 font-semibold text-primary text-sm">— Amandine R. (Ostéo nourrisson, Paris 15)</p>
-                  </article>
-                </div>
-                <div className="mt-8">
-                  <Link href="/temoignages" className="inline-block text-secondary font-medium underline underline-offset-4 hover:text-primary transition">
-                    Lire tous les avis
-                  </Link>
-                </div>
+              <section id="avis" className={CARD}>
+                <ClinicReviews cabinet="paris15" lang="fr" />
               </section>
             </SlideUp>
 

@@ -6,15 +6,16 @@ import GiftCardLink from "@/components/GiftCardLink";
 import BackToTop from "@/components/BackToTop";
 import GoogleReviewsCarousel from "@/components/GoogleReviewsCarousel";
 import StatsBand from "@/components/StatsBand";
-import { fetchGoogleReviews } from "@/lib/googleReviews";
+import NeedsLinks from "@/components/NeedsLinks";
+import { REVIEWS_HOME } from "@/data/googleReviews";
 import {
   GLOBAL_REVIEW_COUNT,
   GLOBAL_REVIEW_RATING,
   SEVRES_RATING,
   PARIS15_RATING,
   RENATA_OFFICIAL_URL,
-  OPENING_HOURS_SEVRES,
-  OPENING_HOURS_PARIS15,
+  clinicSchema,
+  ratingFr,
 } from "@/config/siteConfig";
 import { articles } from "@/data/articles";
 import { hreflangFor } from "@/config/i18n";
@@ -28,8 +29,6 @@ import {
   IconSparkle,
   IconGift,
 } from "@/components/icons/UiIcons";
-
-export const revalidate = 21600; // 6h — rafraîchit les avis Google
 
 export const metadata = {
   alternates: hreflangFor("/"),
@@ -47,13 +46,7 @@ const fadeCss = `
 }
 `;
 
-// Construit les schémas avec les vraies notes/avis quand l'API Google répond,
-// sinon retombe sur les constantes de siteConfig.js (à tenir à jour manuellement).
-const buildHomeSchemas = (googleStats) => {
-  const sevres = googleStats?.byCabinet?.sevres;
-  const paris15 = googleStats?.byCabinet?.paris15;
-
-  return [
+const HOME_SCHEMAS = [
   {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
@@ -66,105 +59,11 @@ const buildHomeSchemas = (googleStats) => {
       "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid",
     },
   },
-  // Physician entité définie exhaustivement dans layout.js (apparaît sur toutes les pages)
-  // → on évite le doublon @id sur la home en ne la redéclarant pas ici
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-sevres",
-    name: "Cabinet d'ostéopathie – Sèvres",
-    image: [
-      "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-1.webp",
-      "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-2.webp",
-      "https://www.hilaryfarid-osteopathe.fr/cabinet-sevres/cabinet-sevres-3.webp",
-    ],
-    telephone: "+33672014539",
-    logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-    priceRange: "€€",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "104 Grande Rue",
-      addressLocality: "Sèvres",
-      postalCode: "92310",
-      addressCountry: "FR",
-    },
-    identifier: { "@type": "PropertyValue", name: "SIRET", value: "90179515300013" },
-    legalName: "SIREN 901795153",
-    openingHoursSpecification: OPENING_HOURS_SEVRES,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: String(sevres?.rating ?? SEVRES_RATING.ratingValue),
-      reviewCount: String(sevres?.total ?? SEVRES_RATING.reviewCount),
-    },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://www.hilaryfarid-osteopathe.fr/#cabinet-paris15",
-    name: "Cabinet d'ostéopathie – Paris 15",
-    image: [
-      "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-1.webp",
-      "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-2.webp",
-      "https://www.hilaryfarid-osteopathe.fr/cabinet-paris15/cabinet-paris15-3.webp",
-    ],
-    telephone: "+33672014539",
-    logo: "https://www.hilaryfarid-osteopathe.fr/hilary-logo.svg",
-    priceRange: "€€",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "28 Rue Letellier",
-      addressLocality: "Paris",
-      postalCode: "75015",
-      addressCountry: "FR",
-    },
-    identifier: { "@type": "PropertyValue", name: "SIRET", value: "90179515300021" },
-    legalName: "SIREN 901795153",
-    openingHoursSpecification: OPENING_HOURS_PARIS15,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: String(paris15?.rating ?? PARIS15_RATING.ratingValue),
-      reviewCount: String(paris15?.total ?? PARIS15_RATING.reviewCount),
-    },
-  },
-  ];
-};
-
-// Avis de secours (affichés uniquement si l'API Google n'est pas configurée,
-// sans aucun branding Google)
-const FALLBACK_REVIEWS = [
-  {
-    name: "Sabrina L.",
-    text: "Un soin incroyable ! Résultats visibles dès la première séance de drainage. J'avais les jambes très lourdes et le ventre gonflé, je suis ressortie légère.",
-    context: "Drainage Renata França",
-  },
-  {
-    name: "Julie M.",
-    text: "J'ai consulté pour mon nourrisson de 2 mois qui souffrait de reflux et de coliques. Mon bébé est beaucoup plus apaisé et dort tellement mieux depuis !",
-    context: "Ostéopathie nourrisson",
-  },
-  {
-    name: "Mathieu D.",
-    text: "Très à l'écoute, technique et efficace. Mes douleurs cervicales chroniques liées au télétravail ont totalement disparu en deux séances.",
-    context: "Ostéopathie adulte",
-  },
+  clinicSchema("sevres", { withRating: true }),
+  clinicSchema("paris15", { withRating: true }),
 ];
 
-export default async function Home() {
-  let googleReviews = [];
-  let googleStats = null;
-  try {
-    const { reviews, stats } = await fetchGoogleReviews();
-    googleReviews = reviews;
-    googleStats = stats;
-  } catch {
-    // Pas d'avis Google disponibles → fallback silencieux
-  }
-
-  const reviewCountLabel = googleStats?.total
-    ? `${googleStats.total} avis`
-    : `${GLOBAL_REVIEW_COUNT} avis`;
-  const reviewRatingLabel = googleStats?.rating ?? GLOBAL_REVIEW_RATING;
-
+export default function Home() {
   return (
     <main>
 
@@ -174,7 +73,7 @@ export default async function Home() {
       {/* JSON-LD inline — dans le HTML initial dès le rendu serveur */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildHomeSchemas(googleStats)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_SCHEMAS) }}
       />
 
       {/* ================= HERO SECTION ================= */}
@@ -213,7 +112,7 @@ export default async function Home() {
             <div className="mt-6 mb-2 flex items-center gap-2">
               <div className="flex text-amber-400 text-lg drop-shadow-md">★★★★★</div>
               <span className="text-offwhite/90 text-sm font-medium">
-                {reviewRatingLabel}/5 sur Google ({reviewCountLabel})
+                {ratingFr(GLOBAL_REVIEW_RATING)}/5 sur Google ({GLOBAL_REVIEW_COUNT} avis)
               </span>
             </div>
 
@@ -341,7 +240,7 @@ export default async function Home() {
       {/* ================= CHIFFRES CLÉS (count-up au scroll) ================= */}
       <section className="py-12 md:py-16 bg-offwhite border-y border-light/60">
         <div className="max-w-5xl mx-auto px-6">
-          <StatsBand />
+          <StatsBand lang="fr" />
         </div>
       </section>
 
@@ -413,23 +312,25 @@ export default async function Home() {
         </FadeInNoShift>
       </section>
 
+      {/* ================= CONSULTATIONS PAR BESOIN ================= */}
+      <NeedsLinks lang="fr" />
+
       {/* ================= AVIS GOOGLE (2 cabinets) ================= */}
       <section className="py-16 md:py-20 bg-light">
         <div className="max-w-6xl mx-auto px-6">
           <FadeInNoShift>
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-semibold text-primary">
-                Ce que disent les patients
+                Sélection d&apos;avis Google 5 étoiles
               </h2>
-              <div className="mt-4 flex items-center justify-center gap-2">
-                <span className="flex text-amber-400 text-xl">★★★★★</span>
+              <div className="mt-4 text-center">
                 <span className="text-graywarm font-medium">
-                  {reviewRatingLabel}/5 · {reviewCountLabel} · Sèvres &amp; Paris 15
+                  <span className="inline-block">Paris 15 : {ratingFr(PARIS15_RATING.ratingValue)}/5 ({PARIS15_RATING.reviewCount} avis)</span> · <span className="inline-block">Sèvres : {ratingFr(SEVRES_RATING.ratingValue)}/5 ({SEVRES_RATING.reviewCount} avis)</span>
                 </span>
               </div>
             </div>
 
-            <GoogleReviewsCarousel reviews={googleReviews} fallback={FALLBACK_REVIEWS} />
+            <GoogleReviewsCarousel reviews={REVIEWS_HOME} lang="fr" />
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <button
@@ -442,7 +343,7 @@ export default async function Home() {
                 href="/temoignages"
                 className="inline-flex items-center gap-2 text-primary font-semibold underline underline-offset-4 hover:text-secondary"
               >
-                Tous les témoignages →
+                Tous les avis sélectionnés →
               </Link>
             </div>
           </FadeInNoShift>

@@ -1,23 +1,19 @@
 import DrainageCityPage, { buildDrainageCityMetadata } from "@/components/DrainageCityPage";
-import { SEVRES_RATING, SEVRES_ID, OPEN_DAYS_SEVRES_FR } from "@/config/siteConfig";
+import { CLINICS, OPEN_DAYS_SEVRES_FR } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
 
 const SEVRES = {
   path: "/drainage/sevres",
   cityShort: "Sèvres",
-  metaTitle: "Drainage lymphatique Renata França à Sèvres – 180 € | Hilary Farid",
+  metaTitle: `Drainage lymphatique Renata França à Sèvres – ${CLINICS.sevres.prices.drainage} € | Hilary Farid`,
   metaDescription:
-    "Drainage Renata França à Sèvres, 104 Grande Rue (bus 426 et 171). Jambes légères, ventre dégonflé. 180 € la séance. RDV en ligne sur Doctolib.",
+    `Drainage Renata França à Sèvres, 104 Grande Rue (bus 426 et 171). Jambes légères, ventre dégonflé. ${CLINICS.sevres.prices.drainage} € la séance. RDV en ligne sur Doctolib.`,
   eyebrow: "Sèvres • 104 Grande Rue",
   h1: "Drainage lymphatique Renata França à Sèvres",
   intro:
     "Au cabinet de la Grande Rue, Hilary Farid, ostéopathe D.O., pratique le drainage selon la méthode Renata França : une séance tonique et précise pour retrouver des jambes légères, un ventre dégonflé et une vraie sensation de légèreté.",
   addressLine: "104 Grande Rue, 92310 Sèvres",
-  postalAddress: { streetAddress: "104 Grande Rue", postalCode: "92310", addressLocality: "Sèvres", addressRegion: "Île-de-France" },
-  businessId: SEVRES_ID,
-  businessName: "Cabinet – Sèvres",
-  price: 180,
-  rating: SEVRES_RATING,
+  clinic: "sevres",
   heroImage: "/drainage/drainage_jambe.webp",
   heroAlt: "Drainage Renata França au cabinet de Sèvres – Hilary Farid, 104 Grande Rue",
   methodLocal:

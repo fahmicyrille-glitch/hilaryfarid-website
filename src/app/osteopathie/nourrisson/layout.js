@@ -1,7 +1,7 @@
 import { hreflangFor } from "@/config/i18n";
 
 export const metadata = {
-  title: "Ostéopathie Nourrisson Sèvres & Paris 15",
+  title: "Ostéopathe bébé et nourrisson – Paris 15 & Sèvres",
   description:
     "Ostéopathe spécialisée nourrisson à Paris 15 et Sèvres : coliques, reflux, plagiocéphalie, freins restrictifs, torticolis. Techniques ultra-douces.",
   alternates: {

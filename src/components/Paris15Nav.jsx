@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import MobileSummary from "@/components/MobileSummary";
 
 const SECTIONS_FR = [
-  { id: "cabinet", label: "Le cabinet & Galerie" },
+  { id: "specialites", label: "Services" },
   { id: "osteopathe", label: "Votre ostéopathe" },
   { id: "consultation", label: "Déroulé d'une séance" },
-  { id: "specialites", label: "Pour qui ?" },
+  { id: "cabinet", label: "Le cabinet & Galerie" },
   { id: "avis", label: "Avis patients" },
   { id: "tarifs", label: "Tarifs" },
   { id: "pourquoi", label: "Pourquoi à Paris 15 ?" },
@@ -17,10 +17,10 @@ const SECTIONS_FR = [
 ];
 
 const SECTIONS_EN = [
-  { id: "cabinet", label: "The Clinic & Gallery" },
+  { id: "specialites", label: "Services" },
   { id: "osteopathe", label: "Your Osteopath" },
   { id: "consultation", label: "What happens" },
-  { id: "specialites", label: "Who is it for?" },
+  { id: "cabinet", label: "The Clinic & Gallery" },
   { id: "avis", label: "Patient Reviews" },
   { id: "tarifs", label: "Prices" },
   { id: "pourquoi", label: "Why Paris 15?" },
@@ -39,12 +39,12 @@ export default function Paris15Nav({ children }) {
   const pathname = usePathname();
   const isEn = pathname?.startsWith("/en") ?? false;
   const SECTIONS = isEn ? SECTIONS_EN : SECTIONS_FR;
-  const [activeId, setActiveId] = useState("cabinet");
+  const [activeId, setActiveId] = useState(SECTIONS[0].id);
 
   useEffect(() => {
     const handleScroll = () => {
       const trigger = window.innerHeight * 0.25;
-      let current = "cabinet";
+      let current = SECTIONS[0].id;
       SECTIONS.forEach((s) => {
         const el = document.getElementById(s.id);
         if (!el) return;

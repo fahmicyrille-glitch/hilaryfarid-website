@@ -14,7 +14,7 @@ import Faq from "@/components/Faq";
 import PhoneCallLink from "@/components/PhoneCallLink";
 import GiftDrainageBlock from "@/components/GiftDrainageBlock";
 import { IconMapPin, IconPhone, IconAlert, IconCheck } from "@/components/icons/UiIcons";
-import { SITE_URL } from "@/config/siteConfig";
+import { SITE_URL, CLINICS, clinicSchema, ratingFr } from "@/config/siteConfig";
 
 const CARD = "bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8";
 
@@ -31,11 +31,10 @@ const T = {
     offerName: (city) => `Séance drainage Renata França corps entier – ${city}`,
     inShort: "En bref :",
     inShortText: (c) => <>drainage Renata França par Hilary Farid, ostéopathe D.O., au {c.addressLine}. Séance corps entier : <strong>{c.price}&nbsp;€</strong>. Réservation en ligne sur Doctolib. Pratique de bien-être, différente du drainage lymphatique médical.</>,
-    ratingLine: (c) => `${c.rating.ratingValue}/5 sur Google (${c.rating.reviewCount} avis, cabinet de ${c.cityShort})`,
+    keyFacts: (c) => [`${c.price} € la séance`, `${ratingFr(c.rating.ratingValue)}/5 sur Google (${c.rating.reviewCount} avis)`, c.streetLine],
     bookDoctolib: "Prendre RDV sur Doctolib",
-    fullBody: "(corps entier)",
     methodTitle: (city) => `La méthode Renata França à ${city}`,
-    method1: <>Le drainage <strong>Renata França</strong> est une technique manuelle brésilienne, précise et rythmée, qui travaille l'ensemble du corps : <strong>jambes, ventre, bras et dos</strong>. Son objectif est une sensation de légèreté et de confort.</>,
+    method1: <>Le drainage <strong>Renata França</strong> est une technique manuelle brésilienne, précise et rythmée, qui travaille l'ensemble du corps : <strong>jambes, ventre, bras et dos</strong>. Son objectif est une sensation de légèreté et de confort. On l'appelle aussi massage lymphatique ou massage drainant.</>,
     trainingTitle: "Hilary Farid, formée à la méthode originale",
     trainingText: "Hilary Farid a suivi la formation créée par Renata França, thérapeute brésilienne, pour pouvoir proposer ce drainage. Seules les personnes ayant suivi cette formation originale ont le droit d'utiliser le nom Renata França : cette certification atteste d'une formation à la méthode d'origine, ce que ne garantit pas un massage dit simplement « brésilien ».",
     method2: "Hilary Farid pratique uniquement cette méthode, avec son regard d'ostéopathe D.O. : la pression et les manœuvres sont adaptées à votre morphologie et à votre sensibilité.",
@@ -63,6 +62,8 @@ const T = {
       "Après une période d'excès alimentaires",
       "Préparation d'un événement ou d'un départ en vacances",
     ],
+    pregnancyTitle: "Drainage et femme enceinte",
+    pregnancyText: "Vous êtes enceinte ou vous venez d'accoucher ? Le drainage Renata França peut être envisagé à partir du 2e trimestre, pour une sensation de jambes plus légères. Les manœuvres sont adaptées à votre morphologie et à votre sensibilité. En cas de doute, demandez un avis médical avant de réserver.",
     priceTitle: (city) => `Tarif au cabinet de ${city}`,
     session: "Séance corps entier",
     cure: "Cure de 5 séances",
@@ -93,6 +94,7 @@ const T = {
     backToMain: "Tout savoir sur le drainage Renata França (Paris 15 et Sèvres)",
     faq: (c) => [
       { q: `Combien coûte une séance de drainage Renata França à ${c.cityShort} ?`, a: `Au cabinet de ${c.cityShort}, la séance corps entier est à ${c.price} €. Une cure de 5 séances est proposée à 800 €, valable 12 mois. Le drainage Renata França est une prestation de bien-être : il n'est remboursé ni par la Sécurité sociale ni par la mutuelle.` },
+      { q: "Massage lymphatique, massage drainant ou drainage lymphatique : quelle différence ?", a: "Ces expressions désignent souvent la même recherche : des jambes plus légères et un ventre moins gonflé. Au cabinet, Hilary Farid pratique une seule méthode, le drainage Renata França : une technique manuelle, précise et rythmée, qui travaille les jambes, le ventre, les bras et le dos. C'est une pratique de bien-être, différente du drainage lymphatique médical prescrit et remboursé." },
       { q: "En combien de séances peut-on ressentir une différence ?", a: "Beaucoup de personnes décrivent une sensation de légèreté dès la première séance. Le rythme idéal dépend de votre objectif et de votre ressenti : certaines viennent ponctuellement, d'autres préfèrent une cure." },
       { q: "Est-ce douloureux ?", a: "La technique est dynamique et tonique tout en restant confortable. L'intensité est toujours adaptée à votre sensibilité." },
       { q: "Peut-on faire un drainage pendant la grossesse ?", a: "Cela peut être envisagé, sauf pendant le 1er trimestre, pour une sensation de jambes plus légères. En cas de doute, un avis médical peut être recommandé avant de réserver." },
@@ -112,11 +114,10 @@ const T = {
     offerName: (city) => `Full-body Renata França drainage session – ${city}`,
     inShort: "In short:",
     inShortText: (c) => <>Renata França drainage by Hilary Farid, Osteopath D.O., at {c.addressLine}. Full-body session: <strong>€{c.price}</strong>. Book online on Doctolib. A wellbeing practice, different from medical lymphatic drainage. English spoken.</>,
-    ratingLine: (c) => `${c.rating.ratingValue}/5 on Google (${c.rating.reviewCount} reviews, ${c.cityShort} clinic)`,
+    keyFacts: (c) => [`€${c.price} per session`, `${c.rating.ratingValue}/5 on Google (${c.rating.reviewCount} reviews)`, c.streetLine],
     bookDoctolib: "Book on Doctolib",
-    fullBody: "(full body)",
     methodTitle: (city) => `The Renata França method in ${city}`,
-    method1: <><strong>Renata França</strong> drainage is a precise, rhythmic Brazilian manual technique that works on the whole body: <strong>legs, abdomen, arms and back</strong>. Its aim is a feeling of lightness and comfort.</>,
+    method1: <><strong>Renata França</strong> drainage is a precise, rhythmic Brazilian manual technique that works on the whole body: <strong>legs, abdomen, arms and back</strong>. Its aim is a feeling of lightness and comfort. It is also called lymphatic massage or draining massage.</>,
     trainingTitle: "Hilary Farid, trained in the original method",
     trainingText: "Hilary Farid completed the training created by Renata França, a Brazilian therapist, in order to offer this drainage. Only people who have completed this original training are entitled to use the Renata França name: this certification attests to training in the original method, which a massage simply called \"Brazilian\" does not guarantee.",
     method2: "Hilary Farid practises only this method, with an Osteopath D.O.'s eye: pressure and movements are adapted to your body and your sensitivity.",
@@ -144,6 +145,8 @@ const T = {
       "After a period of overindulging in food",
       "Getting ready for an event or a holiday",
     ],
+    pregnancyTitle: "Drainage during pregnancy",
+    pregnancyText: "Are you pregnant, or have you just given birth? Renata França drainage can be considered from the second trimester, for a feeling of lighter legs. The movements are adapted to your body and your sensitivity. If in doubt, ask for medical advice before booking.",
     priceTitle: (city) => `Price at the ${city} clinic`,
     session: "Full-body session",
     cure: "Course of 5 sessions",
@@ -174,6 +177,7 @@ const T = {
     backToMain: "All about Renata França drainage (Paris 15 and Sèvres)",
     faq: (c) => [
       { q: `How much is a Renata França drainage session in ${c.cityShort}?`, a: `At the ${c.cityShort} clinic, a full-body session is €${c.price}. A course of 5 sessions is €800, valid for 12 months. Renata França drainage is a wellbeing service: it is not reimbursed by French Social Security or mutuelles.` },
+      { q: "Lymphatic massage, draining massage or lymphatic drainage: what is the difference?", a: "People using these terms are often looking for the same thing: lighter legs and a less bloated tummy. At the clinic, Hilary Farid practises a single method, Renata França drainage: a precise, rhythmic manual technique that works on the legs, abdomen, arms and back. It is a wellbeing practice, different from medical lymphatic drainage prescribed and reimbursed in France." },
       { q: "After how many sessions can you feel a difference?", a: "Many people describe a feeling of lightness from the very first session. The ideal rhythm depends on your goal and how you feel: some come occasionally, others prefer a course." },
       { q: "Does it hurt?", a: "The technique is dynamic and firm while remaining comfortable. The intensity is always adapted to your sensitivity." },
       { q: "Can I have drainage during pregnancy?", a: "It can be considered, except during the first trimester, for a feeling of lighter legs. If in doubt, medical advice may be recommended before booking." },
@@ -198,7 +202,9 @@ export function buildDrainageCityMetadata(c) {
   };
 }
 
-export default function DrainageCityPage({ c }) {
+export default function DrainageCityPage({ c: page }) {
+  const clinic = CLINICS[page.clinic];
+  const c = { ...page, price: clinic.prices.drainage, rating: clinic.rating, streetLine: clinic.streetLine };
   const t = T[c.lang === "en" ? "en" : "fr"];
   const faq = t.faq(c);
   const pageUrl = `${SITE_URL}${c.path}`;
@@ -225,22 +231,15 @@ export default function DrainageCityPage({ c }) {
       "@type": "Service",
       "@id": `${pageUrl}#service`,
       serviceType: "Drainage Renata França (méthode Renata França)",
-      provider: { "@type": "LocalBusiness", "@id": c.businessId },
+      provider: { "@type": "LocalBusiness", "@id": clinic.id },
       areaServed: c.cityShort,
       description: t.serviceDesc(c.cityShort),
       offers: { "@type": "Offer", price: String(c.price), priceCurrency: "EUR", name: t.offerName(c.cityShort) },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": c.businessId,
-      name: c.businessName,
-      telephone: "+33672014539",
-      image: `${SITE_URL}${c.heroImage}`,
-      address: { "@type": "PostalAddress", ...c.postalAddress, addressCountry: "FR" },
-      aggregateRating: { "@type": "AggregateRating", ratingValue: c.rating.ratingValue, reviewCount: c.rating.reviewCount },
-      makesOffer: { "@type": "Service", "@id": `${pageUrl}#service` },
-    },
+    clinicSchema(page.clinic, {
+      withRating: true,
+      extra: { makesOffer: { "@type": "Service", "@id": `${pageUrl}#service` } },
+    }),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -260,29 +259,24 @@ export default function DrainageCityPage({ c }) {
             <div>
               <p className="uppercase tracking-[0.25em] text-sm text-secondary mb-3">{c.eyebrow}</p>
               <h1 className="text-4xl md:text-5xl font-semibold text-primary leading-tight">{c.h1}</h1>
+              <p className="mt-4 text-base md:text-lg font-semibold text-primary leading-snug">
+                {t.keyFacts(c).map((fact, i) => (
+                  <span key={fact}>
+                    {i > 0 && <span aria-hidden="true" className="text-graywarm/60"> · </span>}
+                    <span className="inline-block">{fact}</span>
+                  </span>
+                ))}
+              </p>
+              <button
+                type="button"
+                className="trigger-booking-modal mt-5 bg-doctolib text-white px-7 py-3 rounded-lg font-semibold shadow-md hover:bg-doctolib-dark transition"
+              >
+                {t.bookDoctolib}
+              </button>
               <p className="mt-6 text-lg text-graywarm leading-relaxed">{c.intro}</p>
-
               <p className="mt-4 text-sm text-graywarm bg-white border border-light/60 rounded-xl px-4 py-3 shadow-sm">
                 <strong className="text-primary">{t.inShort}</strong> {t.inShortText(c)}
               </p>
-
-              <div className="mt-6 flex items-center gap-2">
-                <div className="flex text-amber-400 text-lg drop-shadow-sm">★★★★★</div>
-                <span className="text-graywarm text-sm font-medium">{t.ratingLine(c)}</span>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  className="trigger-booking-modal bg-doctolib text-white px-7 py-3 rounded-lg font-semibold shadow-md hover:bg-doctolib-dark transition"
-                >
-                  {t.bookDoctolib}
-                </button>
-                <div className="flex items-center gap-2 bg-white border border-light/60 rounded-xl px-4 py-2.5 shadow-sm">
-                  <span className="text-xl font-bold text-primary">{t.eur(c.price)}</span>
-                  <span className="text-xs text-graywarm leading-tight">{c.cityShort}<br />{t.fullBody}</span>
-                </div>
-              </div>
             </div>
 
             <div className="relative w-full h-80 md:h-[28rem] rounded-2xl overflow-hidden shadow-lg">
@@ -363,6 +357,14 @@ export default function DrainageCityPage({ c }) {
             </section>
           </SlideUp>
 
+          {/* ========= GROSSESSE ========= */}
+          <SlideUp>
+            <section id="grossesse" className={CARD}>
+              <h2 className="text-3xl font-semibold text-primary">{t.pregnancyTitle}</h2>
+              <p className="mt-4 text-base md:text-lg text-graywarm leading-relaxed">{t.pregnancyText}</p>
+            </section>
+          </SlideUp>
+
           {/* ========= TARIF ========= */}
           <SlideUp>
             <section id="tarif" className={`${CARD} text-center`}>
@@ -419,7 +421,7 @@ export default function DrainageCityPage({ c }) {
                 </div>
                 <div className="rounded-xl bg-offwhite/60 border border-light/80 p-6 text-center">
                   <div className="flex justify-center text-amber-400 text-2xl">★★★★★</div>
-                  <p className="mt-2 text-primary font-semibold text-lg">{c.rating.ratingValue}/5 {t.onGoogle}</p>
+                  <p className="mt-2 text-primary font-semibold text-lg">{c.lang === "en" ? c.rating.ratingValue : ratingFr(c.rating.ratingValue)}/5 {t.onGoogle}</p>
                   <p className="text-sm">{t.reviewsOn(c)}</p>
                   <Link href={t.reviewsHref} className="inline-block mt-4 text-sm text-secondary font-semibold underline underline-offset-4 hover:text-primary">
                     {t.readReviews}

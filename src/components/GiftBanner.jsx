@@ -1,5 +1,5 @@
 // src/components/GiftBanner.jsx
-// Bandeau de Noël « Offrir un drainage », rendu par Header.
+// Bandeau permanent « Offrir un drainage », rendu par Header.
 // Présent dès le HTML serveur, hauteur fixe (44 px mobile, 48 px ordinateur) et une
 // seule ligne : aucun décalage de mise en page. Il n'est pas collant : il défile avec
 // la page, et le header collant (top-0) reste visible. Les boutons flottants
@@ -15,18 +15,18 @@ import { SHOW_GIFT_BANNER } from "@/config/giftCard";
 
 const TXT = {
   fr: {
-    region: "Idée cadeau de Noël",
-    short: "Noël : offrez un drainage",
-    medium: "Noël : offrez un drainage Renata França",
-    long: "Noël : offrez un drainage Renata França — une séance ou une cure de 5 séances",
+    region: "Offrir un drainage",
+    short: "Offrez un drainage",
+    medium: "Offrez un drainage Renata França",
+    long: "Offrez un drainage Renata França — une séance ou une cure de 5 séances",
     btnShort: "Offrir →",
     btn: "Offrir un drainage →",
   },
   en: {
-    region: "Christmas gift idea",
-    short: "Christmas: give a drainage",
-    medium: "Christmas: give a Renata França drainage",
-    long: "Christmas gift idea: give a Renata França drainage session",
+    region: "Give a drainage session",
+    short: "Give a drainage session",
+    medium: "Give a Renata França drainage session",
+    long: "Give a Renata França drainage — a single session or a course of 5",
     btnShort: "Give →",
     btn: "Give a drainage session →",
   },

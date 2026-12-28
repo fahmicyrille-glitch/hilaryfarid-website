@@ -1,16 +1,18 @@
 // src/app/drainage/layout.js
 
+import { CLINICS } from "@/config/siteConfig";
+
 export const metadata = {
-  title: { absolute: "Drainage Renata França Sèvres & Paris 15 ⭐ Jambes Légères" },
+  title: { absolute: "Drainage lymphatique brésilien Renata França – Paris 15 & Sèvres" },
   description:
-    "Drainage Renata França par Hilary Farid, ostéopathe certifiée. Jambes légères, ventre dégonflé, rétention d'eau. RDV à Sèvres & Paris 15.",
+    `Drainage lymphatique brésilien, méthode Renata França, par Hilary Farid, ostéopathe D.O. ${CLINICS.paris15.prices.drainage} € à Paris 15, ${CLINICS.sevres.prices.drainage} € à Sèvres. RDV sur Doctolib.`,
   alternates: {
     canonical: "https://www.hilaryfarid-osteopathe.fr/drainage",
   },
   openGraph: {
-    title: "Drainage Lymphatique Renata França | Hilary Farid Ostéopathe",
+    title: "Drainage lymphatique brésilien Renata França – Paris 15 & Sèvres",
     description:
-      "L'expertise du drainage Renata França combinée à une approche ostéopathique. Sensation de légèreté dès la première séance, à Sèvres & Paris 15.",
+      "Drainage lymphatique brésilien, méthode Renata França, par Hilary Farid, ostéopathe D.O., à Paris 15 et à Sèvres.",
     url: "https://www.hilaryfarid-osteopathe.fr/drainage",
     type: "website",
   },
