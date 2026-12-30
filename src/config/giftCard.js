@@ -4,6 +4,6 @@
 //
 // SHOW_GIFT_BANNER pilote :
 //   - le bandeau fin au-dessus du header (GiftBanner),
-//   - la couleur d'accent et le badge « Cadeau » du lien dans le menu.
+//   - la mise en avant (couleur dorée) du lien dans le menu.
 // Passer à false pour tout retirer d'un coup (le lien « Offrir un drainage » reste dans le menu).
 export const SHOW_GIFT_BANNER = true;

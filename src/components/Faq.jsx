@@ -1,64 +1,22 @@
-"use client";
+// src/components/Faq.jsx
+// Accordéon en <details> natifs : sans JavaScript, réponses présentes dans le HTML même repliées.
+// items : [{ q, a, id? }] — a : texte ou nœud React ; id : ancre de la question.
+import { nb } from "@/lib/typo";
 
-import { useState, useId } from "react";
-import { IconChevronDown } from "@/components/icons/UiIcons";
-
-/**
- * Accordéon FAQ animé (remplace les <details> bruts).
- * @param items [{ q, a }] — a peut être une string ou un nœud React
- * @param tone "white" (cartes blanches) | "offwhite" (cartes crème, pour fonds blancs)
- */
-export default function Faq({ items = [], tone = "white" }) {
-  const [openIndex, setOpenIndex] = useState(null);
-  const baseId = useId();
-
-  const cardClass =
-    tone === "offwhite"
-      ? "bg-offwhite/70 border border-light"
-      : "bg-white border border-light/70";
-
+export default function Faq({ items = [] }) {
   return (
-    <div className="space-y-4">
-      {items.map((item, i) => {
-        const isOpen = openIndex === i;
-        const panelId = `${baseId}-faq-${i}`;
-        return (
-          <div
-            key={item.q}
-            className={`${cardClass} rounded-2xl shadow-sm overflow-hidden transition-shadow ${
-              isOpen ? "shadow-md" : ""
-            }`}
-          >
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              onClick={() => setOpenIndex(isOpen ? null : i)}
-              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-primary hover:text-secondary transition-colors"
-            >
-              <span>{item.q}</span>
-              <span
-                className={`shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center transition-transform duration-300 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-              >
-                <IconChevronDown className="w-4 h-4" />
-              </span>
-            </button>
-            <div
-              id={panelId}
-              className="grid transition-[grid-template-rows] duration-300 ease-out"
-              style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
-            >
-              <div className="overflow-hidden">
-                <div className="px-5 pb-5 text-base text-graywarm leading-relaxed">
-                  {item.a}
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })}
+    <div className="border-t border-sable-filet">
+      {items.map(({ q, a, id }) => (
+        <details key={q} id={id} className="border-b border-sable-filet">
+          <summary className="flex min-h-[60px] items-center justify-between gap-4 py-2 text-[17px] font-semibold leading-[1.35] text-brun hover:text-lien lg:min-h-[72px] lg:text-[19px]">
+            <span>{nb(q)}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#9A6A3F" strokeWidth="2" strokeLinecap="round" className="faq-plus shrink-0 transition-transform duration-200" aria-hidden="true">
+              <path d="M8 2v12M2 8h12" />
+            </svg>
+          </summary>
+          <div className="max-w-[65ch] pb-[18px] text-[16px] leading-[1.55] lg:pb-6 lg:text-[17px]">{nb(a)}</div>
+        </details>
+      ))}
     </div>
   );
 }

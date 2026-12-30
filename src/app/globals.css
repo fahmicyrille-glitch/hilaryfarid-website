@@ -2,244 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ===========================
-   🎨 VARIABLES DE COULEURS
-   =========================== */
+/* Le site garde le même rendu quand le téléphone est en mode sombre. */
 :root {
-  --foreground-rgb: 33, 33, 33;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 245, 243, 241;
+  color-scheme: only light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 240, 240, 240;
-    --background-start-rgb: 15, 15, 15;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-/* ===========================
-   🌍 STYLE GLOBAL BODY
-   =========================== */
-   body {
-     color: rgb(var(--foreground-rgb));
-     background-color: rgb(var(--background-start-rgb));
-     @apply text-[17px] leading-relaxed antialiased;
-   }
-
-/* ===========================
-   📝 TITRES & TYPO
-   =========================== */
-@layer base {
-  h1 {
-    @apply text-4xl md:text-5xl font-semibold text-[#1E2A38] text-offwhite;
-  }
-
-  h2 {
-    @apply text-3xl md:text-4xl font-semibold text-[#1E2A38];
-  }
-
-  h3 {
-    @apply text-2xl md:text-3xl font-semibold text-[#1E2A38];
-  }
-
-  h4 {
-    @apply text-xl md:text-2xl font-semibold text-[#1E2A38];
-  }
-
-  p {
-    @apply text-gray-700;
-  }
-
-  a {
-    @apply text-primary;
-  }
-}
-
-/* ===========================
-   🔘 BUTTON PREMIUM
-   =========================== */
-@layer components {
-  .btn-primary {
-    @apply inline-block bg-primary text-white font-semibold px-6 py-3 rounded-lg
-    hover:bg-secondary hover:-translate-y-[2px] transition-all duration-200;
-  }
-}
-
-/* ===========================
-   🧭 SCROLL BEHAVIOR
-   =========================== */
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* ===========================
-   ✨ HERO HALO
-   =========================== */
-.hero-halo {
-  position: absolute;
-  inset: 0;
-  border-radius: 1.5rem;
-  box-shadow: 0 0 120px rgba(255, 255, 255, 0.35);
+body {
+  @apply font-sans text-[17px] leading-[1.6] bg-offwhite text-texte antialiased;
 }
 
-/* ===================================================================
-   🚀 ANIMATIONS CSS (remplacement optimisé de Framer Motion)
-   =================================================================== */
+@layer base {
+  h1, h2 {
+    font-family: var(--font-titres), Georgia, serif;
+    font-synthesis: none;
+    text-wrap: balance;
+  }
+  h1 { @apply text-[36px] leading-[1.12] md:text-[44px] lg:text-[56px] lg:leading-[1.08]; }
+  h2 { @apply text-[30px] leading-[1.15] md:text-[34px] lg:text-[40px] text-brun; }
+  h3 { @apply text-[18px] leading-[1.35] lg:text-[20px] font-semibold text-brun; }
+  h4 { @apply text-[17px] font-semibold text-brun; }
+  a { @apply text-lien; }
 
-/* ✔ Fade Hero — CSS pure, visible dès le 1er frame (LCP-safe) */
-@keyframes fadeInHero {
-  from { opacity: 0.01; }
-  to   { opacity: 1; }
-}
-.fade-hero {
-  opacity: 0.01;
-  animation: fadeInHero 0.8s ease-out forwards;
-}
-
-/* ✔ Fade Soft — équivalent de FadeInNoShift */
-@keyframes fadeSoft {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.fade-soft {
-  opacity: 0;
-  animation: fadeSoft 0.6s ease-out forwards;
+  :focus-visible {
+    outline: 3px solid #0372AE;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .sur-sombre :focus-visible { outline-color: #E3BE93; }
 }
 
-/* ✔ Fade Delayed — utile pour les cards */
-.fade-delay-1 {
-  opacity: 0;
-  animation: fadeSoft 0.6s ease-out 0.1s forwards;
-}
-.fade-delay-2 {
-  opacity: 0;
-  animation: fadeSoft 0.6s ease-out 0.2s forwards;
-}
-.fade-delay-3 {
-  opacity: 0;
-  animation: fadeSoft 0.6s ease-out 0.3s forwards;
-}
-.fade-delay-4 {
-  opacity: 0;
-  animation: fadeSoft 0.6s ease-out 0.4s forwards;
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 100px; }
 }
 
-/* ✔ Blur-to-clear — remplacement de SlideUp */
-@keyframes blurIn {
-  from { opacity: 0; filter: blur(6px); }
-  to   { opacity: 1; filter: blur(0px); }
+/* Graisses 500 et 600 d'Inter : police séparée, non préchargée (voir layout.js). */
+.font-medium:not(h1, h2),
+.font-semibold:not(h1, h2),
+.font-bold:not(h1, h2),
+h3:not(.font-titres), h4, strong, b, th {
+  font-family: var(--font-inter-fort), system-ui, sans-serif;
+  font-synthesis: none;
 }
-.blur-in {
-  opacity: 0;
-  animation: blurIn 0.7s ease-out forwards;
+strong, b, .font-bold { font-weight: 600; }
+
+/* Accordéons natifs (FAQ) : le contenu reste dans le HTML, même replié. */
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+details[open] > summary .faq-plus { transform: rotate(45deg); }
+
+/* Bulle du chat : au-dessus de la barre fixe, sur téléphone et tablette. */
+@media (max-width: 1023px) {
+  #chatbase-bubble-button {
+    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+    right: 12px !important;
+  }
+  #chatbase-message-bubbles {
+    bottom: calc(150px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @keyframes fadeInMenu {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
-.animate-fadeInMenu {
-  animation: fadeInMenu 0.25s ease-out;
-}
+.animate-fadeInMenu { animation: fadeInMenu 0.2s ease-out; }
 
-@keyframes slideInRight {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInLeft {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@media (max-width: 768px) {
-  .fade-hero {
-    opacity: 1 !important;
-    animation: none !important;
-  }
-}
-
-@media (min-width: 768px) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-
-.animate-slide-in-right {
-  animation: slideInRight 0.5s ease-in-out;
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft 0.5s ease-in-out;
-}
-
-.fade-hero,
-.fade-soft,
-.blur-in {
-  will-change: opacity, filter;
-}
-
-/* ===================================================================
-   ✦ RÉVÉLATION AU SCROLL (MotionWrapper) — premium, CLS = 0
-   =================================================================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out, filter 0.7s ease-out;
-  will-change: opacity, transform;
-}
-.reveal-blur {
-  transform: translateY(24px);
-  filter: blur(7px);
-}
-.reveal-flat {
-  transform: none;
-}
-.reveal-visible {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
+/* Fondu discret au défilement (MotionWrapper), sans mouvement ni flou. */
+.reveal { opacity: 0; transition: opacity 0.4s ease-out; }
+.reveal-visible { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
+  .reveal { opacity: 1 !important; }
 }
 
-/* ✦ Dézoom lent du portrait hero (Ken Burns inversé, GPU only) */
-@keyframes heroZoom {
-  from { transform: scale(1.07); }
-  to   { transform: scale(1); }
-}
-.hero-zoom {
-  animation: heroZoom 8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-zoom { animation: none; }
-}
-
-/* ✦ Sélection de texte aux couleurs du cabinet */
-::selection {
-  background: #7a685b;
-  color: #fffbf7;
-}
+::selection { background: #3b2c22; color: #fffbf7; }
 
 /* ===========================
-   🎠 CARROUSELS (avis Google)
+   CARROUSELS (avis Google)
    =========================== */
 .scrollbar-none {
   scrollbar-width: none;

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { PHONE, PHONE_LINK } from "@/config/contact";
+import { CLINICS } from "@/config/siteConfig";
 import {
   IconPhone,
   IconCalendar,
@@ -200,7 +201,7 @@ export default function BookingModal() {
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Overlay sombre */}
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
+        className="absolute inset-0 bg-brun/60"
         onClick={close}
       />
 
@@ -211,13 +212,13 @@ export default function BookingModal() {
         aria-modal="true"
         aria-label={isEn ? "Book an Appointment" : "Prendre rendez-vous"}
         tabIndex={-1}
-        className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 md:p-8 transform transition-all animate-fade-in-up outline-none"
+        className="relative bg-offwhite rounded-2xl shadow-2xl w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto p-6 md:p-8 animate-fade-in-up outline-none"
       >
         {/* Bouton Fermer */}
         <button
           onClick={close}
           aria-label={isEn ? "Close" : "Fermer"}
-          className="absolute top-4 right-4 text-gray-400 hover:text-primary transition"
+          className="absolute top-2 right-2 flex h-11 w-11 items-center justify-center text-discret hover:text-brun transition"
         >
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -227,22 +228,22 @@ export default function BookingModal() {
         {/* ============ ÉTAPE : CANAL (téléphone ou Doctolib) ============ */}
         {step === "channel" && (
           <div className="text-center animate-fade-in">
-            <h3 className="text-2xl font-bold text-primary mb-2">
+            <h2 className="!text-[26px] text-brun mb-2 px-6">
               {isEn ? "Book an Appointment" : "Prendre rendez-vous"}
-            </h3>
+            </h2>
             <p className="text-sm text-graywarm mb-6">
               {isEn ? "Choose whichever works best for you." : "Choisissez la façon la plus simple pour vous."}
             </p>
             <div className="space-y-4">
               <button
                 onClick={handleDoctolibChoice}
-                className="w-full flex items-center gap-4 p-5 bg-doctolib text-white rounded-2xl shadow-md hover:bg-doctolib-dark transition transform hover:-translate-y-0.5 text-left"
+                className="w-full flex items-center gap-4 p-5 bg-doctolib text-white rounded-xl hover:bg-doctolib-dark transition text-left"
               >
                 <span className="shrink-0 w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
                   <IconCalendar className="w-6 h-6" />
                 </span>
                 <span>
-                  <span className="block text-lg font-bold">{isEn ? "Book via Doctolib" : "Réserver sur Doctolib"}</span>
+                  <span className="block text-lg font-semibold">{isEn ? "Book via Doctolib" : "Réserver sur Doctolib"}</span>
                   <span className="block text-sm text-white/85">
                     {isEn ? "Online slots, 24/7" : "Créneaux en ligne, 24h/24"}
                   </span>
@@ -251,13 +252,13 @@ export default function BookingModal() {
 
               <button
                 onClick={handlePhoneChoice}
-                className="w-full flex items-center gap-4 p-5 border-2 border-light hover:border-primary rounded-2xl transition hover:bg-offwhite text-left group"
+                className="w-full flex items-center gap-4 p-5 border-[1.5px] border-sable-filet hover:border-primary rounded-xl transition hover:bg-sable text-left group"
               >
                 <span className="shrink-0 w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                   <IconPhone className="w-6 h-6" />
                 </span>
                 <span>
-                  <span className="block text-lg font-bold text-ink group-hover:text-primary transition">
+                  <span className="block text-lg font-semibold text-ink group-hover:text-primary transition">
                     {isEn ? "By Phone" : "Par téléphone"}
                   </span>
                   <span className="block text-sm text-graywarm">
@@ -274,22 +275,22 @@ export default function BookingModal() {
           <div className="text-center animate-fade-in">
             <button
               onClick={() => setStep("channel")}
-              className="text-sm text-graywarm hover:text-primary mb-4 flex items-center justify-center gap-1 mx-auto transition"
+              className="text-sm text-graywarm hover:text-primary mb-2 min-h-[44px] flex items-center justify-center gap-1 mx-auto transition"
             >
               <IconArrowLeft className="w-4 h-4" /> {isEn ? "Back" : "Retour"}
             </button>
-            <span className="mx-auto w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+            <span className="mx-auto w-14 h-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
               <IconPhone className="w-7 h-7" />
             </span>
-            <h3 className="text-2xl font-bold text-primary mb-2">
+            <h2 className="!text-[26px] text-brun mb-2 px-6">
               {isEn ? "Call Directly" : "Appelez directement"}
-            </h3>
+            </h2>
             <p className="text-sm text-graywarm mb-5">
               {isEn ? "Hilary will answer or call you back as soon as possible (English spoken)." : "Hilary vous répond ou vous rappelle au plus vite."}
             </p>
             <a
               href={`tel:${PHONE_LINK}`}
-              className="block text-3xl font-bold text-ink tracking-wide bg-offwhite border border-light rounded-2xl py-4 hover:border-primary transition"
+              className="block text-3xl font-semibold text-ink tracking-wide bg-offwhite border border-light rounded-xl py-4 hover:border-primary transition"
             >
               {PHONE}
             </a>
@@ -304,21 +305,21 @@ export default function BookingModal() {
           <div className="text-center animate-fade-in">
             <button
               onClick={() => setStep("channel")}
-              className="text-sm text-graywarm hover:text-primary mb-4 flex items-center justify-center gap-1 mx-auto transition"
+              className="text-sm text-graywarm hover:text-primary mb-2 min-h-[44px] flex items-center justify-center gap-1 mx-auto transition"
             >
               <IconArrowLeft className="w-4 h-4" /> {isEn ? "Back" : "Retour"}
             </button>
-            <h3 className="text-2xl font-bold text-primary mb-6">
+            <h2 className="!text-[26px] text-brun mb-6 px-6">
               {isEn ? "Which location would you prefer?" : "Où souhaitez-vous consulter ?"}
-            </h3>
+            </h2>
             <div className="space-y-4">
               {Object.entries(CABINETS).map(([key, cab]) => (
                 <button
                   key={key}
                   onClick={() => handleLocationSelect(key)}
-                  className="w-full flex flex-col items-center justify-center p-5 border-2 border-light hover:border-doctolib rounded-2xl transition hover:bg-offwhite group"
+                  className="w-full flex flex-col items-center justify-center p-5 border-[1.5px] border-sable-filet hover:border-doctolib rounded-xl transition hover:bg-sable group"
                 >
-                  <span className="flex items-center gap-2 text-lg font-bold text-ink group-hover:text-doctolib transition">
+                  <span className="flex items-center gap-2 text-lg font-semibold text-ink group-hover:text-doctolib transition">
                     <IconMapPin className="w-5 h-5" /> {cab.label}
                   </span>
                   <span className="text-base font-semibold text-primary mt-1.5">
@@ -335,38 +336,38 @@ export default function BookingModal() {
           <div className="text-center animate-fade-in">
             <button
               onClick={() => setStep("location")}
-              className="text-sm text-graywarm hover:text-primary mb-4 flex items-center justify-center gap-1 mx-auto transition"
+              className="text-sm text-graywarm hover:text-primary mb-2 min-h-[44px] flex items-center justify-center gap-1 mx-auto transition"
             >
               <IconArrowLeft className="w-4 h-4" /> {isEn ? "Change Location" : "Changer de cabinet"}
             </button>
-            <h3 className="text-2xl font-bold text-primary mb-2">
+            <h2 className="!text-[26px] text-brun mb-2 px-6">
               {isEn ? "What type of treatment?" : "Pour quel type de soin ?"}
-            </h3>
-            <p className="inline-flex items-center gap-2 mb-6 rounded-full bg-primary/10 px-4 py-2 text-sm font-bold text-primary">
+            </h2>
+            <p className="inline-flex items-center gap-2 mb-6 rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
               <IconMapPin className="w-4 h-4 shrink-0" />
               {CABINETS[location]?.label} – {CABINETS[location]?.address}
             </p>
             <div className="space-y-4">
               <button
                 onClick={() => handleServiceSelect("osteo")}
-                className="w-full flex items-center justify-center gap-3 p-4 bg-primary text-white rounded-2xl text-lg font-semibold shadow-md hover:bg-primary/90 transition transform hover:-translate-y-1"
+                className="w-full flex items-center justify-center gap-3 p-4 bg-primary text-white rounded-xl text-lg font-semibold hover:bg-primary/90 transition"
               >
                 <IconBone className="w-6 h-6" /> {isEn ? "Osteopathy" : "Ostéopathie"}
               </button>
               <button
                 onClick={() => handleServiceSelect("drainage")}
-                className="w-full flex flex-col items-center gap-1 p-4 bg-cream border border-cream-border text-ink rounded-2xl shadow-sm hover:bg-[#F3ECE7] transition transform hover:-translate-y-1"
+                className="w-full flex flex-col items-center gap-1 p-4 bg-cream border border-cream-border text-ink rounded-xl hover:bg-[#EFE0CF] transition"
               >
                 <span className="flex items-center gap-3 text-lg font-semibold">
                   <IconDroplets className="w-6 h-6" /> {isEn ? "Renata França Drainage" : "Drainage Renata França"}
                 </span>
                 <span className="flex items-center gap-2 text-sm">
-                  <span className="font-bold text-secondary text-base">
-                    {location === "paris" ? "160 €" : "180 €"}
+                  <span className="font-semibold text-secondary text-base">
+                    {CLINICS[location === "paris" ? "paris15" : "sevres"].prices.drainage} €
                   </span>
                   <span className="text-graywarm">{isEn ? "· 90-min session (60 min drainage)" : "· séance 90 min (dont 60 min de drainage)"}</span>
                 </span>
-                <span className="text-xs text-graywarm/70 italic">{isEn ? "Not covered by French health insurance – wellness treatment" : "Non remboursé – soin bien-être"}</span>
+                <span className="text-xs text-discret">{isEn ? "Not covered by French health insurance – wellness treatment" : "Non remboursé – soin bien-être"}</span>
               </button>
             </div>
           </div>

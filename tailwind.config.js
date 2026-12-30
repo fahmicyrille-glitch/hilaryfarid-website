@@ -7,23 +7,41 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#7A685B",        // Taupe profond – AA (≥4.5:1 sur offwhite), titres & boutons
-        "primary-soft": "#9E8C7F", // Ancien primary – usages décoratifs (fonds, halos)
-        secondary: "#7B5A3E",      // Accents – accessible (contraste 5.5:1 sur fond clair)
-        light: "#F4EEE8",          // Fonds très clairs
-        offwhite: "#FFFBF7",       // Fond page
-        graywarm: "#6B645F",       // Texte courant lisible
-        doctolib: "#0596DE",       // Réservé aux CTA Doctolib
-        "doctolib-dark": "#047CBD",
-        cream: "#FAF6F3",          // Fond carte drainage
-        "cream-border": "#E8D8CE",
-        ink: "#1E293B",            // Texte sombre cartes drainage
+        // === Palette 2026 ===
+        brun: "#3B2C22",           // Titres, fonds sombres
+        offwhite: "#FFFBF7",       // Fond de page
+        texte: "#54483F",          // Texte courant
+        discret: "#6B5D52",        // Texte secondaire
+        lien: "#6E4E34",           // Liens, contours de boutons
+        accent: "#9A6A3F",         // Chiffres des étapes, chevrons
+        dore: "#E3BE93",           // Doré sur fond sombre
+        sable: "#F5EBDF",          // Fond drainage
+        "sable-filet": "#DCC7B1",
+        bleu: "#E9EFF1",           // Fond ostéopathie
+        "bleu-filet": "#C3D1D6",
+        doctolib: "#0372AE",       // Boutons de rendez-vous uniquement
+        "doctolib-dark": "#025E91",
+
+        // === Anciens noms, réglés sur la nouvelle palette ===
+        // Encore utilisés par les pages /en et /visio : à retirer avec la version anglaise.
+        primary: "#3B2C22",
+        "primary-soft": "#6B5D52",
+        secondary: "#6E4E34",
+        light: "#F5EBDF",
+        graywarm: "#54483F",
+        cream: "#F5EBDF",
+        "cream-border": "#DCC7B1",
+        ink: "#3B2C22",
+      },
+      fontFamily: {
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        titres: ["var(--font-titres)", "Georgia", "serif"],
       },
 
       // === ANIMATIONS GLOBALES ===
       keyframes: {
         fadeUp: {
-          "0%": { opacity: 0, transform: "translateY(20px)" },
+          "0%": { opacity: 0, transform: "translateY(6px)" },
           "100%": { opacity: 1, transform: "translateY(0)" },
         },
         fadeIn: {
@@ -31,7 +49,7 @@ module.exports = {
           "100%": { opacity: 1 },
         },
         fadeInUp: {
-          "0%": { opacity: 0, transform: "translateY(10px)" },
+          "0%": { opacity: 0, transform: "translateY(6px)" },
           "100%": { opacity: 1, transform: "translateY(0)" },
         },
       },

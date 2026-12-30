@@ -5,23 +5,40 @@
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ScrollProgressBar from "@/components/ScrollProgressBar";
 import BookingModal from "@/components/BookingModal";
-import FloatingBookingButtons from "@/components/FloatingBookingButtons";
-import FloatingPhoneButton from "@/components/FloatingPhoneButton";
+import StickyBar from "@/components/StickyBar";
 import Script from "next/script";
 import localFont from "next/font/local";
 import { clinicSchema } from "@/config/siteConfig";
 
-const roboto = localFont({
-  src: [
-    { path: "../fonts/Roboto-Regular.woff2", weight: "400" },
-    { path: "../fonts/Roboto-Medium.woff2", weight: "500" },
-    { path: "../fonts/Roboto-Bold.woff2", weight: "700" },
-  ],
-  variable: "--font-roboto",
+// Deux familles Inter : seule la graisse 400 est préchargée (texte du haut de page) ;
+// les graisses 500 et 600 passent par --font-inter-fort (voir globals.css).
+const titres = localFont({
+  src: "../fonts/dm-serif-display-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-titres",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+const inter = localFont({
+  src: "../fonts/inter-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-inter",
   display: "swap",
 });
+const interFort = localFont({
+  src: [
+    { path: "../fonts/inter-latin-500-normal.woff2", weight: "500" },
+    { path: "../fonts/inter-latin-600-normal.woff2", weight: "600" },
+  ],
+  variable: "--font-inter-fort",
+  display: "swap",
+  preload: false,
+});
+
+// Aperçus Vercel et local : ni GTM, ni GA4, ni Google Ads, pour ne pas fausser les chiffres.
+// window.dataLayer continue de recevoir les événements.
+const HORS_LIGNE = "/(\\.vercel\\.app|^localhost|^127\\.0\\.0\\.1)$/.test(location.hostname)";
 
 export const metadata = {
   metadataBase: new URL("https://www.hilaryfarid-osteopathe.fr"),
@@ -157,7 +174,7 @@ const SCHEMA_CABINET_PARIS15 = clinicSchema("paris15", {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={roboto.variable}>
+    <html lang="fr" className={`${titres.variable} ${inter.variable} ${interFort.variable}`}>
       <head>
         {/* Le preload de l'image hero est géré par next/image (priority) —
             un <link rel="preload"> manuel provoquerait un double téléchargement */}
@@ -178,7 +195,8 @@ export default function RootLayout({ children }) {
         />
 
         <Script id="gtm-head" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          {`window.dataLayer=window.dataLayer||[];
+            if(!${HORS_LIGNE})(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;
@@ -187,7 +205,7 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
 
-      <body className="bg-offwhite text-primary antialiased">
+      <body className="bg-offwhite text-texte antialiased">
         {/* Sans JS, les sections .reveal doivent rester visibles */}
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important;filter:none !important;}`}</style>
@@ -200,21 +218,23 @@ export default function RootLayout({ children }) {
         </noscript>
 
         {/* GA4 + Google Ads */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-BWDXGTQJKT" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];
             function gtag(){dataLayer.push(arguments);}
-            gtag('js',new Date());
-            gtag('config','G-BWDXGTQJKT');
-            gtag('config','AW-18051131439');`}
+            if(!${HORS_LIGNE}){
+              var s=document.createElement('script');s.async=true;
+              s.src='https://www.googletagmanager.com/gtag/js?id=G-BWDXGTQJKT';
+              document.head.appendChild(s);
+              gtag('js',new Date());
+              gtag('config','G-BWDXGTQJKT');
+              gtag('config','AW-18051131439');
+            }`}
         </Script>
 
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
-        <ScrollProgressBar />
-        <FloatingBookingButtons />
-        <FloatingPhoneButton />
+        <StickyBar />
         <BookingModal />
 
         {/* Chatbase — réactivé le 2026-08-05 après la pause du 27/07 (crédits épuisés). */}
