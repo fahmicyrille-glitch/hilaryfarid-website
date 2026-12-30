@@ -17,11 +17,11 @@ const GLOBAL = { ratingValue: GLOBAL_REVIEW_RATING, reviewCount: GLOBAL_REVIEW_C
 
 // Par page (chemin français, valable aussi pour /en) : une note, ou un prix et son libellé.
 const PRIX = {
-  "/drainage": { prix: paris15.prices.drainage, fr: "dès, la séance", en: "from, per session" },
-  "/drainage/bienfaits": { prix: paris15.prices.drainage, fr: "dès, la séance", en: "from, per session" },
+  "/drainage": { prix: paris15.prices.drainage, des: true, fr: "la séance", en: "per session" },
+  "/drainage/bienfaits": { prix: paris15.prices.drainage, des: true, fr: "la séance", en: "per session" },
   "/drainage/paris15": { prix: paris15.prices.drainage, fr: "la séance", en: "per session" },
   "/drainage/sevres": { prix: sevres.prices.drainage, fr: "la séance", en: "per session" },
-  "/blog/drainage-renata-franca-methode": { prix: paris15.prices.drainage, fr: "dès, la séance", en: "from, per session" },
+  "/blog/drainage-renata-franca-methode": { prix: paris15.prices.drainage, des: true, fr: "la séance", en: "per session" },
   "/carte-cadeau": { prix: paris15.prices.drainage, des: true, fr: "carte cadeau", en: "gift card" },
   "/tarifs": { prix: paris15.prices.child, des: true, fr: "ostéopathie", en: "osteopathy" },
   "/osteopathie": { prix: paris15.prices.adult, fr: "adulte", en: "adult" },
