@@ -95,7 +95,7 @@ export default function Paris15Page() {
 
       <Section id="osteopathe" split titre="Votre ostéopathe">
         <div className="flex flex-col gap-4">
-          <P>Ostéopathe D.O. diplômée, j'accompagne les patients du 15e arrondissement dans une approche personnalisée, bienveillante et attentive à l'origine des inconforts.</P>
+          <P>Ostéopathe D.O. diplômée, j&apos;accompagne les patients du 15e arrondissement dans une approche personnalisée, bienveillante et attentive à l&apos;origine des inconforts.</P>
           <P>Les techniques sont adaptées à chaque âge et à chaque morphologie.</P>
           <TextLink href="/a-propos">Mon parcours et mes formations</TextLink>
         </div>

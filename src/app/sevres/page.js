@@ -99,7 +99,7 @@ export default function SevresPage() {
       <Section id="osteopathe" split titre="Votre ostéopathe">
         <div className="flex flex-col gap-4">
           <P>Ostéopathe D.O. diplômée, je vous accueille au cabinet de Sèvres dans une approche globale, douce et personnalisée.</P>
-          <P>Mon objectif est de comprendre l'origine de vos douleurs pour agir de manière durable, tout en respectant votre histoire et votre corps.</P>
+          <P>Mon objectif est de comprendre l&apos;origine de vos douleurs pour agir de manière durable, tout en respectant votre histoire et votre corps.</P>
           <TextLink href="/a-propos">Mon parcours et mes formations</TextLink>
         </div>
       </Section>
@@ -119,7 +119,7 @@ export default function SevresPage() {
       <Section id="tarifs" ton="bleu" split titre="Tarifs à Sèvres">
         <PriceList lignes={prixOsteo({ cabinet: "sevres" })} />
         <BookButton />
-        <Petit>Une facture est remise après chaque consultation d'ostéopathie : selon votre contrat, votre mutuelle peut en prendre une partie en charge.</Petit>
+        <Petit>Une facture est remise après chaque consultation d&apos;ostéopathie : selon votre contrat, votre mutuelle peut en prendre une partie en charge.</Petit>
         <TextLink href="/tarifs">Voir tous les tarifs</TextLink>
       </Section>
 

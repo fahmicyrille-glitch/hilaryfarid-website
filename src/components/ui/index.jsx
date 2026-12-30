@@ -27,7 +27,7 @@ const TONS = {
   clair: "bg-offwhite",
   sable: "bg-sable",
   bleu: "bg-bleu",
-  sombre: "bg-brun text-[#F3E6D8] sur-sombre",
+  sombre: "bg-brun text-[#F3E6D8] sur-sombre [&_h2]:text-offwhite",
 };
 const FILETS = { sable: "border-sable-filet", bleu: "border-bleu-filet" };
 
@@ -137,9 +137,9 @@ export const Petit = ({ children, className = "" }) => (
 export function Breadcrumb({ items, lang = "fr" }) {
   return (
     <nav aria-label={lang === "en" ? "Breadcrumb" : "Fil d'Ariane"} className={`${WRAP} lg:pt-4`}>
-      <ol className="flex flex-wrap items-center gap-x-2 text-[14px] text-discret">
+      <ol className="flex flex-wrap items-center gap-x-1.5 text-[13px] text-discret md:gap-x-2 md:text-[14px]">
         {items.map(([label, href], i) => (
-          <li key={label} className="flex items-center gap-x-2">
+          <li key={label} className="flex items-center gap-x-1.5 md:gap-x-2">
             {i > 0 && <span aria-hidden="true">/</span>}
             {href ? (
               <Link href={href} className="inline-flex min-h-[44px] items-center text-lien underline underline-offset-4 hover:text-brun">{label}</Link>
@@ -321,6 +321,20 @@ export function InfoRows({ lignes, filet = "sable", colonnes = false }) {
   );
 }
 
+/** Deux colonnes « repère / texte » séparées par un filet : [[repère, texte], …] */
+export function Paires({ lignes, filet = "bleu" }) {
+  return (
+    <dl>
+      {lignes.map(([repere, texte]) => (
+        <div key={repere} className={`grid grid-cols-[116px_minmax(0,1fr)] gap-x-4 border-b py-4 text-[16px] leading-normal last:border-0 md:grid-cols-[200px_minmax(0,1fr)] lg:text-[17px] ${FILETS[filet]}`}>
+          <dt className="font-semibold text-brun">{repere}</dt>
+          <dd className="max-w-[65ch]">{nb(texte)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function CheckList({ items, colonnes = false }) {
   return (
     <ul className={`grid gap-2.5 ${colonnes ? "md:grid-cols-2 md:gap-x-10" : ""}`}>
@@ -383,7 +397,7 @@ export function Reviews({ id, titre, rating = GLOBAL, avis, lang = "fr", ville =
         <div className={`grid gap-6 lg:gap-12 ${cols}`}>
           {liste.map((r) => (
             <figure key={r.id} data-review={r.id} className="flex flex-col gap-2 border-t border-[#655143] pt-6 first:border-0 first:pt-0 md:!border-t md:!pt-6">
-              <blockquote lang="fr" className="max-w-[65ch] text-[18px] leading-normal text-offwhite">«{"\u00a0"}{r.texte}{"\u00a0"}»</blockquote>
+              <blockquote lang="fr" className="max-w-[65ch] text-[18px] leading-normal text-offwhite">«{"\u00a0"}{nb(r.texte)}{"\u00a0"}»</blockquote>
               <figcaption className="text-[14px] text-[#D9C4AF]">
                 {r.author}, {en ? reviewDateEn(r.date) : r.date}
                 {ville && ` – ${CLINICS[r.cabinet].label}`}
