@@ -7,8 +7,9 @@
   color-scheme: only light;
 }
 
+/* Pas de scroll-behavior: smooth ici : au retour arrière, la page repartirait du haut
+   et défilerait jusqu'à l'endroit cliqué au lieu de s'y rouvrir directement. */
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -67,7 +68,6 @@ details[open] > summary .faq-plus { transform: rotate(45deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
