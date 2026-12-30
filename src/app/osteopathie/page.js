@@ -132,9 +132,9 @@ export default function OsteopathiePage() {
 
       <PhotoTexte
         id="pourquoi-consulter"
-        photo="/noResize_hilary.webp"
+        photo="/hilary-cabinet.webp"
         alt="Hilary Farid, ostéopathe D.O."
-        cadre="h-[340px] object-[50%_15%]"
+        cadre="h-[340px] object-[50%_24%]"
         titre="Pourquoi consulter Hilary Farid ?"
       >
         <P>Diplômée de l&apos;Institut Dauphine d&apos;Ostéopathie (IDO Paris), formée aux techniques structurelles, viscérales, crâniennes et tissulaires.</P>

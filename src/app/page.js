@@ -82,12 +82,9 @@ export default function Home() {
     <>
       <JsonLd data={HOME_SCHEMAS} />
       <Hero
-        photo="/noResize_hilary.webp"
+        photo="/hilary-cabinet.webp"
         alt="Hilary Farid, ostéopathe D.O., dans son cabinet"
-        cadre="h-[330px] object-[50%_15%]"
-        // Téléphone : photo agrandie et décalée, pour sortir le squelette du cadre.
-        zoom="absolute left-0 top-0 aspect-[4/3] w-[max(153%,560px)] -translate-x-[17%] -translate-y-[19.5%] md:inset-0 md:aspect-auto md:w-full md:transform-none"
-        largeurMobile="153vw"
+        cadre="h-[330px] object-[50%_24%]"
         titre="Ostéopathe D.O. à Sèvres (92) & Paris 15"
         intro="Soulagez vos douleurs grâce à l'ostéopathie, et retrouvez légèreté et vitalité avec la méthode Renata França."
         pied={<>Mutuelles acceptées<br />Diplômée IDO Paris, praticienne certifiée Renata França</>}

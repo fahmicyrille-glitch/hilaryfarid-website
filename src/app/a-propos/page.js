@@ -70,9 +70,9 @@ export default function AProposPage() {
       <Hero
         id="intro"
         haut={<Breadcrumb items={[["Accueil", "/"], ["À propos"]]} />}
-        photo="/hilary.webp"
+        photo="/hilary-cabinet.webp"
         alt="Hilary Farid, ostéopathe D.O., souriante dans son cabinet"
-        cadre="h-[380px] object-[50%_15%]"
+        cadre="h-[380px] object-[50%_24%]"
         titre="Faisons connaissance"
         intro="Ostéopathe D.O. diplômée, je vous accompagne avec douceur et écoute à travers une pratique adaptée aux nourrissons, femmes enceintes, adultes et sportifs."
         pied="Je vous reçois à Paris 15 et à Sèvres"
