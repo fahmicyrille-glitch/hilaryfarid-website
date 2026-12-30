@@ -3,7 +3,8 @@
 import { PHONE_LINK } from "@/config/contact";
 
 /**
- * Lien d'appel des pages carte cadeau. Pousse `carte_cadeau_phone_click`
+ * Lien d'appel dans le contenu des pages carte cadeau (la barre fixe, elle, garde
+ * PhoneCallLink). Pousse `carte_cadeau_phone_click`
  * et PAS `phone_call_click`, pour ne pas modifier les conversions Google Ads.
  */
 export default function GiftPhoneLink({ className, children, "aria-label": ariaLabel }) {

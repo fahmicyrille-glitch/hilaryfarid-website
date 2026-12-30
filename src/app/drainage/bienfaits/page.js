@@ -91,7 +91,7 @@ const SCHEMAS = [
     "@id": "https://www.hilaryfarid-osteopathe.fr/drainage/bienfaits#page",
     url: "https://www.hilaryfarid-osteopathe.fr/drainage/bienfaits",
     name: "Bienfaits du Drainage Renata França – Hilary Farid D.O.",
-    description: "Guide complet des bienfaits du drainage Renata França : jambes légères, cellulite, rétention d'eau, immunité, grossesse, récupération. Séances à Paris 15 et Sèvres.",
+    description: "Guide complet des bienfaits du drainage Renata França : jambes légères, cellulite, rétention d'eau, grossesse, récupération. Séances à Paris 15 et Sèvres.",
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [

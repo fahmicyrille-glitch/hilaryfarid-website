@@ -374,7 +374,6 @@ export const articles = [
           "Moins de gonflements et de rétention d'eau",
           "Action sur la cellulite aqueuse (aspect peau d'orange lié à la rétention)",
           "Amélioration de la circulation lymphatique générale",
-          "Effet détox et stimulation du système immunitaire",
           "Relaxation profonde et réduction du stress",
           "Récupération post-effort pour les sportifs",
           "Soulagement des jambes lourdes pendant la grossesse",

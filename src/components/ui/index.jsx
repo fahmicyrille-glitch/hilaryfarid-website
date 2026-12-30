@@ -182,7 +182,7 @@ export function RatingLine({ rating = GLOBAL, prix, detail, lang = "fr" }) {
  * `visuel` remplace la photo (carte cadeau dessinée).
  * `cadre` règle la hauteur sur téléphone et le cadrage (classes Tailwind entières).
  */
-export function Hero({ photo, alt, cadre = "h-[330px] object-center", titre, intro, children, pied, haut, id, visuel }) {
+export function Hero({ photo, alt, cadre = "h-[330px] object-center", titre, intro, children, pied, haut, id, visuel, zoom = "absolute inset-0", largeurMobile = "100vw" }) {
   const [hauteur, position] = decoupe(cadre);
   return (
     <>
@@ -191,7 +191,9 @@ export function Hero({ photo, alt, cadre = "h-[330px] object-center", titre, int
         <div className="mx-auto grid w-full max-w-[1120px] md:grid-cols-2 md:items-center md:gap-10 md:px-8 lg:gap-16 xl:px-0">
           {photo && (
             <div className={`relative w-full overflow-hidden ${hauteur} md:order-2 md:h-[440px] md:rounded-2xl lg:h-[520px]`}>
-              <Image src={photo} alt={alt} fill priority sizes="(min-width: 1184px) 528px, (min-width: 768px) 46vw, 100vw" className={`object-cover ${position}`} />
+              <div className={zoom}>
+                <Image src={photo} alt={alt} fill priority sizes={`(min-width: 1184px) 528px, (min-width: 768px) 46vw, ${largeurMobile}`} className={`object-cover ${position}`} />
+              </div>
             </div>
           )}
           {visuel}

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookButton, Breadcrumb, Hero, JsonLd, P, Section, TextLink } from "@/components/ui";
 import { articles } from "@/data/articles";
-import { nb } from "@/lib/typo";
+import { nb, nbTitre } from "@/lib/typo";
 
 const SCHEMA = {
   "@context": "https://schema.org",
@@ -39,7 +39,7 @@ export default function BlogPage() {
           </span>
           <span className="flex flex-col justify-center gap-2.5 px-5 pb-8 pt-6 md:p-10 lg:gap-4 lg:p-14">
             <span className="text-[14px] font-semibold text-dore">{une.category} · {une.readTime} de lecture</span>
-            <h2 className="!text-[28px] !text-offwhite decoration-1 underline-offset-4 group-hover:underline lg:!text-[38px]">{nb(une.title)}</h2>
+            <h2 className="[text-wrap:wrap] !text-[28px] !text-offwhite decoration-1 underline-offset-4 group-hover:underline lg:!text-[38px]">{nbTitre(une.title)}</h2>
             <span className="text-[16px] leading-normal text-[#E9D9C8] lg:text-[17px]">{nb(une.resume)}</span>
           </span>
         </Link>
@@ -51,7 +51,7 @@ export default function BlogPage() {
             <li key={a.slug} className="border-b border-sable-filet">
               <Link href={`/blog/${a.slug}`} className="group flex flex-col gap-2 py-6 lg:py-8">
                 <span className="text-[14px] font-semibold text-[#8A5A30]">{a.category} · {a.readTime} de lecture</span>
-                <h2 className="!text-[24px] !leading-[1.2] decoration-1 underline-offset-4 group-hover:underline lg:!text-[28px]">{nb(a.title)}</h2>
+                <h2 className="[text-wrap:wrap] !text-[24px] !leading-[1.2] decoration-1 underline-offset-4 group-hover:underline lg:!text-[28px]">{nbTitre(a.title)}</h2>
                 <span className="text-[16px] leading-normal lg:text-[17px]">{nb(a.resume)}</span>
               </Link>
             </li>

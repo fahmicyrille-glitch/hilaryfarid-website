@@ -7,7 +7,7 @@ import {
 } from "@/components/ui";
 import { hreflangFor } from "@/config/i18n";
 import { articles, getArticleBySlug, getAllSlugs } from "@/data/articles";
-import { nb } from "@/lib/typo";
+import { nb, nbTitre } from "@/lib/typo";
 
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -124,7 +124,7 @@ export default function ArticlePage({ params }) {
       <article>
         <header className="mx-auto flex max-w-[760px] flex-col gap-4 px-5 pb-6 pt-4 md:px-0 lg:gap-6 lg:pb-10 lg:pt-10">
           <p className="text-[14px] font-semibold text-[#8A5A30] lg:text-[16px]">{article.category} · {article.readTime} de lecture</p>
-          <h1 className="text-brun lg:!text-[48px]">{nb(article.title)}</h1>
+          <h1 className="text-brun lg:!text-[48px]">{nbTitre(article.title)}</h1>
           <P>{article.excerpt}</P>
           <div className="flex items-center gap-3">
             <span className="relative block h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full">

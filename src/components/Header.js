@@ -173,14 +173,14 @@ export default function Header() {
   const Logo = (
     <Link href={home} onClick={closeAll} className="flex shrink-0 items-center gap-2.5 text-brun" aria-label={isEn ? "Hilary Farid, back to home" : "Hilary Farid, retour à l'accueil"}>
       <Image src="/hilary-logo.svg" alt="" width={44} height={44} priority className="h-11 w-11 object-contain" />
-      <span className="font-titres text-[20px] lg:text-[22px]">Hilary Farid</span>
+      <span className="font-titres text-[20px] min-[1100px]:text-[22px]">Hilary Farid</span>
     </Link>
   );
 
   const Langue = (
     <Link
       href={switchHref}
-      className="inline-flex min-h-[44px] items-center gap-2 px-2.5 text-[16px] font-semibold text-brun hover:text-lien"
+      className="inline-flex min-h-[44px] items-center gap-2 px-2.5 text-[16px] font-semibold text-brun hover:text-lien lg:px-1 min-[1100px]:px-2.5"
       aria-label={isEn ? "Switch to French" : "Passer en anglais"}
     >
       {isEn ? <FlagFR className="h-4 w-6 rounded-[2px]" /> : <FlagGB className="h-4 w-6 rounded-[2px]" />}
@@ -245,10 +245,10 @@ export default function Header() {
     <>
       <GiftBanner isEn={isEn} />
       <header className="z-[70] w-full bg-offwhite lg:sticky lg:top-0 lg:border-b lg:border-[#E9D9C8]">
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-5 py-2.5 lg:h-20 lg:px-8 lg:py-0">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-5 py-2.5 lg:h-20 lg:px-6 lg:py-0 min-[1100px]:px-8">
           {Logo}
 
-          <nav className="hidden items-center gap-4 lg:flex xl:gap-7" aria-label={isEn ? "Main menu" : "Menu principal"}>
+          <nav className="hidden items-center gap-1.5 lg:flex min-[1100px]:gap-4 xl:gap-7" aria-label={isEn ? "Main menu" : "Menu principal"}>
             {nav.map((group) => {
               const shown = openDropdown === group.label;
               const cls = `inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-[15px] xl:text-[16px] hover:text-lien ${
@@ -308,7 +308,7 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1 lg:gap-3">
+          <div className="flex items-center gap-1 lg:gap-2 min-[1100px]:gap-3">
             {Langue}
             <PhoneCallLink
               source="floating_phone_button"

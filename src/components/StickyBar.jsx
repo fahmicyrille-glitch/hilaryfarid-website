@@ -6,7 +6,6 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import PhoneCallLink from "@/components/PhoneCallLink";
-import GiftPhoneLink from "@/components/GiftPhoneLink";
 import GiftCardLink from "@/components/GiftCardLink";
 import { EN_TO_FR } from "@/config/i18n";
 import { CLINICS, GLOBAL_REVIEW_COUNT, GLOBAL_REVIEW_RATING, ratingFr } from "@/config/siteConfig";
@@ -112,11 +111,7 @@ export default function StickyBar() {
             {isEn ? "Book now" : "Prendre RDV"}
           </button>
         )}
-        {cadeau ? (
-          <GiftPhoneLink className={tel} aria-label={telLabel}><Telephone /></GiftPhoneLink>
-        ) : (
-          <PhoneCallLink source="mobile_booking_bar" className={tel} aria-label={telLabel}><Telephone /></PhoneCallLink>
-        )}
+        <PhoneCallLink source="mobile_booking_bar" className={tel} aria-label={telLabel}><Telephone /></PhoneCallLink>
       </div>
     </div>
   );
