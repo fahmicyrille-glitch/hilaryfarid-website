@@ -13,7 +13,7 @@ export default function MobileSummary({ sections, activeId, smoothScroll, isEn =
             <button
               key={s.id}
               onClick={(e) => smoothScroll(e, s.id)}
-              className={`px-4 py-1.5 rounded-full border transition ${
+              className={`min-h-[44px] px-4 py-1.5 rounded-full border transition ${
                 activeId === s.id
                   ? "bg-primary text-offwhite border-primary font-medium"
                   : "border-light text-graywarm hover:border-primary hover:text-primary"
