@@ -13,8 +13,10 @@
 // formule / cabinet / remise. Aucune donnée personnelle.
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { PHONE, PHONE_LINK, EMAIL } from "@/config/contact";
+import GiftPhoneLink from "@/components/GiftPhoneLink";
+import { PHONE, EMAIL } from "@/config/contact";
 import { buildGiftPayload, sendForm } from "@/lib/web3forms";
+import { CHAMP, ENVOI, LIBELLE } from "@/components/ui/champs";
 import { GIFT_CABINETS, giftCabinetLabel, giftSubject } from "@/config/giftForm";
 
 const DEDICACE_MAX = 300;
@@ -52,7 +54,6 @@ const T = {
     dedicace: "Message de dédicace (optionnel)",
     dedicaceHelp: `${DEDICACE_MAX} caractères maximum`,
     date: "Date d'envoi souhaitée (optionnel)",
-    dateHelp: "Par exemple avant un anniversaire",
     submit: "Demander ma carte cadeau",
     sending: "Envoi en cours…",
     reassurance: "Réponse de Hilary sous 24 h.",
@@ -81,7 +82,6 @@ const T = {
     dedicace: "Personal message (optional)",
     dedicaceHelp: `${DEDICACE_MAX} characters maximum`,
     date: "Preferred sending date (optional)",
-    dateHelp: "For example before a birthday",
     submit: "Request my gift card",
     sending: "Sending…",
     reassurance: "Hilary replies within 24 hours.",
@@ -98,18 +98,16 @@ const T = {
   },
 };
 
-const INPUT =
-  "mt-1 w-full p-3 text-base border border-graywarm/40 rounded-lg bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary";
-const LABEL = "block text-sm font-semibold text-primary";
-const LEGEND = "text-sm font-semibold text-primary";
-const RADIO_CARD =
-  "flex items-center gap-3 p-3 rounded-lg border border-graywarm/40 bg-white cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-primary/5 focus-within:ring-2 focus-within:ring-primary/40";
+const CHOIX =
+  "flex min-h-[56px] cursor-pointer items-center gap-3 rounded-[10px] border border-[#A8927D] bg-white px-3.5 py-2.5 text-[16px] leading-[1.4] text-brun has-[:checked]:border-brun has-[:checked]:ring-1 has-[:checked]:ring-brun";
+const RADIO = "h-5 w-5 shrink-0 accent-brun";
+const TITRE = "text-[18px] font-semibold text-brun lg:text-[20px]";
 
 const HASH_TO_FORMULE = { "#demande-seance": "seance", "#demande-cure": "cure" };
 
 function Req({ t }) {
   return (
-    <span className="text-secondary" aria-hidden="true" title={t.required}>
+    <span className="text-[#8A5A30]" aria-hidden="true" title={t.required}>
       {" "}*
     </span>
   );
@@ -207,7 +205,7 @@ export default function GiftRequestForm({ isEn = false }) {
           ref={statusRef}
           tabIndex={-1}
           role="status"
-          className="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-base leading-relaxed"
+          className="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-base leading-relaxed"
         >
           {t.success}
         </div>
@@ -218,10 +216,10 @@ export default function GiftRequestForm({ isEn = false }) {
           ref={statusRef}
           tabIndex={-1}
           role="alert"
-          className="mb-6 p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-base leading-relaxed"
+          className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-base leading-relaxed"
         >
           {t.errorStart}{" "}
-          <a href={`tel:${PHONE_LINK}`} className="font-semibold underline">{PHONE}</a> {t.errorMid}{" "}
+          <GiftPhoneLink className="font-semibold underline">{PHONE}</GiftPhoneLink> {t.errorMid}{" "}
           <a href={`mailto:${EMAIL}`} className="font-semibold underline">{EMAIL}</a>.
         </div>
       )}
@@ -240,10 +238,10 @@ export default function GiftRequestForm({ isEn = false }) {
 
         {/* Formule */}
         <fieldset>
-          <legend className={LEGEND}>{t.formule}<Req t={t} /></legend>
+          <legend className={LIBELLE}>{t.formule}<Req t={t} /></legend>
           <div className="mt-2 grid sm:grid-cols-2 gap-3">
             {Object.entries(FORMULES).map(([key, f]) => (
-              <label key={key} className={RADIO_CARD}>
+              <label key={key} className={CHOIX}>
                 <input
                   type="radio"
                   name="_formule_key"
@@ -251,9 +249,9 @@ export default function GiftRequestForm({ isEn = false }) {
                   required
                   checked={formule === key}
                   onChange={() => setFormule(key)}
-                  className="w-5 h-5 accent-primary shrink-0"
+                  className={RADIO}
                 />
-                <span className="text-base text-ink">{isEn ? f.en : f.fr}</span>
+                <span>{isEn ? f.en : f.fr}</span>
               </label>
             ))}
           </div>
@@ -261,15 +259,15 @@ export default function GiftRequestForm({ isEn = false }) {
 
         {/* Cabinet */}
         <fieldset>
-          <legend className={LEGEND}>{t.cabinet}<Req t={t} /></legend>
+          <legend className={LIBELLE}>{t.cabinet}<Req t={t} /></legend>
           {/* Empilées sous 640 px pour garder l'adresse lisible ; même hauteur (grille étirée). */}
           <div className="mt-2 grid sm:grid-cols-2 gap-3">
             {Object.entries(GIFT_CABINETS).map(([key, c]) => (
-              <label key={key} className={RADIO_CARD}>
-                <input type="radio" name="_cabinet_key" value={key} required className="w-5 h-5 accent-primary shrink-0" />
-                <span className="flex flex-col">
-                  <span className="text-base font-semibold text-ink">{c.name}</span>
-                  <span className="text-sm text-graywarm">{c.address}</span>
+              <label key={key} className={CHOIX}>
+                <input type="radio" name="_cabinet_key" value={key} required className={RADIO} />
+                <span>
+                  {c.name}
+                  <span className="block text-[14px] text-discret">{c.address}</span>
                 </span>
               </label>
             ))}
@@ -278,48 +276,48 @@ export default function GiftRequestForm({ isEn = false }) {
 
         {/* Vous qui offrez */}
         <fieldset>
-          <legend className={LEGEND}>{t.giver}</legend>
+          <legend className={TITRE}>{t.giver}</legend>
           <div className="mt-2 grid md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="gr-giver-first" className={LABEL}>{t.firstName}<Req t={t} /></label>
-              <input id="gr-giver-first" name="Offrant – prénom" type="text" required autoComplete="given-name" className={INPUT} />
+              <label htmlFor="gr-giver-first" className={LIBELLE}>{t.firstName}<Req t={t} /></label>
+              <input id="gr-giver-first" name="Offrant – prénom" type="text" required autoComplete="given-name" className={CHAMP} />
             </div>
             <div>
-              <label htmlFor="gr-giver-last" className={LABEL}>{t.lastName}<Req t={t} /></label>
-              <input id="gr-giver-last" name="Offrant – nom" type="text" required autoComplete="family-name" className={INPUT} />
+              <label htmlFor="gr-giver-last" className={LIBELLE}>{t.lastName}<Req t={t} /></label>
+              <input id="gr-giver-last" name="Offrant – nom" type="text" required autoComplete="family-name" className={CHAMP} />
             </div>
             <div>
-              <label htmlFor="gr-giver-phone" className={LABEL}>{t.phone}<Req t={t} /></label>
-              <input id="gr-giver-phone" name="Offrant – téléphone" type="tel" required autoComplete="tel" className={INPUT} />
+              <label htmlFor="gr-giver-phone" className={LIBELLE}>{t.phone}<Req t={t} /></label>
+              <input id="gr-giver-phone" name="Offrant – téléphone" type="tel" required autoComplete="tel" className={CHAMP} />
             </div>
             <div>
-              <label htmlFor="gr-giver-email" className={LABEL}>{t.email}<Req t={t} /></label>
-              <input id="gr-giver-email" name="Offrant – e-mail" type="email" required autoComplete="email" className={INPUT} />
+              <label htmlFor="gr-giver-email" className={LIBELLE}>{t.email}<Req t={t} /></label>
+              <input id="gr-giver-email" name="Offrant – e-mail" type="email" required autoComplete="email" className={CHAMP} />
             </div>
           </div>
         </fieldset>
 
         {/* La personne qui reçoit (jamais de date de naissance) */}
         <fieldset>
-          <legend className={LEGEND}>{t.recipient}</legend>
+          <legend className={TITRE}>{t.recipient}</legend>
           <div className="mt-2 grid md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="gr-rec-first" className={LABEL}>{t.firstName}<Req t={t} /></label>
-              <input id="gr-rec-first" name="Bénéficiaire – prénom" type="text" required autoComplete="off" className={INPUT} />
+              <label htmlFor="gr-rec-first" className={LIBELLE}>{t.firstName}<Req t={t} /></label>
+              <input id="gr-rec-first" name="Bénéficiaire – prénom" type="text" required autoComplete="off" className={CHAMP} />
             </div>
             <div>
-              <label htmlFor="gr-rec-last" className={LABEL}>{t.lastName}<Req t={t} /></label>
-              <input id="gr-rec-last" name="Bénéficiaire – nom" type="text" required autoComplete="off" className={INPUT} />
+              <label htmlFor="gr-rec-last" className={LIBELLE}>{t.lastName}<Req t={t} /></label>
+              <input id="gr-rec-last" name="Bénéficiaire – nom" type="text" required autoComplete="off" className={CHAMP} />
             </div>
           </div>
         </fieldset>
 
         {/* Remise de la carte */}
         <fieldset>
-          <legend className={LEGEND}>{t.remise}<Req t={t} /></legend>
+          <legend className={LIBELLE}>{t.remise}<Req t={t} /></legend>
           <div className="mt-2 space-y-3">
             {Object.entries(REMISES).map(([key, r]) => (
-              <label key={key} className={RADIO_CARD}>
+              <label key={key} className={CHOIX}>
                 <input
                   type="radio"
                   name="_remise_key"
@@ -327,23 +325,23 @@ export default function GiftRequestForm({ isEn = false }) {
                   required
                   checked={remise === key}
                   onChange={() => setRemise(key)}
-                  className="w-5 h-5 accent-primary shrink-0"
+                  className={RADIO}
                 />
-                <span className="text-base text-ink">{isEn ? r.en : r.fr}</span>
+                <span>{isEn ? r.en : r.fr}</span>
               </label>
             ))}
           </div>
           {remise === "envoi_beneficiaire" && (
             <div className="mt-4">
-              <label htmlFor="gr-rec-email" className={LABEL}>{t.recipientEmail}<Req t={t} /></label>
-              <input id="gr-rec-email" name="Bénéficiaire – e-mail" type="email" required autoComplete="off" className={INPUT} />
+              <label htmlFor="gr-rec-email" className={LIBELLE}>{t.recipientEmail}<Req t={t} /></label>
+              <input id="gr-rec-email" name="Bénéficiaire – e-mail" type="email" required autoComplete="off" className={CHAMP} />
             </div>
           )}
         </fieldset>
 
         {/* Dédicace (optionnel) */}
         <div>
-          <label htmlFor="gr-dedicace" className={LABEL}>{t.dedicace}</label>
+          <label htmlFor="gr-dedicace" className={LIBELLE}>{t.dedicace}</label>
           <textarea
             id="gr-dedicace"
             name="Message de dédicace"
@@ -352,27 +350,22 @@ export default function GiftRequestForm({ isEn = false }) {
             value={dedicace}
             onChange={(e) => setDedicace(e.target.value)}
             aria-describedby="gr-dedicace-help"
-            className={INPUT}
+            className={CHAMP}
           />
-          <p id="gr-dedicace-help" className="mt-1 text-xs text-graywarm">
-            {t.dedicaceHelp} ({dedicace.length}/{DEDICACE_MAX})
-          </p>
+          <p id="gr-dedicace-help" className="sr-only">{t.dedicaceHelp}</p>
         </div>
 
         {/* Date d'envoi souhaitée (optionnel) */}
         <div>
-          <label htmlFor="gr-date" className={LABEL}>{t.date}</label>
-          <input id="gr-date" name="Date d'envoi souhaitée" type="date" aria-describedby="gr-date-help" className={INPUT} />
-          <p id="gr-date-help" className="mt-1 text-xs text-graywarm">{t.dateHelp}</p>
+          <label htmlFor="gr-date" className={LIBELLE}>{t.date}</label>
+          <input id="gr-date" name="Date d'envoi souhaitée" type="date" className={CHAMP} />
         </div>
 
         <div>
           <button
             type="submit"
             disabled={loading}
-            className={`w-full bg-primary text-offwhite py-3.5 rounded-full text-base font-bold shadow-md transition ${
-              loading ? "opacity-70 cursor-not-allowed" : "hover:bg-secondary"
-            }`}
+            className={`${ENVOI} ${loading ? "cursor-not-allowed opacity-70" : "hover:bg-lien"}`}
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -383,12 +376,11 @@ export default function GiftRequestForm({ isEn = false }) {
               t.submit
             )}
           </button>
-          <p className="mt-3 text-center text-sm font-semibold text-primary">{t.reassurance}</p>
-          <p className="mt-2 text-center text-xs text-graywarm leading-relaxed">
-            {t.privacy}{" "}
-            <Link href={t.privacyHref} className="underline underline-offset-2 text-secondary hover:text-primary">
+          <p className="mt-4 text-[14px] leading-normal text-discret">
+            {t.reassurance} {t.privacy}{" "}
+            <Link href={t.privacyHref} className="text-lien underline underline-offset-2 hover:text-brun">
               {t.privacyLink}
-            </Link>
+            </Link>.
           </p>
         </div>
       </form>

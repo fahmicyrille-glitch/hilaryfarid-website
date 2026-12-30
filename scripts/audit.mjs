@@ -1,9 +1,9 @@
 // scripts/audit.mjs — audit SEO/a11y des pages rendues (localhost:3001)
-const BASE = "http://localhost:3001";
+const BASE = process.env.BASE || "http://localhost:3001";
 const PAGES = [
   "/", "/osteopathie", "/osteopathie/nourrisson", "/osteopathie/freins-restrictifs",
   "/osteopathie/plagiocephalie", "/osteopathie/femme-enceinte", "/osteopathie/sport",
-  "/drainage", "/drainage/bienfaits", "/carte-cadeau", "/tarifs", "/sevres", "/paris15",
+  "/drainage", "/drainage/bienfaits", "/drainage/paris15", "/drainage/sevres", "/carte-cadeau", "/tarifs", "/sevres", "/paris15",
   "/temoignages", "/a-propos", "/contact", "/blog",
   "/blog/freins-restrictifs-nourrisson", "/blog/plagiocephalie-nourrisson-osteopathe",
   "/blog/drainage-renata-franca-methode", "/blog/coliques-nourrisson-osteopathie",

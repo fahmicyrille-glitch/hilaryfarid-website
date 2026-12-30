@@ -3,7 +3,7 @@
 // Fin d'article : tous les articles. Haut d'article : seulement ceux marqués `top`.
 import Link from "next/link";
 
-const SERVICES = {
+export const SERVICES = {
   "freins-restrictifs-nourrisson": {
     fr: [["/osteopathie/freins-restrictifs", "Consultation freins restrictifs du nourrisson"]],
     en: [["/en/osteopathie/freins-restrictifs", "Tongue-tie and lip-tie consultation"]],

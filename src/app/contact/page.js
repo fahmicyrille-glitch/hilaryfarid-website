@@ -1,17 +1,14 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import Script from "next/script";
-import { PHONE, PHONE_LINK, EMAIL } from "@/config/contact";
+import Image from "next/image";
+import { EMAIL, PHONE } from "@/config/contact";
 import { clinicSchema } from "@/config/siteConfig";
+import { faqPage } from "@/lib/schema";
 import ContactForm from "@/components/ContactForm";
-import MobileSummary from "@/components/MobileSummary";
-import BackToTop from "@/components/BackToTop";
-// Import direct (SSR) : avec ssr:false, le hero — et donc le h1 — était
-// absent du HTML initial, invisible pour Google
-import { FadeIn, SlideUp, HeroMotion } from "@/components/MotionWrapper";
+import PhoneCallLink from "@/components/PhoneCallLink";
+import Faq from "@/components/Faq";
+import {
+  BookButton, BOUTON_CONTOUR, Breadcrumb, Hero, JsonLd, Petit, Section, TextLink,
+} from "@/components/ui";
 
-// Une seule source pour la FAQ affichée et le schéma FAQPage (toujours identiques)
 const FAQ = [
   {
     q: "Comment puis-je contacter Hilary ?",
@@ -31,359 +28,112 @@ const FAQ = [
   },
 ];
 
-const SECTIONS = [
-  { id: "coordonnees", label: "Coordonnées" },
-  { id: "formulaire", label: "Formulaire de contact" },
-  { id: "infos", label: "Infos pratiques" },
-  { id: "acces", label: "Accès & Localisation" },
-  { id: "faq", label: "FAQ Contact" },
+const CABINETS = [
+  {
+    nom: "Paris 15",
+    photo: "/cabinet-paris15/cabinet-paris15-1.webp",
+    alt: "Le cabinet de Paris 15",
+    cadrage: "object-[50%_60%]",
+    adresse: "28 rue Letellier, 75015 Paris",
+    acces: "Métros Commerce, Émile Zola et La Motte-Picquet – Grenelle",
+    href: "/paris15",
+  },
+  {
+    nom: "Sèvres",
+    photo: "/cabinet-sevres/cabinet-sevres-2.webp",
+    alt: "Le cabinet de Sèvres",
+    cadrage: "object-[50%_60%]",
+    adresse: "104 Grande Rue, 92310 Sèvres",
+    acces: "Bus 426 et 171, gares de Sèvres à 12 et 14 min à pied",
+    href: "/sevres",
+  },
+];
+
+const SCHEMAS = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": "https://www.hilaryfarid-osteopathe.fr/contact#page",
+    url: "https://www.hilaryfarid-osteopathe.fr/contact",
+    name: "Contact – Hilary Farid Ostéopathe DO",
+    description: "Coordonnées, informations de contact et accès aux cabinets de Sèvres et Paris 15 pour Hilary Farid, ostéopathe DO.",
+    about: {
+      "@type": "Person",
+      "@id": "https://www.hilaryfarid-osteopathe.fr#hilary-farid",
+    },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Accueil",
+          item: "https://www.hilaryfarid-osteopathe.fr",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Contact",
+          item: "https://www.hilaryfarid-osteopathe.fr/contact",
+        },
+      ],
+    },
+  },
+  clinicSchema("sevres"),
+  clinicSchema("paris15"),
+  faqPage(FAQ),
 ];
 
 export default function ContactPage() {
-  const [activeId, setActiveId] = useState("coordonnees");
-
-  // Fonction générique de scroll
-  const scrollToId = (id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    window.scrollTo({
-      top: el.getBoundingClientRect().top + window.scrollY - 120,
-      behavior: "smooth",
-    });
-  };
-
-  // Scrollspy optimisé (requestAnimationFrame)
-  useEffect(() => {
-    const sectionIds = SECTIONS.map((s) => s.id);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "-35% 0px -50% 0px", // 🔥 BEST SETTING pour ton layout
-        threshold: 0,
-      }
-    );
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
-  const smoothScroll = (e, id) => {
-    e.preventDefault();
-    scrollToId(id);
-  };
-
   return (
-    <main>
-      {/* == JSON-LD : ContactPage + LocalBusiness + FAQ == */}
-      <Script
-        id="schema-contact"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            [
-              /* === Contact Page === */
-              {
-                "@context": "https://schema.org",
-                "@type": "ContactPage",
-                "@id": "https://www.hilaryfarid-osteopathe.fr/contact#page",
-                url: "https://www.hilaryfarid-osteopathe.fr/contact",
-                name: "Contact – Hilary Farid Ostéopathe DO",
-                description:
-                  "Coordonnées, informations de contact et accès aux cabinets de Sèvres et Paris 15 pour Hilary Farid, ostéopathe DO.",
-                about: {
-                  "@type": "Person",
-                  "@id": "https://www.hilaryfarid-osteopathe.fr#hilary-farid",
-                },
-                breadcrumb: {
-                  "@type": "BreadcrumbList",
-                  itemListElement: [
-                    {
-                      "@type": "ListItem",
-                      position: 1,
-                      name: "Accueil",
-                      item: "https://www.hilaryfarid-osteopathe.fr",
-                    },
-                    {
-                      "@type": "ListItem",
-                      position: 2,
-                      name: "Contact",
-                      item: "https://www.hilaryfarid-osteopathe.fr/contact",
-                    },
-                  ],
-                },
-              },
-
-              clinicSchema("sevres"),
-              clinicSchema("paris15"),
-              /* === FAQ === */
-              {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: FAQ.map(({ q, a }) => ({
-                  "@type": "Question",
-                  name: q,
-                  acceptedAnswer: { "@type": "Answer", text: a },
-                })),
-              },
-            ],
-            null,
-            2
-          ),
-        }}
-      />
-
-      {/* ================= HERO ================= */}
-      <section className="bg-primary text-offwhite py-16 text-center px-6 overflow-hidden">
-        <HeroMotion>
-          <h1 className="text-4xl md:text-5xl font-semibold">
-            Contact & Rendez-vous
-          </h1>
-          <p className="mt-4 text-light text-lg max-w-2xl mx-auto">
-            Une question, un besoin d'information ou un doute sur votre motif ?
-            Je vous réponds avec écoute et bienveillance.
-          </p>
-          <div className="mt-8">
-          <button
-            type="button"
-            className="trigger-booking-modal inline-flex items-center gap-2 bg-doctolib text-white px-8 py-4 rounded-full font-semibold text-sm md:text-base shadow-xl hover:bg-doctolib-dark transition-all transform hover:-translate-y-1"
-          >
-            Prendre RDV Doctolib
-          </button>
-          </div>
-        </HeroMotion>
-      </section>
-
-      {/* ============== WRAPPER SOMMAIRE + CONTENU ============== */}
-      <section className="bg-offwhite py-12 px-4 md:px-6">
-        <div className="max-w-6xl mx-auto flex gap-10">
-          {/* === SOMMAIRE DESKTOP === */}
-          <aside className="hidden lg:block w-64 flex-shrink-0">
-            <div className="sticky top-28 bg-white rounded-2xl shadow-sm border border-light/70 p-5">
-              <h3 className="text-sm font-semibold text-primary mb-3 tracking-wide uppercase">
-                Sommaire
-              </h3>
-              <nav className="space-y-2 text-sm">
-                {SECTIONS.map((s) => (
-                  <a
-                    key={s.id}
-                    href={`#${s.id}`}
-                    onClick={(e) => smoothScroll(e, s.id)}
-                    className={`block rounded-lg px-3 py-2 transition ${
-                      activeId === s.id
-                        ? "bg-primary/10 text-primary font-semibold"
-                        : "text-graywarm hover:text-primary hover:bg-light"
-                    }`}
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </aside>
-
-          {/* === CONTENU PRINCIPAL === */}
-          <div className="flex-1 space-y-16">
-
-            {/* === SOMMAIRE MOBILE === */}
-            <MobileSummary
-              sections={SECTIONS}
-              activeId={activeId}
-              smoothScroll={smoothScroll}
-            />
-
-            {/* ================= COORDONNÉES ================= */}
-            <SlideUp>
-              <section
-                id="coordonnees"
-                className="bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8"
-              >
-                <h2 className="text-3xl font-semibold text-primary">
-                  Coordonnées
-                </h2>
-
-                <p className="text-graywarm mt-4">
-                  Vous pouvez me contacter par téléphone, par e-mail ou via
-                  Doctolib pour prendre rendez-vous.
-                </p>
-
-                <ul className="space-y-3 text-graywarm mt-6">
-                  <li>
-                    <span className="font-semibold text-primary">Téléphone :</span>{" "}
-                    <a href={`tel:${PHONE_LINK}`} className="hover:underline text-secondary font-medium">
-                      {PHONE}
-                    </a>
-                  </li>
-                  <li>
-                    <span className="font-semibold text-primary">E-mail :</span>{" "}
-                    <a href={`mailto:${EMAIL}`} className="hover:underline text-secondary font-medium">
-                      {EMAIL}
-                    </a>
-                  </li>
-                </ul>
-
-              </section>
-            </SlideUp>
-
-            {/* ================= FORMULAIRE ================= */}
-            <SlideUp>
-              <section
-                id="formulaire"
-                className="bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8"
-              >
-                <h2 className="text-3xl font-semibold text-primary">
-                  Formulaire de contact
-                </h2>
-
-                <p className="text-graywarm mt-4 mb-6">
-                  Vous pouvez m'envoyer un message directement depuis ce formulaire.
-                  Je vous répondrai dès que possible.
-                </p>
-
-                <ContactForm />
-              </section>
-            </SlideUp>
-
-            {/* ================= INFOS PRATIQUES ================= */}
-            <SlideUp>
-              <section
-                id="infos"
-                className="bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8"
-              >
-                <h2 className="text-3xl font-semibold text-primary">
-                  Informations pratiques
-                </h2>
-
-                <div className="mt-6 space-y-6 text-graywarm">
-                  <p>
-                    <strong className="text-primary">Cabinet de Sèvres</strong> <br />
-                    104 Grande Rue, 92310 Sèvres
-                  </p>
-                  <p>
-                    <strong className="text-primary">Cabinet de Paris 15</strong> <br />
-                    28 Rue Letellier, 75015 Paris
-                  </p>
-                  <p className="text-sm bg-light p-4 rounded-lg border border-primary/10">
-                    Bon à savoir : les cabinets sont accessibles aux poussettes et parfaitement adaptés aux consultations pour les nourrissons.
-                  </p>
-                </div>
-              </section>
-            </SlideUp>
-
-            {/* ================= ADRESSE & ACCÈS ================= */}
-            <SlideUp>
-              <section
-                id="acces"
-                className="bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8"
-              >
-                <h2 className="text-3xl font-semibold text-primary text-center">
-                  Accès & Localisation
-                </h2>
-
-                <div className="mt-10 space-y-12">
-                  {/* SÈVRES */}
-                  <div>
-                    <h3 className="text-xl font-semibold text-primary mb-2">
-                      Cabinet de Sèvres
-                    </h3>
-                    <p className="text-graywarm">
-                      104 Grande Rue, 92310 Sèvres <br />
-                      Bus 426 (Square de la Forge, 1 min à pied) • Bus 171 (Place Gabriel Péri, 3 min) •
-                      Transilien N, L et U (gares de Sèvres, 12 à 14 min à pied)
-                    </p>
-
-                    <div className="mt-4 rounded-lg overflow-hidden shadow-md border border-light">
-                      <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2621.352230992681!2d2.2178991!3d48.8210789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e67aa75a5a7d2b%3A0xa4bbd6f480c4e45f!2s104%20Grande%20Rue%2C%2092310%20S%C3%A8vres!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
-                        className="w-full h-72 border-0"
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                      ></iframe>
-                    </div>
-                  </div>
-
-                  {/* PARIS 15 */}
-                  <div>
-                    <h3 className="text-xl font-semibold text-primary mb-2">
-                      Cabinet de Paris 15
-                    </h3>
-                    <p className="text-graywarm">
-                      28 Rue Letellier, 75015 Paris <br />
-                      Métro Commerce • Émile-Zola • La Motte-Picquet – Grenelle
-                    </p>
-
-                    <div className="mt-4 rounded-lg overflow-hidden shadow-md border border-light">
-                      <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.402089969294!2d2.2935342!3d48.8474188!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e6701a1b3b4a3b%3A0x0000000000000000!2s28%20Rue%20Letellier%2C%2075015%20Paris!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
-                        className="w-full h-72 border-0"
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                      ></iframe>
-                    </div>
-                  </div>
-                </div>
-              </section>
-            </SlideUp>
-
-            {/* ================= FAQ ================= */}
-            <SlideUp>
-              <section
-                id="faq"
-                className="bg-white rounded-2xl shadow-sm border border-light/70 p-6 md:p-8"
-              >
-                <h2 className="text-3xl font-semibold text-primary text-center">
-                  FAQ – Contact
-                </h2>
-
-                <div className="mt-10 space-y-6">
-                  {FAQ.map(({ q, a }) => (
-                    <details key={q} className="bg-offwhite/80 border rounded-xl p-4 shadow-sm">
-                      <summary className="font-semibold text-primary cursor-pointer">{q}</summary>
-                      <p className="mt-2 text-graywarm text-sm">{a}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
-            </SlideUp>
-
-            {/* ================= CTA ================= */}
-            <FadeIn>
-              <section className="bg-primary text-offwhite rounded-2xl shadow-sm p-10 text-center">
-                <h2 className="text-3xl font-semibold">
-                  Besoin d'un rendez-vous ?
-                </h2>
-                <p className="mt-3 text-offwhite/90">
-                  Je vous accueille à Sèvres et Paris 15 du lundi au samedi.
-                </p>
-
-                <button
-                  type="button"
-                  className="trigger-booking-modal mt-6 inline-block bg-doctolib text-white font-bold px-10 py-4 rounded-full hover:bg-doctolib-dark transition shadow-md"
-                >
-                  Réserver sur Doctolib
-                </button>
-              </section>
-            </FadeIn>
-          </div>
+    <>
+      <JsonLd data={SCHEMAS} />
+      <Hero
+        id="coordonnees"
+        haut={<Breadcrumb items={[["Accueil", "/"], ["Contact"]]} />}
+        titre="Contact & Rendez-vous"
+        intro="Une question, un besoin d'information ou un doute sur votre motif ? Je vous réponds avec écoute et bienveillance."
+      >
+        <div className="flex flex-col gap-4 md:flex-row">
+          <BookButton />
+          <PhoneCallLink source="page_contact" className={BOUTON_CONTOUR}>Appeler le {PHONE}</PhoneCallLink>
         </div>
-      </section>
+      </Hero>
 
-      {/* === Bouton retour en haut via le composant global === */}
-      <BackToTop />
-    </main>
+      <Section id="formulaire" ton="sable" split titre="Écrire à Hilary">
+        <ContactForm />
+        <p className="text-[16px]">
+          Ou par e-mail :{" "}
+          <a href={`mailto:${EMAIL}`} className="inline-flex min-h-[44px] items-center font-semibold text-lien underline underline-offset-4 [overflow-wrap:anywhere] hover:text-brun">
+            {EMAIL}
+          </a>
+        </p>
+      </Section>
+
+      <Section id="acces" titre="Où me trouver">
+        <div className="grid gap-[26px] md:grid-cols-2 md:gap-10 lg:gap-16">
+          {CABINETS.map(({ nom, photo, alt, cadrage, adresse, acces, href }) => (
+            <div key={nom} className="flex flex-col gap-2.5">
+              <div className="relative h-[210px] overflow-hidden rounded-[14px] md:h-[280px] lg:h-[340px] lg:rounded-2xl">
+                <Image src={photo} alt={alt} fill sizes="(min-width: 1184px) 528px, (min-width: 768px) 46vw, 100vw" className={`object-cover ${cadrage}`} />
+              </div>
+              <h3 className="mt-1 !font-titres !text-[24px] !font-normal lg:!text-[30px]">{nom}</h3>
+              <p className="text-[16px] leading-[1.55] lg:text-[17px]">
+                <strong className="block text-brun">{adresse}</strong>
+                {acces}
+              </p>
+              <TextLink href={href}>Voir le cabinet et l&apos;itinéraire</TextLink>
+            </div>
+          ))}
+        </div>
+        <div id="infos">
+          <Petit>Les cabinets sont accessibles aux poussettes et adaptés aux consultations pour les nourrissons.</Petit>
+        </div>
+      </Section>
+
+      <Section id="faq" etroit colle titre="Questions fréquentes">
+        <Faq items={FAQ} />
+      </Section>
+    </>
   );
 }

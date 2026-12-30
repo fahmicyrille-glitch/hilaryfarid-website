@@ -1,8 +1,13 @@
-import Link from "next/link";
-import ArticleServiceLinks from "@/components/ArticleServiceLinks";
-import { articles, getArticleBySlug, getAllSlugs } from "@/data/articles";
+import Image from "next/image";
 import { notFound } from "next/navigation";
+import { SERVICES } from "@/components/ArticleServiceLinks";
+import Faq from "@/components/Faq";
+import {
+  BookButton, Breadcrumb, CabinetCards, CheckList, JsonLd, LinkRows, Mention, P, Section, TextLink,
+} from "@/components/ui";
 import { hreflangFor } from "@/config/i18n";
+import { articles, getArticleBySlug, getAllSlugs } from "@/data/articles";
+import { nb } from "@/lib/typo";
 
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -29,80 +34,33 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const categoryColors = {
-  Nourrisson: { bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-100" },
-  Drainage: { bg: "bg-teal-50", text: "text-teal-700", border: "border-teal-100" },
-  Grossesse: { bg: "bg-rose-50", text: "text-rose-700", border: "border-rose-100" },
-  Sport: { bg: "bg-orange-50", text: "text-orange-700", border: "border-orange-100" },
-};
-
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 }
 
-function renderSection(section, i) {
+// Pas de coche devant une contre-indication ou un signe d'alerte
+const ALERTE = /contre-indication|sign|risque|trouble|cause/i;
+
+function renderSection(section, i, sections) {
   switch (section.type) {
     case "intro":
-      return (
-        <p key={i} className="text-xl text-graywarm leading-relaxed border-l-4 border-secondary pl-5 py-1 my-8 font-medium">
-          {section.text}
-        </p>
-      );
+      return <p key={i} className="text-[19px] leading-normal text-brun lg:text-[21px]">{nb(section.text)}</p>;
     case "h2":
-      return (
-        <h2 key={i} className="text-2xl md:text-3xl font-bold text-primary mt-12 mb-4">
-          {section.text}
-        </h2>
-      );
+      return <h2 key={i} className="mt-4 !text-[27px] !leading-[1.18] lg:mt-8 lg:!text-[34px]">{nb(section.text)}</h2>;
     case "h3":
-      return (
-        <h3 key={i} className="text-xl font-bold text-primary mt-8 mb-3">
-          {section.text}
-        </h3>
-      );
+      return <h3 key={i} className="mt-2 lg:mt-4">{nb(section.text)}</h3>;
     case "p":
-      return (
-        <p key={i} className="text-graywarm leading-relaxed my-4">
-          {section.text}
-        </p>
-      );
-    case "ul":
-      return (
-        <ul key={i} className="my-4 space-y-2">
-          {section.items.map((item, j) => (
-            <li key={j} className="flex items-start gap-3 text-graywarm">
-              <span className="text-secondary mt-1 shrink-0">✓</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      );
+      return <P key={i}>{section.text}</P>;
+    case "ul": {
+      const titre = sections.slice(0, i).reverse().find((s) => s.type === "h2")?.text ?? "";
+      return <CheckList key={i} items={section.items} neutre={ALERTE.test(titre)} />;
+    }
     case "callout":
       return (
-        <div key={i} className="my-8 bg-primary/5 rounded-2xl p-6 border border-primary/10 flex items-start gap-4">
-          <span className="text-3xl shrink-0">{section.icon}</span>
-          <div>
-            {section.title && <p className="font-bold text-primary mb-2">{section.title}</p>}
-            <p className="text-graywarm leading-relaxed">{section.text}</p>
-          </div>
-        </div>
-      );
-    case "faq":
-      return (
-        <div key={i} className="my-12">
-          <h2 className="text-2xl font-bold text-primary mb-6">Questions fréquentes</h2>
-          <div className="space-y-4">
-            {section.items.map(({ q, a }, j) => (
-              <details key={j} className="group bg-offwhite rounded-2xl border border-light/60 overflow-hidden">
-                <summary className="cursor-pointer px-6 py-4 font-semibold text-primary flex justify-between items-center gap-4 list-none">
-                  <span>{q}</span>
-                  <span className="shrink-0 text-secondary text-xl group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <div className="px-6 pb-5 text-graywarm leading-relaxed">{a}</div>
-              </details>
-            ))}
-          </div>
-        </div>
+        <aside key={i} className="flex flex-col gap-2 rounded-[14px] bg-sable p-5 lg:my-3 lg:p-8">
+          {section.title && <h3>{nb(section.title)}</h3>}
+          <p className="text-[16px] leading-[1.55] lg:text-[17px]">{nb(section.text)}</p>
+        </aside>
       );
     default:
       return null;
@@ -113,7 +71,10 @@ export default function ArticlePage({ params }) {
   const article = getArticleBySlug(params.slug);
   if (!article) notFound();
 
-  const colors = categoryColors[article.category] || categoryColors.Nourrisson;
+  const drainage = article.category === "Drainage";
+  const { photo } = article;
+  const faq = article.sections.filter((s) => s.type === "faq").flatMap((s) => s.items);
+  const services = SERVICES[article.slug].fr;
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
   const SITE = "https://www.hilaryfarid-osteopathe.fr";
@@ -156,104 +117,64 @@ export default function ArticlePage({ params }) {
   ];
 
   return (
-    <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
-      />
+    <>
+      <JsonLd data={schemas} />
+      <Breadcrumb items={[["Accueil", "/"], ["Blog", "/blog"], [article.titreCourt]]} />
 
-      {/* Breadcrumb */}
-      <nav aria-label="Fil d'Ariane" className="bg-offwhite border-b border-light/50 px-6 py-1 md:py-3">
-        <div className="max-w-3xl mx-auto text-sm text-graywarm flex items-center gap-2 flex-wrap">
-          <Link href="/" className="inline-flex items-center min-h-[44px] md:min-h-0 hover:text-primary transition-colors">Accueil</Link>
-          <span className="opacity-40">/</span>
-          <Link href="/blog" className="inline-flex items-center min-h-[44px] md:min-h-0 hover:text-primary transition-colors">Blog</Link>
-          <span className="opacity-40">/</span>
-          <span className="text-primary font-medium line-clamp-1">{article.title}</span>
-        </div>
-      </nav>
-
-      {/* Article header */}
-      <header className="bg-offwhite py-12 px-6 border-b border-light/50">
-        <div className="max-w-3xl mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <span className={`${colors.bg} ${colors.text} text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${colors.border}`}>
-              {article.category}
+      <article>
+        <header className="mx-auto flex max-w-[760px] flex-col gap-4 px-5 pb-6 pt-4 md:px-0 lg:gap-6 lg:pb-10 lg:pt-10">
+          <p className="text-[14px] font-semibold text-[#8A5A30] lg:text-[16px]">{article.category} · {article.readTime} de lecture</p>
+          <h1 className="text-brun lg:!text-[48px]">{nb(article.title)}</h1>
+          <P>{article.excerpt}</P>
+          <div className="flex items-center gap-3">
+            <span className="relative block h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full">
+              <Image src="/hilary.webp" alt="Hilary Farid" width={1200} height={900} sizes="187px" className="absolute -left-[37px] -top-[21px] h-[140px] w-[187px] max-w-none" />
             </span>
-            <span className="text-graywarm text-sm">{article.readTime} de lecture</span>
-            <span className="text-graywarm text-sm">·</span>
-            <time dateTime={article.date} className="text-graywarm text-sm">{formatDate(article.date)}</time>
+            <p className="text-[15px] leading-[1.4]">
+              <strong className="block text-brun">Hilary Farid</strong>
+              Ostéopathe D.O., <time dateTime={article.date}>{formatDate(article.date)}</time>
+            </p>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-primary leading-tight">
-            {article.title}
-          </h1>
-          <p className="mt-4 text-graywarm text-lg leading-relaxed">{article.excerpt}</p>
-          <div className="mt-6 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">HF</div>
-            <div>
-              <p className="text-sm font-semibold text-primary">Hilary Farid</p>
-              <p className="text-xs text-graywarm">Ostéopathe D.O. — Sèvres & Paris 15</p>
-            </div>
+        </header>
+        <div className="mx-auto w-full max-w-[1120px] md:px-8 xl:px-0">
+          <div className="relative h-[240px] overflow-hidden md:h-[380px] md:rounded-2xl lg:h-[480px]">
+            <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width: 1184px) 1120px, 100vw" className={`object-cover ${photo.cadrage}`} />
           </div>
         </div>
-      </header>
-
-      {/* Article body */}
-      <article className="py-12 px-6 bg-white">
-        <div className="max-w-3xl mx-auto prose-custom">
-          <ArticleServiceLinks slug={article.slug} lang="fr" position="top" />
-          {article.sections.map((section, i) => renderSection(section, i))}
-          <ArticleServiceLinks slug={article.slug} lang="fr" />
+        <div className="mx-auto flex max-w-[760px] flex-col gap-3.5 px-5 pb-10 pt-7 md:px-0 lg:gap-5 lg:pb-[88px] lg:pt-14">
+          {article.sections.map(renderSection)}
         </div>
       </article>
 
-      {/* CTA box */}
-      <section className="py-12 px-6 bg-primary/5">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl font-bold text-primary">Prendre rendez-vous</h2>
-          <p className="mt-3 text-graywarm">Consultations à <strong>Sèvres (92310)</strong> et <strong>Paris 15 (75015)</strong>.</p>
-          <div className="mt-6 flex flex-wrap gap-4 justify-center">
-            <button type="button" className="trigger-booking-modal bg-doctolib text-white px-8 py-3 rounded-full font-bold shadow-md hover:bg-doctolib-dark transition-all">
-              RDV Doctolib
-            </button>
-            <Link href="/tarifs" className="inline-flex items-center px-8 py-3 rounded-full font-semibold text-primary bg-white border border-light/80 hover:bg-offwhite transition-colors">
-              Voir les tarifs
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Related articles */}
-      {related.length > 0 && (
-        <section className="py-12 px-6 bg-white">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-xl font-bold text-primary mb-6">Articles similaires</h2>
-            <div className="grid sm:grid-cols-3 gap-5">
-              {related.map((a) => {
-                const c = categoryColors[a.category] || categoryColors.Nourrisson;
-                return (
-                  <Link key={a.slug} href={`/blog/${a.slug}`} className="group block bg-offwhite rounded-2xl border border-light/60 overflow-hidden hover:border-secondary/40 hover:shadow-md transition-all">
-                    <div className={`${c.bg} ${c.border} border-b px-4 py-2`}>
-                      <span className={`${c.text} text-xs font-bold uppercase tracking-wider`}>{a.category}</span>
-                    </div>
-                    <div className="p-5">
-                      <p className="font-bold text-primary text-sm group-hover:text-secondary transition-colors leading-snug">{a.title}</p>
-                      <span className="mt-3 inline-flex items-center text-xs font-semibold text-secondary">Lire →</span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+      {drainage ? (
+        <Section ton="sable" titre="Choisissez votre cabinet">
+          <CabinetCards />
+          <TextLink href="/drainage">Le drainage brésilien Renata França</TextLink>
+        </Section>
+      ) : (
+        <Section ton="bleu" split titre="Consulter et réserver">
+          <LinkRows filet="bleu" liens={services.map(([href, label]) => [label, null, href])} />
+        </Section>
       )}
 
-      {/* Back to blog */}
-      <div className="py-8 px-6 bg-white border-t border-light/40 text-center">
-        <Link href="/blog" className="inline-flex items-center min-h-[44px] md:min-h-0 text-secondary font-semibold hover:underline">
-          ← Retour au blog
-        </Link>
-      </div>
-    </main>
+      {faq.length > 0 && (
+        <Section etroit titre="Questions fréquentes">
+          <Faq items={faq} />
+        </Section>
+      )}
+
+      <Section ton="sable" titre="Prendre rendez-vous">
+        <P>Consultations à Sèvres et à Paris 15.</P>
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
+          <BookButton />
+          <TextLink href="/tarifs" className="md:self-center">Voir les tarifs</TextLink>
+        </div>
+      </Section>
+
+      <Section titre="Articles similaires">
+        <LinkRows liens={related.map((a) => [a.titreCourt, `${a.readTime} de lecture`, `/blog/${a.slug}`])} />
+      </Section>
+      <Mention type={drainage ? "drainage" : "osteo"} />
+    </>
   );
 }

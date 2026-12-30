@@ -1,116 +1,71 @@
+import Image from "next/image";
 import Link from "next/link";
+import { BookButton, Breadcrumb, Hero, JsonLd, P, Section, TextLink } from "@/components/ui";
 import { articles } from "@/data/articles";
+import { nb } from "@/lib/typo";
 
-const categoryColors = {
-  Nourrisson: { bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-100" },
-  Drainage: { bg: "bg-teal-50", text: "text-teal-700", border: "border-teal-100" },
-  Grossesse: { bg: "bg-rose-50", text: "text-rose-700", border: "border-rose-100" },
-  Sport: { bg: "bg-orange-50", text: "text-orange-700", border: "border-orange-100" },
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Blog Hilary Farid — Ostéopathie & Drainage Renata França",
+  url: "https://www.hilaryfarid-osteopathe.fr/blog",
+  description: "Conseils et articles sur l'ostéopathie nourrisson, la grossesse, le drainage Renata França.",
+  author: {
+    "@type": "Person",
+    "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid",
+    name: "Hilary Farid",
+  },
 };
 
-function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-}
+// L'article sur le drainage passe en premier, sur fond sombre.
+const UNE = "drainage-renata-franca-methode";
 
 export default function BlogPage() {
+  const une = articles.find((a) => a.slug === UNE);
+  const autres = articles.filter((a) => a.slug !== UNE);
   return (
-    <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Blog",
-            name: "Blog Hilary Farid — Ostéopathie & Drainage Renata França",
-            url: "https://www.hilaryfarid-osteopathe.fr/blog",
-            description: "Conseils et articles sur l'ostéopathie nourrisson, la grossesse, le drainage Renata França.",
-            author: {
-              "@type": "Person",
-              "@id": "https://www.hilaryfarid-osteopathe.fr/#hilary-farid",
-              name: "Hilary Farid",
-            },
-          })
-        }}
+    <>
+      <JsonLd data={SCHEMA} />
+      <Hero
+        haut={<Breadcrumb items={[["Accueil", "/"], ["Blog"]]} />}
+        titre="Blog"
+        intro="Conseils sur l'ostéopathie du nourrisson, la grossesse, le drainage Renata França et la santé naturelle, par Hilary Farid, ostéopathe D.O."
       />
 
-      {/* Breadcrumb */}
-      <nav aria-label="Fil d'Ariane" className="bg-offwhite border-b border-light/50 px-6 py-3">
-        <div className="max-w-5xl mx-auto text-sm text-graywarm flex items-center gap-2 flex-wrap">
-          <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
-          <span className="opacity-40">/</span>
-          <span className="text-primary font-medium">Blog</span>
-        </div>
-      </nav>
+      <div className="mx-auto w-full max-w-[1120px] md:px-8 xl:px-0">
+        <Link href={`/blog/${une.slug}`} className="group flex flex-col overflow-hidden bg-brun sur-sombre md:grid md:grid-cols-2 md:rounded-2xl">
+          <span className="relative block h-[220px] md:h-auto md:min-h-[320px] lg:min-h-[400px]">
+            <Image src={une.photo.src} alt={une.photo.alt} fill priority sizes="(min-width: 1184px) 560px, (min-width: 768px) 50vw, 100vw" className={`object-cover ${une.photo.cadrage}`} />
+          </span>
+          <span className="flex flex-col justify-center gap-2.5 px-5 pb-8 pt-6 md:p-10 lg:gap-4 lg:p-14">
+            <span className="text-[14px] font-semibold text-dore">{une.category} · {une.readTime} de lecture</span>
+            <h2 className="!text-[28px] !text-offwhite decoration-1 underline-offset-4 group-hover:underline lg:!text-[38px]">{nb(une.title)}</h2>
+            <span className="text-[16px] leading-normal text-[#E9D9C8] lg:text-[17px]">{nb(une.resume)}</span>
+          </span>
+        </Link>
+      </div>
 
-      {/* Header */}
-      <section className="bg-offwhite py-16 px-6 border-b border-light/50">
-        <div className="max-w-5xl mx-auto text-center">
-          <p className="uppercase tracking-[0.25em] text-sm text-secondary mb-3 font-semibold">
-            Conseils & informations
-          </p>
-          <h1 className="text-4xl md:text-5xl font-bold text-primary">
-            Blog
-          </h1>
-          <p className="mt-5 text-lg text-graywarm max-w-2xl mx-auto leading-relaxed">
-            Articles de conseils sur l'ostéopathie nourrisson, la grossesse, le drainage Renata França et la santé naturelle — par Hilary Farid, ostéopathe D.O.
-          </p>
-        </div>
+      <section className="mx-auto w-full max-w-[1120px] px-5 pb-10 pt-2 md:px-8 lg:pb-[88px] lg:pt-8 xl:px-0">
+        <ul className="lg:grid lg:grid-cols-2 lg:gap-x-16">
+          {autres.map((a) => (
+            <li key={a.slug} className="border-b border-sable-filet">
+              <Link href={`/blog/${a.slug}`} className="group flex flex-col gap-2 py-6 lg:py-8">
+                <span className="text-[14px] font-semibold text-[#8A5A30]">{a.category} · {a.readTime} de lecture</span>
+                <h2 className="!text-[24px] !leading-[1.2] decoration-1 underline-offset-4 group-hover:underline lg:!text-[28px]">{nb(a.title)}</h2>
+                <span className="text-[16px] leading-normal lg:text-[17px]">{nb(a.resume)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Articles grid */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
-            {articles.map((article) => {
-              const colors = categoryColors[article.category] || categoryColors.Nourrisson;
-              return (
-                <Link
-                  key={article.slug}
-                  href={`/blog/${article.slug}`}
-                  className="group block bg-offwhite rounded-2xl border border-light/60 overflow-hidden hover:border-secondary/40 hover:shadow-lg transition-all"
-                >
-                  {/* Category stripe */}
-                  <div className={`${colors.bg} ${colors.border} border-b px-6 py-3 flex items-center justify-between`}>
-                    <span className={`${colors.text} text-xs font-bold uppercase tracking-wider`}>
-                      {article.category}
-                    </span>
-                    <span className="text-graywarm text-sm md:text-xs">{article.readTime} de lecture</span>
-                  </div>
-
-                  <div className="p-6">
-                    <p className="text-sm md:text-xs text-graywarm mb-3">{formatDate(article.date)}</p>
-                    <h2 className="text-xl font-bold text-primary group-hover:text-secondary transition-colors leading-snug">
-                      {article.title}
-                    </h2>
-                    <p className="mt-3 text-graywarm text-sm leading-relaxed line-clamp-3">
-                      {article.excerpt}
-                    </p>
-                    <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-secondary">
-                      Lire l'article →
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+      <Section ton="sable" titre="Une question ? Prenez RDV">
+        <P>Consultations à Sèvres et à Paris 15.</P>
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
+          <BookButton />
+          <TextLink href="/osteopathie" className="md:self-center">Voir les spécialités</TextLink>
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 px-6 bg-light text-center">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-primary">Une question ? Prenez RDV</h2>
-          <p className="mt-3 text-graywarm">Consultations à Sèvres (92310) et Paris 15 (75015).</p>
-          <div className="mt-6 flex flex-wrap gap-4 justify-center">
-            <button type="button" className="trigger-booking-modal bg-doctolib text-white px-8 py-3 rounded-full font-bold shadow-md hover:bg-doctolib-dark transition-all">
-              Prendre RDV Doctolib
-            </button>
-            <Link href="/osteopathie" className="inline-flex items-center px-8 py-3 rounded-full font-bold text-primary bg-white border border-light/80 hover:bg-offwhite transition-colors">
-              Nos spécialités
-            </Link>
-          </div>
-        </div>
-      </section>
-    </main>
+      </Section>
+    </>
   );
 }

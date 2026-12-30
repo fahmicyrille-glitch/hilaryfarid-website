@@ -4,6 +4,9 @@
 export const articles = [
   {
     slug: "freins-restrictifs-nourrisson",
+    titreCourt: "Freins restrictifs chez le nourrisson",
+    photo: { src: "/osteopathie/nour.webp", alt: "Nourrisson allongé sur le ventre", cadrage: "object-center" },
+    resume: "Comment l'ostéopathie prépare et accompagne votre bébé avant et après la section.",
     title: "Freins restrictifs chez le nourrisson : rôle de l'ostéopathie",
     description:
       "Frein de langue, frein de lèvre : comment l'ostéopathie aide votre bébé avant et après la frénectomie. Allaitement difficile, succion, clics.",
@@ -164,11 +167,13 @@ export const articles = [
 
   {
     slug: "plagiocephalie-nourrisson-osteopathe",
+    titreCourt: "Plagiocéphalie positionnelle",
+    photo: { src: "/osteopathie/baby_1.webp", alt: "Soin d'ostéopathie sur la tête d'un nourrisson", cadrage: "object-center" },
+    resume: "Elle touche près d'un nourrisson sur deux. L'intérêt d'une prise en charge précoce.",
     title: "Plagiocéphalie positionnelle : l'ostéopathie peut-elle aider votre bébé ?",
     description:
       "Tête plate du nourrisson : comprendre la plagiocéphalie positionnelle et le rôle précoce de l'ostéopathie. Avant 4 mois, résultats remarquables.",
-    excerpt:
-      "La plagiocéphalie positionnelle touche près d'un nourrisson sur deux. Contrairement aux idées reçues, une prise en charge précoce par l'ostéopathie peut permettre une correction significative sans casque.",
+    excerpt: "Elle touche près d'un nourrisson sur deux. L'intérêt d'une prise en charge précoce.",
     image: "/osteopathie/nour.webp",
     date: "2026-06-07",
     category: "Nourrisson",
@@ -309,6 +314,9 @@ export const articles = [
 
   {
     slug: "drainage-renata-franca-methode",
+    titreCourt: "Drainage Renata França",
+    photo: { src: "/drainage/carousel/drainage-jambes.webp", alt: "Drainage des jambes", cadrage: "object-[40%_40%]" },
+    resume: "Créée par la thérapeute brésilienne Renata França, cette méthode de massage drainant, c'est quoi exactement ?",
     title: "Drainage Lymphatique Renata França : Le Guide 2026",
     description:
       "Drainage lymphatique Renata França à Sèvres & Paris 15 : bienfaits, déroulement, tarifs et différence avec le drainage médical remboursé.",
@@ -322,7 +330,7 @@ export const articles = [
     sections: [
       {
         type: "intro",
-        text: "Vous avez entendu parler du drainage Renata França et vous vous demandez ce que c'est vraiment ? Cette méthode venue du Brésil a conquis l'Europe en quelques années grâce à ses résultats immédiats sur les jambes lourdes, la rétention d'eau et la silhouette. Voici tout ce que vous devez savoir.",
+        text: "Vous avez entendu parler du drainage Renata França et vous vous demandez ce que c'est vraiment ? Voici tout ce que vous devez savoir.",
       },
       {
         type: "h2",
@@ -362,8 +370,8 @@ export const articles = [
       {
         type: "ul",
         items: [
-          "Réduction rapide des gonflements et de la sensation de jambes lourdes (résultats perceptibles dès la 1ère séance)",
-          "Élimination de la rétention d'eau (œdèmes légers, gonflements matinaux)",
+          "Sensation de jambes plus légères",
+          "Moins de gonflements et de rétention d'eau",
           "Action sur la cellulite aqueuse (aspect peau d'orange lié à la rétention)",
           "Amélioration de la circulation lymphatique générale",
           "Effet détox et stimulation du système immunitaire",
@@ -427,7 +435,7 @@ export const articles = [
       },
       {
         type: "p",
-        text: "Les résultats en termes de légèreté sont immédiats dès la 1ère séance. Pour un effet durable et visible sur la silhouette, un cycle de 5 séances espacées d'une semaine est recommandé, puis un entretien mensuel.",
+        text: "La sensation de légèreté est souvent ressentie dès la première séance. Pour un effet plus durable, un cycle de 5 séances espacées d'une semaine est recommandé, puis un entretien mensuel.",
       },
       {
         type: "faq",
@@ -455,11 +463,13 @@ export const articles = [
 
   {
     slug: "coliques-nourrisson-osteopathie",
+    titreCourt: "Coliques du nourrisson",
+    photo: { src: "/osteopathie/nour.webp", alt: "Nourrisson allongé sur le ventre", cadrage: "object-center" },
+    resume: "Les coliques concernent 20 % des bébés. Pourquoi et comment les accompagner.",
     title: "Coliques du nourrisson : comment l'ostéopathie peut aider",
     description:
       "Pleurs inconsolables, ventre dur, jambes repliées : les coliques épuisent les parents. Causes, rôle de l'ostéopathe et quand consulter.",
-    excerpt:
-      "Les coliques du nourrisson concernent 20 % des bébés. Épuisantes pour les parents, elles répondent souvent très bien à l'ostéopathie — parfois en une à deux séances. Voici pourquoi et comment.",
+    excerpt: "Les coliques concernent 20 % des bébés. Pourquoi et comment les accompagner.",
     image: "/osteopathie/nour.webp",
     date: "2026-06-07",
     category: "Nourrisson",
@@ -573,6 +583,9 @@ export const articles = [
   },
   {
     slug: "osteopathie-femme-enceinte-grossesse",
+    titreCourt: "Ostéopathie pendant la grossesse",
+    photo: { src: "/osteopathie/pregment.webp", alt: "Femme enceinte en consultation d'ostéopathie", cadrage: "object-center" },
+    resume: "Un accompagnement à chaque trimestre, jusqu'à la récupération post-partum.",
     title: "Ostéopathie pendant la grossesse : bienfaits, sécurité et quand consulter",
     description:
       "Lombalgies, sciatique, reflux… L'ostéopathie soulage les inconforts de la grossesse et prépare à l'accouchement. Le guide trimestre par trimestre.",

@@ -64,10 +64,13 @@ export function BookButton({ children, lang = "fr", className = "" }) {
   );
 }
 
-const CONTOUR = `${BOUTON} border-[1.5px] border-lien text-lien hover:bg-lien hover:text-white`;
+/** Bouton brun : carte cadeau et envoi des formulaires (le bleu est réservé aux RDV). */
+export const BOUTON_BRUN = `${BOUTON} bg-brun text-offwhite hover:bg-lien`;
+
+export const BOUTON_CONTOUR = `${BOUTON} border-[1.5px] border-lien text-lien hover:bg-lien hover:text-white`;
 
 export function OutlineLink({ href, children, className = "" }) {
-  const cls = `${CONTOUR} ${className}`;
+  const cls = `${BOUTON_CONTOUR} ${className}`;
   return /^https?:/.test(href) ? (
     <a href={href} target="_blank" rel="noreferrer" className={cls}>{children}</a>
   ) : (
@@ -154,7 +157,7 @@ export function Breadcrumb({ items, lang = "fr" }) {
 }
 
 /** Ligne de note : « ★ 4,9/5 sur Google 88 avis | 160 € la séance ». */
-export function RatingLine({ rating = GLOBAL, prix, lang = "fr" }) {
+export function RatingLine({ rating = GLOBAL, prix, detail, lang = "fr" }) {
   const en = lang === "en";
   return (
     <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[15px] text-brun lg:text-[17px]">
@@ -162,7 +165,7 @@ export function RatingLine({ rating = GLOBAL, prix, lang = "fr" }) {
         <Etoile />
         {note(rating.ratingValue, lang)}/5 {en ? "on Google" : "sur Google"}
       </span>
-      <span>{rating.reviewCount} {en ? "reviews" : "avis"}</span>
+      <span>{detail ?? `${rating.reviewCount} ${en ? "reviews" : "avis"}`}</span>
       {prix && (
         <>
           <span aria-hidden="true" className="text-[#A08C7C]">|</span>
@@ -176,21 +179,23 @@ export function RatingLine({ rating = GLOBAL, prix, lang = "fr" }) {
 /**
  * Haut de page. Téléphone : photo pleine largeur puis texte. À partir de 768 px :
  * texte à gauche, photo à droite. Aucune animation (LCP).
+ * `visuel` remplace la photo (carte cadeau dessinée).
  * `cadre` règle la hauteur sur téléphone et le cadrage (classes Tailwind entières).
  */
-export function Hero({ photo, alt, cadre = "h-[330px] object-center", titre, intro, children, pied, haut }) {
+export function Hero({ photo, alt, cadre = "h-[330px] object-center", titre, intro, children, pied, haut, id, visuel }) {
   const [hauteur, position] = decoupe(cadre);
   return (
     <>
       {haut}
-      <section className="md:py-10 lg:py-14">
+      <section id={id} className="md:py-10 lg:py-14">
         <div className="mx-auto grid w-full max-w-[1120px] md:grid-cols-2 md:items-center md:gap-10 md:px-8 lg:gap-16 xl:px-0">
           {photo && (
             <div className={`relative w-full overflow-hidden ${hauteur} md:order-2 md:h-[440px] md:rounded-2xl lg:h-[520px]`}>
               <Image src={photo} alt={alt} fill priority sizes="(min-width: 1184px) 528px, (min-width: 768px) 46vw, 100vw" className={`object-cover ${position}`} />
             </div>
           )}
-          <div className={`flex flex-col gap-4 px-5 pb-10 pt-7 md:px-0 md:py-0 lg:gap-6 ${photo ? "" : "md:col-span-2 md:max-w-[760px]"}`}>
+          {visuel}
+          <div className={`flex flex-col gap-4 px-5 pb-10 pt-7 md:px-0 md:py-0 lg:gap-6 ${photo || visuel ? "" : "md:col-span-2 md:max-w-[760px]"}`}>
             <h1 className="text-brun">{nb(titre)}</h1>
             {intro && <P className="!leading-[1.55]">{intro}</P>}
             {children}
@@ -335,12 +340,13 @@ export function Paires({ lignes, filet = "bleu" }) {
   );
 }
 
-export function CheckList({ items, colonnes = false }) {
+/** Liste à coches ; `neutre` remplace la coche par un tiret (contre-indications, signes d'alerte). */
+export function CheckList({ items, colonnes = false, neutre = false }) {
   return (
     <ul className={`grid gap-2.5 ${colonnes ? "md:grid-cols-2 md:gap-x-10" : ""}`}>
       {items.map((t) => (
         <li key={typeof t === "string" ? t : t.key} className="flex gap-3 text-[16px] leading-normal lg:text-[17px]">
-          <Coche />
+          {neutre ? <span aria-hidden="true" className="mt-[11px] h-0.5 w-4 shrink-0 bg-accent" /> : <Coche />}
           <span className="max-w-[65ch]">{nb(t)}</span>
         </li>
       ))}
@@ -443,6 +449,33 @@ export function GiftBlock({ lang = "fr", placement = "bloc_drainage", colle = tr
         </GiftCardLink>
       </aside>
     </div>
+  );
+}
+
+/** Choix du cabinet pour le drainage : adresse, prix et lien vers la page du cabinet. */
+export function CabinetCards({ lang = "fr" }) {
+  const en = lang === "en";
+  const cartes = [
+    ["paris15", en ? "28 rue Letellier, metro Commerce" : "28 rue Letellier, métro Commerce"],
+    ["sevres", en ? "104 Grande Rue, bus 426 and 171" : "104 Grande Rue, bus 426 et 171"],
+  ];
+  return (
+    <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
+      {cartes.map(([cle, acces]) => (
+        <li key={cle}>
+          <Link href={`${en ? "/en" : ""}/drainage/${cle}`} className="group flex items-center justify-between gap-3.5 rounded-2xl bg-offwhite p-5 lg:p-8">
+            <span className="flex flex-col gap-0.5">
+              <span className="font-titres text-[24px] leading-[1.2] text-brun decoration-1 underline-offset-4 group-hover:underline lg:text-[30px]">{CLINICS[cle].label}</span>
+              <span className="text-[15px] lg:text-[17px]">{acces}</span>
+            </span>
+            <span className="flex items-center gap-3">
+              <span className="whitespace-nowrap font-titres text-[26px] leading-none text-brun lg:text-[34px]">{euros(CLINICS[cle].prices.drainage, lang)}</span>
+              <Chevron />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

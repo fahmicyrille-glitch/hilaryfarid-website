@@ -1,87 +1,111 @@
 // src/components/ReviewsPage.jsx — contenu de /temoignages et /en/temoignages (composant serveur)
-import { FadeIn, HeroMotion } from "@/components/MotionWrapper";
-import BackToTop from "@/components/BackToTop";
-import ReviewsBrowser from "@/components/ReviewsBrowser";
-import { CLINICS, clinicSchema, ratingFr } from "@/config/siteConfig";
+import { BookButton, Breadcrumb, Hero, JsonLd, OutlineLink, RatingLine, Section, note } from "@/components/ui";
+import { CLINICS, clinicSchema } from "@/config/siteConfig";
+import { GOOGLE_REVIEWS, reviewDateEn } from "@/data/googleReviews";
+import { nb } from "@/lib/typo";
 
 const T = {
   fr: {
+    home: ["Accueil", "/"],
+    crumb: "Témoignages",
     h1: "Témoignages de patients",
     intro: "Des avis laissés sur Google par des patients venus en ostéopathie aux cabinets de Paris 15 et de Sèvres.",
-    book: "Prendre RDV Doctolib",
-    title: "Sélection d'avis Google 5 étoiles",
-    rating: (c) => `${ratingFr(c.rating.ratingValue)}/5, ${c.rating.reviewCount} avis Google`,
+    count: (n) => `${n} avis Google`,
+    more: (n) => `Voir ${n} autres avis`,
+    google: "Voir sur Google",
     ctaTitle: "Vous souhaitez partager votre expérience ?",
     ctaText: "Votre avis aide d'autres patients à faire leur choix.",
     cta: "Laisser un avis Google",
   },
   en: {
+    home: ["Home", "/en"],
+    crumb: "Testimonials",
     h1: "Patient Testimonials",
     intro: "Reviews left on Google by osteopathy patients of the Paris 15 and Sèvres clinics.",
-    book: "Book via Doctolib",
-    title: "A selection of 5-star Google reviews",
-    rating: (c) => `${c.rating.ratingValue}/5, ${c.rating.reviewCount} Google reviews`,
+    count: (n) => `${n} Google reviews`,
+    more: (n) => `See ${n} more reviews`,
+    google: "See on Google",
     ctaTitle: "Would you like to share your experience?",
     ctaText: "Your review helps other patients make their choice.",
     cta: "Leave a Google review",
   },
 };
 
+// Avis visibles avant « Voir N autres avis » : les plus récents, hors textes très longs
+const VISIBLES = { paris15: 5, sevres: 4 };
+const LONG = 350;
+
+function Avis({ review, lang, t }) {
+  return (
+    <figure data-review={review.id} className="flex flex-col gap-1.5 border-b border-sable-filet py-5 lg:py-7">
+      <blockquote lang="fr" data-review-text className="max-w-[65ch] text-[17px] leading-normal text-brun">
+        «{"\u00a0"}{nb(review.text)}{"\u00a0"}»
+      </blockquote>
+      <figcaption className="flex flex-wrap items-center gap-x-4 text-[14px] text-discret">
+        <span>
+          <span data-review-author>{review.author}</span>, <span data-review-date>{lang === "en" ? reviewDateEn(review.date) : review.date}</span>
+          {lang === "en" && <span className="italic"> – Original review in French</span>}
+        </span>
+        <a
+          href={CLINICS[review.cabinet].googleReviewsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-[44px] items-center text-lien underline underline-offset-4 hover:text-brun"
+        >
+          {t.google}
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
+const GRILLE = "lg:grid lg:grid-cols-2 lg:gap-x-16";
+
 export default function ReviewsPage({ lang = "fr" }) {
   const t = T[lang];
   return (
-    <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(["paris15", "sevres"].map((k) => clinicSchema(k, { withRating: true }))),
-        }}
-      />
+    <>
+      <JsonLd data={["paris15", "sevres"].map((k) => clinicSchema(k, { withRating: true }))} />
+      <Hero haut={<Breadcrumb lang={lang} items={[t.home, [t.crumb]]} />} titre={t.h1} intro={t.intro}>
+        <RatingLine lang={lang} />
+        <BookButton lang={lang} />
+      </Hero>
 
-      <section className="bg-primary text-offwhite relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.14] pointer-events-none bg-[radial-gradient(circle_at_top,_#ffffff_0,_transparent_55%)]" />
-        <div className="relative z-10 max-w-5xl mx-auto px-6 py-16 md:py-20 text-center">
-          <HeroMotion>
-            <h1 className="text-4xl md:text-5xl font-semibold">{t.h1}</h1>
-            <p className="mt-4 text-light text-lg max-w-2xl mx-auto">{t.intro}</p>
-            <div className="mt-8">
-              <button
-                type="button"
-                className="trigger-booking-modal inline-flex items-center gap-2 bg-doctolib text-white px-8 py-4 rounded-full font-semibold text-sm md:text-base shadow-xl hover:bg-doctolib-dark transition-all transform hover:-translate-y-1"
-              >
-                {t.book}
-              </button>
+      {["paris15", "sevres"].map((k) => {
+        const { label, rating } = CLINICS[k];
+        const avis = GOOGLE_REVIEWS.filter((r) => r.cabinet === k);
+        const debut = avis.filter((r) => r.text.length <= LONG).slice(0, VISIBLES[k]);
+        const suite = avis.filter((r) => !debut.includes(r));
+        return (
+          <Section key={k} ton={k === "paris15" ? "sable" : "clair"} className="[&_.flex]:lg:gap-y-4">
+            <div className="flex items-end justify-between gap-4">
+              <h2>{label}</h2>
+              <p className="text-right">
+                <span className="block font-titres text-[38px] leading-none text-[#8A5A30] lg:text-[56px]">{note(rating.ratingValue, lang)}/5</span>
+                <span className="text-[14px] text-discret">{t.count(rating.reviewCount)}</span>
+              </p>
             </div>
-          </HeroMotion>
-        </div>
-      </section>
+            <div>
+              <div className={GRILLE}>
+                {debut.map((r) => <Avis key={r.id} review={r} lang={lang} t={t} />)}
+              </div>
+              <details className="group">
+                <summary className="flex min-h-[56px] items-center text-[16px] font-semibold text-lien underline underline-offset-4 hover:text-brun group-open:hidden">
+                  {t.more(suite.length)}
+                </summary>
+                <div className={GRILLE}>
+                  {suite.map((r) => <Avis key={r.id} review={r} lang={lang} t={t} />)}
+                </div>
+              </details>
+            </div>
+          </Section>
+        );
+      })}
 
-      <section className="py-14 md:py-16 px-6 max-w-6xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-semibold text-primary text-center">{t.title}</h2>
-        <ul className="mt-4 flex flex-col sm:flex-row justify-center gap-x-8 gap-y-1 text-center text-graywarm">
-          {["paris15", "sevres"].map((k) => (
-            <li key={k}><strong className="text-primary">{CLINICS[k].label}</strong>{lang === "en" ? ": " : " : "}{t.rating(CLINICS[k])}</li>
-          ))}
-        </ul>
-        <ReviewsBrowser lang={lang} />
-      </section>
-
-      <FadeIn>
-        <section className="py-20 text-center px-6 bg-light">
-          <h2 className="text-3xl font-semibold text-primary">{t.ctaTitle}</h2>
-          <p className="mt-3 text-graywarm max-w-xl mx-auto">{t.ctaText}</p>
-          <a
-            href="https://g.page/r/CdYpGglMJd2KEAE/review"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-block bg-primary text-offwhite font-semibold px-10 py-4 rounded-lg hover:bg-secondary transition"
-          >
-            {t.cta}
-          </a>
-        </section>
-      </FadeIn>
-
-      <BackToTop />
-    </main>
+      <Section ton="sable" titre={t.ctaTitle}>
+        <p className="max-w-[65ch]">{t.ctaText}</p>
+        <OutlineLink href="https://g.page/r/CdYpGglMJd2KEAE/review">{t.cta}</OutlineLink>
+      </Section>
+    </>
   );
 }

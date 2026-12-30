@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 
+// Ordinateur seulement : sur téléphone, le bas de l'écran est pris par StickyBar.
 export default function BackToTop() {
   const [show, setShow] = useState(false);
   const pathname = usePathname();
@@ -25,18 +26,7 @@ export default function BackToTop() {
   return (
     <button
       onClick={handleBackToTop}
-      className="
-        fixed z-40
-        /* POSITION MOBILE : tout en haut de la pile (au-dessus du tél) */
-        bottom-40 right-4
-        /* POSITION DESKTOP : en bas à droite classique */
-        md:bottom-8 md:right-8
-        bg-primary text-offwhite
-        w-10 h-10 rounded-full shadow-lg
-        flex items-center justify-center
-        text-lg
-        hover:bg-secondary transition
-      "
+      className="fixed bottom-8 right-8 z-40 hidden h-11 w-11 items-center justify-center rounded-xl bg-brun text-lg text-offwhite transition-colors hover:bg-lien lg:flex"
       aria-label={isEn ? "Back to top" : "Revenir en haut de la page"}
     >
       ↑
