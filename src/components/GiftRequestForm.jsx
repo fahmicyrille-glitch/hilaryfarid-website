@@ -54,6 +54,7 @@ const T = {
     dedicace: "Message de dédicace (optionnel)",
     dedicaceHelp: `${DEDICACE_MAX} caractères maximum`,
     date: "Date d'envoi souhaitée (optionnel)",
+    dateHelp: "Par exemple avant un anniversaire",
     submit: "Demander ma carte cadeau",
     sending: "Envoi en cours…",
     reassurance: "Réponse de Hilary sous 24 h.",
@@ -82,6 +83,7 @@ const T = {
     dedicace: "Personal message (optional)",
     dedicaceHelp: `${DEDICACE_MAX} characters maximum`,
     date: "Preferred sending date (optional)",
+    dateHelp: "For example before a birthday",
     submit: "Request my gift card",
     sending: "Sending…",
     reassurance: "Hilary replies within 24 hours.",
@@ -352,13 +354,16 @@ export default function GiftRequestForm({ isEn = false }) {
             aria-describedby="gr-dedicace-help"
             className={CHAMP}
           />
-          <p id="gr-dedicace-help" className="sr-only">{t.dedicaceHelp}</p>
+          <p id="gr-dedicace-help" className="mt-1.5 text-[14px] text-discret">
+            {t.dedicaceHelp} ({dedicace.length}/{DEDICACE_MAX})
+          </p>
         </div>
 
         {/* Date d'envoi souhaitée (optionnel) */}
         <div>
           <label htmlFor="gr-date" className={LIBELLE}>{t.date}</label>
-          <input id="gr-date" name="Date d'envoi souhaitée" type="date" className={CHAMP} />
+          <input id="gr-date" name="Date d'envoi souhaitée" type="date" aria-describedby="gr-date-help" className={CHAMP} />
+          <p id="gr-date-help" className="mt-1.5 text-[14px] text-discret">{t.dateHelp}</p>
         </div>
 
         <div>
@@ -376,11 +381,12 @@ export default function GiftRequestForm({ isEn = false }) {
               t.submit
             )}
           </button>
-          <p className="mt-4 text-[14px] leading-normal text-discret">
-            {t.reassurance} {t.privacy}{" "}
+          <p className="mt-4 text-[16px] font-semibold text-brun">{t.reassurance}</p>
+          <p className="mt-2 text-[14px] leading-normal text-discret">
+            {t.privacy}{" "}
             <Link href={t.privacyHref} className="text-lien underline underline-offset-2 hover:text-brun">
               {t.privacyLink}
-            </Link>.
+            </Link>
           </p>
         </div>
       </form>

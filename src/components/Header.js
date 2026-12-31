@@ -173,7 +173,12 @@ export default function Header() {
   const Logo = (
     <Link href={home} onClick={closeAll} className="flex shrink-0 items-center gap-2.5 text-brun" aria-label={isEn ? "Hilary Farid, back to home" : "Hilary Farid, retour à l'accueil"}>
       <Image src="/hilary-logo.svg" alt="" width={44} height={44} priority className="h-11 w-11 object-contain" />
-      <span className="font-titres text-[20px] min-[1100px]:text-[22px]">Hilary Farid</span>
+      <span className="flex flex-col leading-tight">
+        <span className="font-titres text-[20px] min-[1100px]:text-[22px]">Hilary Farid</span>
+        <span className="hidden max-w-[170px] text-[12px] leading-[1.3] text-discret xl:block">
+          {isEn ? "Osteopath D.O. – Renata França Lymphatic Drainage" : "Ostéopathe DO – Drainage Lymphatique Renata França"}
+        </span>
+      </span>
     </Link>
   );
 

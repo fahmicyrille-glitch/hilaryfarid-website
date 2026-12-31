@@ -18,7 +18,7 @@ import {
   ratingFr,
 } from "@/config/siteConfig";
 import { GOOGLE_REVIEWS, reviewDateEn } from "@/data/googleReviews";
-import { nb } from "@/lib/typo";
+import { nb, nbTitre } from "@/lib/typo";
 
 export const WRAP = "mx-auto w-full max-w-[1120px] px-5 md:px-8 xl:px-0";
 const TEXTE = "max-w-[65ch] lg:text-[18px]";
@@ -78,19 +78,13 @@ export function OutlineLink({ href, children, className = "" }) {
   );
 }
 
-export function Itineraire({ cabinet, lang = "fr" }) {
-  return (
-    <div>
-      <OutlineLink href={CLINICS[cabinet].mapsUrl}>{lang === "en" ? "Get directions" : "Voir l'itinéraire"}</OutlineLink>
-    </div>
-  );
-}
-
+const LIEN = "inline-flex min-h-[44px] items-center self-start text-[16px] font-semibold text-lien underline underline-offset-4 hover:text-brun";
 export function TextLink({ href, children, className = "" }) {
-  return (
-    <Link href={href} className={`inline-flex min-h-[44px] items-center self-start text-[16px] font-semibold text-lien underline underline-offset-4 hover:text-brun ${className}`}>
-      {children}
-    </Link>
+  const cls = `${LIEN} ${className}`;
+  return /^https?:/.test(href) ? (
+    <a href={href} target="_blank" rel="noreferrer" className={cls}>{children}</a>
+  ) : (
+    <Link href={href} className={cls}>{children}</Link>
   );
 }
 
@@ -107,7 +101,7 @@ export function TextLink({ href, children, className = "" }) {
 export function Section({ ton = "clair", id, titre, sous, split = false, etroit = false, colle = false, children, className = "" }) {
   const tete = (titre || sous) && (
     <div className="flex flex-col gap-4">
-      {titre && <h2>{nb(titre)}</h2>}
+      {titre && <h2>{nbTitre(titre)}</h2>}
       {sous}
     </div>
   );
@@ -132,6 +126,10 @@ export function Section({ ton = "clair", id, titre, sous, split = false, etroit 
 }
 
 export const P = ({ children, className = "" }) => <p className={`${TEXTE} ${className}`}>{nb(children)}</p>;
+/** Surtitre : petite ligne au-dessus d'un titre. */
+export const Surtitre = ({ children, className = "" }) => (
+  <p className={`text-[14px] font-semibold leading-snug text-[#8A5A30] lg:text-[16px] ${className}`}>{nb(children)}</p>
+);
 export const Petit = ({ children, className = "" }) => (
   <p className={`max-w-[65ch] text-[14px] leading-normal text-discret ${className}`}>{nb(children)}</p>
 );
@@ -156,16 +154,23 @@ export function Breadcrumb({ items, lang = "fr" }) {
   );
 }
 
-/** Ligne de note : « ★ 4,9/5 sur Google 88 avis | 160 € la séance ». */
-export function RatingLine({ rating = GLOBAL, prix, detail, lang = "fr" }) {
+/**
+ * Ligne de note : « 4,9/5 sur Google (88 avis) », ou « 4,9/5 · 88 avis Google » avec `point`.
+ * @param suite texte ajouté après le nombre d'avis, dans la parenthèse
+ * @param prix  prix affiché près du bouton
+ */
+export function RatingLine({ rating = GLOBAL, prix, suite = "", point = false, lang = "fr" }) {
   const en = lang === "en";
+  const n = rating.reviewCount;
+  const texte = point
+    ? ` · ${n} ${en ? "Google reviews" : "avis Google"}`
+    : ` ${en ? "on Google" : "sur Google"} (${n} ${en ? "reviews" : "avis"}${suite})`;
   return (
     <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[15px] text-brun lg:text-[17px]">
-      <span className="inline-flex items-center gap-1.5 font-semibold">
-        <Etoile />
-        {note(rating.ratingValue, lang)}/5 {en ? "on Google" : "sur Google"}
+      <span className="inline-flex items-start gap-1.5">
+        <span className="mt-[3px] shrink-0"><Etoile /></span>
+        <span><strong className="font-semibold">{note(rating.ratingValue, lang)}/5</strong>{texte}</span>
       </span>
-      <span>{detail ?? `${rating.reviewCount} ${en ? "reviews" : "avis"}`}</span>
       {prix && (
         <>
           <span aria-hidden="true" className="text-[#A08C7C]">|</span>
@@ -179,10 +184,10 @@ export function RatingLine({ rating = GLOBAL, prix, detail, lang = "fr" }) {
 /**
  * Haut de page. Téléphone : photo pleine largeur puis texte. À partir de 768 px :
  * texte à gauche, photo à droite. Aucune animation (LCP).
- * `visuel` remplace la photo (carte cadeau dessinée).
+ * `sur` : surtitre. `visuel` remplace la photo (carte cadeau dessinée).
  * `cadre` règle la hauteur sur téléphone et le cadrage (classes Tailwind entières).
  */
-export function Hero({ photo, alt, cadre = "h-[330px] object-center", titre, intro, children, pied, haut, id, visuel }) {
+export function Hero({ photo, alt, cadre = "h-[330px] object-center", sur, titre, intro, children, pied, haut, id, visuel }) {
   const [hauteur, position] = decoupe(cadre);
   return (
     <>
@@ -196,10 +201,11 @@ export function Hero({ photo, alt, cadre = "h-[330px] object-center", titre, int
           )}
           {visuel}
           <div className={`flex flex-col gap-4 px-5 pb-10 pt-7 md:px-0 md:py-0 lg:gap-6 ${photo || visuel ? "" : "md:col-span-2 md:max-w-[760px]"}`}>
-            <h1 className="text-brun">{nb(titre)}</h1>
+            {sur && <Surtitre className="-mb-1 lg:-mb-2">{sur}</Surtitre>}
+            <h1 className="text-brun">{nbTitre(titre)}</h1>
             {intro && <P className="!leading-[1.55]">{intro}</P>}
             {children}
-            {pied && <p className="text-center text-[14px] text-discret md:text-left lg:text-[15px]">{pied}</p>}
+            {pied && <p className="text-center text-[14px] text-discret md:text-left lg:text-[15px]">{nb(pied)}</p>}
           </div>
         </div>
       </section>
@@ -222,7 +228,7 @@ export function PhotoTexte({ photo, alt, cadre = "h-[330px] object-center", ton 
           <Image src={photo} alt={alt} fill sizes="(min-width: 1184px) 528px, (min-width: 768px) 46vw, 100vw" className={`object-cover ${position}`} />
         </div>
         <div className="flex flex-col gap-4 px-5 pb-11 pt-7 md:px-0 md:py-0 lg:gap-5">
-          {titre && <h2>{nb(titre)}</h2>}
+          {titre && <h2>{nbTitre(titre)}</h2>}
           {children}
         </div>
       </div>
@@ -230,13 +236,13 @@ export function PhotoTexte({ photo, alt, cadre = "h-[330px] object-center", ton 
   );
 }
 
-/** Deux photos du cabinet côte à côte. photos : [[src, alt], [src, alt]] */
-export function DeuxPhotos({ photos }) {
+/** Trois photos d'un cabinet, la première en grand sur téléphone. photos : [[src, alt], …] */
+export function Photos({ photos, className = "" }) {
   return (
-    <div className="mx-auto grid w-full max-w-[1120px] grid-cols-2 gap-2 md:gap-6 md:px-8 xl:px-0">
-      {photos.map(([src, alt]) => (
-        <div key={src} className="relative h-[210px] overflow-hidden md:h-[340px] md:rounded-2xl lg:h-[440px]">
-          <Image src={src} alt={alt} fill sizes="(min-width: 1184px) 548px, 50vw" className="object-cover" />
+    <div className={`grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-6 ${className}`}>
+      {photos.map(([src, alt], i) => (
+        <div key={src} className={`relative overflow-hidden rounded-[14px] md:h-[300px] md:rounded-2xl lg:h-[400px] ${i ? "h-[180px]" : "col-span-2 h-[240px] md:col-span-1"}`}>
+          <Image src={src} alt={alt} fill sizes="(min-width: 1184px) 360px, (min-width: 768px) 33vw, 100vw" className="object-cover" />
         </div>
       ))}
     </div>
@@ -262,25 +268,25 @@ export function PriceList({ lignes, lang = "fr" }) {
   );
 }
 
+// Libellés de la page Tarifs
 const PRIX_OSTEO = {
-  fr: [["Consultation adulte", null, "adult"], ["Nourrisson et enfant", "jusqu'à 12 ans", "child"], ["Maman + bébé", "offre post-accouchement", "postnatal"], ["Dimanche et jours fériés", null, "sunday"]],
-  en: [["Adult consultation", null, "adult"], ["Infant and child", "up to age 12", "child"], ["Mother + baby", "postnatal offer", "postnatal"], ["Sundays and public holidays", null, "sunday"]],
+  fr: { adult: "Adulte - Consultation d'ostéopathie", child: "Nourrisson et enfant (jusqu'à 12 ans) - Consultation d'ostéopathie", sunday: "Jours fériés et Dimanches - Consultation d'ostéopathie", postnatal: "Offre post-accouchement Maman + Bébé" },
+  en: { adult: "Adult — Osteopathy Consultation", child: "Infant & Child (up to 12) — Osteopathy Consultation", sunday: "Public Holidays & Sundays — Osteopathy Consultation", postnatal: "Post-Birth Package: Mother + Baby" },
 };
-/** Tarifs d'ostéopathie d'un cabinet (identiques aux deux adresses). cles : pour n'en garder que certains. */
-export const prixOsteo = ({ cabinet = "paris15", lang = "fr", cles } = {}) =>
-  PRIX_OSTEO[lang]
-    .filter(([, , cle]) => !cles || cles.includes(cle))
-    .map(([label, detail, cle]) => ({ label, detail, prix: CLINICS[cabinet].prices[cle] }));
+/** Tarifs d'ostéopathie (identiques aux deux adresses). cles : adult, child, sunday, postnatal. */
+export const prixOsteo = (cles, lang = "fr") =>
+  cles.map((cle) => ({ label: PRIX_OSTEO[lang][cle], prix: CLINICS.paris15.prices[cle] }));
 
-/** Étapes numérotées : [[titre, texte], …] */
+/** Étapes numérotées : [[titre, texte, surtitre?], …] */
 export function Steps({ etapes }) {
   return (
     <ol className={`grid gap-[22px] md:grid-cols-2 md:gap-8 ${etapes.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} lg:gap-10`}>
-      {etapes.map(([titre, texte], i) => (
+      {etapes.map(([titre, texte, sur], i) => (
         <li key={titre} className="flex gap-[18px] lg:flex-col lg:gap-3">
           <span aria-hidden="true" className="w-[30px] shrink-0 font-titres text-[34px] leading-none text-accent lg:text-[44px]">{i + 1}</span>
           <div className="flex flex-col gap-0.5 lg:gap-1.5">
-            <h3>{nb(titre)}</h3>
+            {sur && <Surtitre className="lg:!text-[15px]">{sur}</Surtitre>}
+            <h3>{nbTitre(titre)}</h3>
             <p className="text-[16px] leading-[1.55] lg:text-[17px]">{nb(texte)}</p>
           </div>
         </li>
@@ -289,16 +295,17 @@ export function Steps({ etapes }) {
   );
 }
 
-/** Liens en lignes, toute la ligne est cliquable : [[titre, texte, href], …] */
+/** Liens en lignes, toute la ligne est cliquable : [[titre, texte, href, libellé du lien?], …] */
 export function LinkRows({ liens, filet = "sable", colonnes = false }) {
   return (
     <ul className={`border-t ${FILETS[filet]} ${colonnes ? "lg:grid lg:grid-cols-2 lg:gap-x-16 lg:border-t-0" : ""}`}>
-      {liens.map(([titre, texte, href]) => (
+      {liens.map(([titre, texte, href, libelle]) => (
         <li key={href} className={`border-b ${FILETS[filet]}`}>
-          <Link href={href} className="group flex min-h-[60px] items-center justify-between gap-4 py-3.5 lg:py-5">
+          <Link href={href} className="group flex h-full min-h-[60px] items-center justify-between gap-4 py-3.5 lg:py-5">
             <span className="flex flex-col gap-0.5">
-              <span className="text-[18px] font-semibold leading-[1.35] text-brun decoration-1 underline-offset-4 group-hover:underline lg:text-[20px]">{nb(titre)}</span>
+              <span className="text-[18px] font-semibold leading-[1.35] text-brun decoration-1 underline-offset-4 group-hover:underline lg:text-[20px]">{nbTitre(titre)}</span>
               {texte && <span className="text-[15px] leading-[1.45] text-texte lg:text-[16px]">{nb(texte)}</span>}
+              {libelle && <span className="mt-1 text-[15px] font-semibold text-lien underline underline-offset-4">{libelle}</span>}
             </span>
             <span className="transition-transform group-hover:translate-x-1"><Chevron /></span>
           </Link>
@@ -308,30 +315,34 @@ export function LinkRows({ liens, filet = "sable", colonnes = false }) {
   );
 }
 
-/** Titres + textes séparés par un filet : [[titre, texte, id?], …] */
+/** Titres + textes séparés par un filet : [[titre, texte, liens?], …], liens : [[libellé, href], …] */
 export function InfoRows({ lignes, filet = "sable", colonnes = false }) {
   return (
     <div className={colonnes ? "lg:grid lg:grid-cols-2 lg:gap-x-16" : ""}>
-      {lignes.map(([titre, texte, id]) => (
+      {lignes.map(([titre, texte, liens]) => (
         <div
           key={titre}
-          id={id}
-          className={`flex flex-col gap-1 border-b py-[18px] ${FILETS[filet]} ${colonnes ? "first:pt-0 last:border-0 lg:!border-b lg:!pt-[18px]" : "first:pt-0 last:border-0 last:pb-0"}`}
+          className={`flex flex-col gap-1 border-b py-[18px] ${FILETS[filet]} first:pt-0 last:border-0 ${colonnes ? "lg:!border-b lg:!pt-[18px]" : "last:pb-0"}`}
         >
-          <h3>{nb(titre)}</h3>
+          <h3>{nbTitre(titre)}</h3>
           <p className="max-w-[65ch] text-[16px] leading-[1.55] lg:text-[17px]">{nb(texte)}</p>
+          {liens && (
+            <p className="flex flex-wrap gap-x-6">
+              {liens.map(([libelle, href]) => <TextLink key={href} href={href}>{libelle}</TextLink>)}
+            </p>
+          )}
         </div>
       ))}
     </div>
   );
 }
 
-/** Deux colonnes « repère / texte » séparées par un filet : [[repère, texte], …] */
-export function Paires({ lignes, filet = "bleu" }) {
+/** « Repère / texte » séparés par un filet : l'un sous l'autre sur téléphone, en colonnes ensuite (sauf `empile`). */
+export function Paires({ lignes, filet = "bleu", empile = false }) {
   return (
     <dl>
       {lignes.map(([repere, texte]) => (
-        <div key={repere} className={`grid grid-cols-[116px_minmax(0,1fr)] gap-x-4 border-b py-4 text-[16px] leading-normal last:border-0 md:grid-cols-[200px_minmax(0,1fr)] lg:text-[17px] ${FILETS[filet]}`}>
+        <div key={repere} className={`border-b py-4 text-[16px] leading-normal last:border-0 lg:text-[17px] ${empile ? "" : "md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-x-4"} ${FILETS[filet]}`}>
           <dt className="font-semibold text-brun">{repere}</dt>
           <dd className="max-w-[65ch]">{nb(texte)}</dd>
         </div>
@@ -374,104 +385,182 @@ export function Hours({ cabinet, lang = "fr", sombre = false }) {
 
 /* ---------- Avis Google ---------- */
 
-/** Extrait coupé à la fin d'une phrase ou d'un mot, terminé par « … ». */
-const extrait = (texte, fin) => {
-  if (!fin) return texte;
-  const i = texte.indexOf(fin);
-  return i < 0 ? texte : `${texte.slice(0, i + fin.length).replace(/[\s.,;]+$/, "")} …`;
+const AVIS = {
+  fr: { titre: "Sélection d'avis Google 5 étoiles", plus: (n) => `Voir ${n} autres avis`, moins: "Réduire les avis", google: "Voir sur Google", tous: "Tous les avis sélectionnés", page: "/temoignages", origine: "Des avis laissés sur Google par des patients venus en ostéopathie aux cabinets de Paris 15 et de Sèvres." },
+  en: { titre: "A selection of 5-star Google reviews", plus: (n) => `Show ${n} more reviews`, moins: "Show fewer reviews", google: "See on Google", tous: "All selected reviews", page: "/en/temoignages", origine: "Reviews left on Google by osteopathy patients of the Paris 15 and Sèvres clinics." },
 };
 
-/**
- * Avis sur fond sombre. avis : [[prénom, cabinet, finDeLExtrait?], …] ; le texte vient
- * mot pour mot de src/data/googleReviews.js.
- */
-export function Reviews({ id, titre, rating = GLOBAL, avis, lang = "fr", ville = false, drainage = false }) {
+/** « Paris 15 : 5/5 (24 avis) · Sèvres : 4,9/5 (64 avis) » */
+const notesCabinets = (lang) =>
+  ["paris15", "sevres"]
+    .map((k) => CLINICS[k])
+    .map(({ label, rating: r }) => (lang === "en" ? `${label}: ${r.ratingValue}/5 (${r.reviewCount} reviews)` : `${label} : ${ratingFr(r.ratingValue)}/5 (${r.reviewCount} avis)`))
+    .join(" · ");
+
+/** Un avis Google : texte exact, prénom, date, cabinet et lien vers la fiche. */
+export function Avis({ avis, lang = "fr", sombre = false }) {
   const en = lang === "en";
-  const liste = avis.map(([author, cabinet, fin]) => {
-    const r = GOOGLE_REVIEWS.find((x) => x.author === author && x.cabinet === cabinet);
-    if (!r) throw new Error(`Avis introuvable : ${author} (${cabinet})`);
-    return { ...r, texte: extrait(r.text, fin) };
-  });
-  const cols = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3" }[Math.min(3, liste.length)];
+  return (
+    <figure data-review={avis.id} className={`flex flex-col gap-2 border-t py-6 lg:py-8 ${sombre ? "border-[#655143]" : "border-sable-filet"}`}>
+      <blockquote lang="fr" data-review-text className={`max-w-[65ch] text-[17px] leading-normal ${sombre ? "text-offwhite" : "text-brun"}`}>
+        «{"\u00a0"}{nb(avis.text)}{"\u00a0"}»
+      </blockquote>
+      <figcaption className={`flex flex-col text-[14px] ${sombre ? "text-[#D9C4AF]" : "text-discret"}`}>
+        {en && <span className="italic">Original review in French</span>}
+        <span>
+          <span data-review-author className="font-semibold">{avis.author}</span> · <span data-review-date>{en ? reviewDateEn(avis.date) : avis.date}</span>
+        </span>
+        <span className="flex flex-wrap items-center gap-x-4">
+          {CLINICS[avis.cabinet].label}
+          <a
+            href={CLINICS[avis.cabinet].googleReviewsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`inline-flex min-h-[44px] items-center underline underline-offset-4 ${sombre ? "text-dore hover:text-offwhite" : "text-lien hover:text-brun"}`}
+          >
+            {AVIS[lang].google}
+          </a>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Liste d'avis : les premiers visibles, les autres dans « Voir N autres avis ». */
+export function ListeAvis({ avis, visibles = 3, lang = "fr", sombre = false }) {
+  const suite = avis.slice(visibles);
+  const cols = ["", "", "md:grid-cols-2"][Math.min(avis.length, 3)] ?? "md:grid-cols-2 lg:grid-cols-3";
+  const grille = `grid md:gap-x-10 lg:gap-x-12 ${cols}`;
+  return (
+    <div>
+      <div className={grille}>
+        {avis.slice(0, visibles).map((r) => <Avis key={r.id} avis={r} lang={lang} sombre={sombre} />)}
+      </div>
+      {suite.length > 0 && (
+        <details className="group">
+          <summary className={`inline-flex min-h-[48px] items-center text-[16px] font-semibold underline underline-offset-4 ${sombre ? "text-dore hover:text-offwhite" : "text-lien hover:text-brun"}`}>
+            <span className="group-open:hidden">{AVIS[lang].plus(suite.length)}</span>
+            <span className="hidden group-open:inline">{AVIS[lang].moins}</span>
+          </summary>
+          <div className={`mt-4 ${grille}`}>
+            {suite.map((r) => <Avis key={r.id} avis={r} lang={lang} sombre={sombre} />)}
+          </div>
+        </details>
+      )}
+    </div>
+  );
+}
+
+const LONG = 350;
+
+/**
+ * Avis Google sur fond sombre (texte de src/data/googleReviews.js, mot pour mot).
+ * @param avis     avis à afficher ; par défaut, tous ceux du `cabinet`
+ * @param premiers prénoms à montrer d'abord ; sinon les plus récents, hors textes très longs
+ * @param drainage rappelle que ces avis viennent de patients d'ostéopathie
+ */
+export function Reviews({ id, cabinet, avis, premiers, drainage = false, children, lang = "fr" }) {
+  const t = AVIS[lang];
+  const { label, rating } = cabinet ? CLINICS[cabinet] : { rating: GLOBAL };
+  const liste = avis ?? GOOGLE_REVIEWS.filter((r) => r.cabinet === cabinet);
+  const debut = premiers
+    ? premiers.map((nom) => liste.find((r) => r.author === nom))
+    : liste.filter((r) => r.text.length <= LONG).slice(0, 3);
+  const phrase = !cabinet
+    ? notesCabinets(lang)
+    : lang === "en"
+      ? `${label} clinic: ${rating.ratingValue}/5 on Google, ${rating.reviewCount} reviews.`
+      : `Cabinet de ${label} : ${ratingFr(rating.ratingValue)}/5 sur Google, ${rating.reviewCount} avis.`;
   return (
     <section id={id} className={`${TONS.sombre} py-11 md:py-16 lg:py-[88px]`}>
       <div className={`${WRAP} flex flex-col gap-[26px] lg:gap-12`}>
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="!text-offwhite">{titre ?? (en ? `${rating.reviewCount} Google reviews` : `${rating.reviewCount} avis Google`)}</h2>
-          <p className="whitespace-nowrap font-titres text-[44px] leading-none text-dore lg:text-[64px]">{note(rating.ratingValue, lang)}/5</p>
+        <div className="flex flex-col gap-3">
+          <h2 className="!text-offwhite">{nb(t.titre)}</h2>
+          <p className="text-[16px] text-dore lg:text-[18px]">{nb(phrase)}</p>
+          {drainage && <p className="text-[14px] leading-normal text-[#D9C4AF]">{nb(t.origine)}</p>}
         </div>
-        <div className={`grid gap-6 lg:gap-12 ${cols}`}>
-          {liste.map((r) => (
-            <figure key={r.id} data-review={r.id} className="flex flex-col gap-2 border-t border-[#655143] pt-6 first:border-0 first:pt-0 md:!border-t md:!pt-6">
-              <blockquote lang="fr" className="max-w-[65ch] text-[18px] leading-normal text-offwhite">«{"\u00a0"}{nb(r.texte)}{"\u00a0"}»</blockquote>
-              <figcaption className="text-[14px] text-[#D9C4AF]">
-                {r.author}, {en ? reviewDateEn(r.date) : r.date}
-                {ville && ` – ${CLINICS[r.cabinet].label}`}
-                {en && <span className="block italic">Original review in French</span>}
-              </figcaption>
-            </figure>
-          ))}
+        <ListeAvis avis={[...debut, ...liste.filter((r) => !debut.includes(r))]} lang={lang} sombre />
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
+          {children}
+          <TextLink href={t.page} className="!text-dore hover:!text-offwhite md:self-center">{t.tous}</TextLink>
         </div>
-        {drainage && (
-          <p className="text-[14px] leading-normal text-[#D9C4AF]">
-            {en ? "Reviews from osteopathy patients." : "Avis de patients venus en ostéopathie."}
-          </p>
-        )}
-        <TextLink href={en ? "/en/temoignages" : "/temoignages"} className="!text-dore hover:!text-offwhite">
-          {en ? "Read more reviews" : "Lire plus d'avis"}
-        </TextLink>
       </div>
     </section>
   );
 }
 
+/** Avis choisis par prénom et cabinet : [["Léa I.", "paris15"], …] */
+export const choixAvis = (choix) =>
+  choix.map(([author, cabinet]) => GOOGLE_REVIEWS.find((r) => r.author === author && r.cabinet === cabinet));
+
 /* ---------- Blocs récurrents ---------- */
 
-export function GiftBlock({ lang = "fr", placement = "bloc_drainage", colle = true }) {
-  const en = lang === "en";
+/** Appel à l'action de fin de page : titre, texte, bouton de rendez-vous et liens [[libellé, href], …]. */
+export function Cta({ id, ton = "sable", titre, texte, bouton, liens = [], lang = "fr", children }) {
   return (
-    <div className={`${WRAP} pb-11 lg:pb-[88px] ${colle ? "" : "pt-11 lg:pt-[88px]"}`}>
-      <aside className="flex flex-col gap-2.5 rounded-2xl bg-sable px-[22px] py-[26px] md:flex-row md:items-center md:justify-between md:gap-10 md:p-10 lg:px-14">
+    <Section id={id} ton={ton} titre={titre} className="[&_h2]:max-w-[22ch]">
+      {texte && <P>{texte}</P>}
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
+        <BookButton lang={lang}>{bouton}</BookButton>
+        {liens.map(([libelle, href]) => <TextLink key={href} href={href} className="md:self-center">{libelle}</TextLink>)}
+      </div>
+      {children}
+    </Section>
+  );
+}
+
+const CADEAU = {
+  fr: { sur: "Idée cadeau", titre: "Offrez un drainage Renata França", texte: "Une séance ou une cure de 5 séances, en carte cadeau envoyée par e-mail. Valable 12 mois, toute l'année.", seance: "Une séance", cure: "Cure de 5 séances", bouton: "Offrir un drainage", href: "/carte-cadeau" },
+  en: { sur: "Gift idea", titre: "Give a Renata França drainage session", texte: "A single session or a course of 5, as a gift card sent by email. Valid for 12 months, all year round.", seance: "Single session", cure: "Course of 5 sessions", bouton: "Give a drainage session", href: "/en/carte-cadeau" },
+};
+
+/** Lien vers la carte cadeau (suivi `carte_cadeau_click`), en bouton contour à partir de 768 px. */
+export const GiftLink = ({ href, placement, children }) => (
+  <GiftCardLink
+    href={href}
+    placement={placement}
+    className="inline-flex min-h-[44px] shrink-0 items-center self-start text-[16px] font-semibold text-lien underline underline-offset-4 hover:text-brun md:self-center md:rounded-xl md:border-[1.5px] md:border-lien md:px-7 md:py-3 md:no-underline md:hover:bg-lien md:hover:text-white"
+  >
+    {children}
+  </GiftCardLink>
+);
+
+/** Encart « Offrez un drainage ». cabinet : un seul prix ; sans cabinet : les deux. */
+export function GiftBlock({ cabinet, lang = "fr", placement = "bloc_drainage" }) {
+  const t = CADEAU[lang];
+  const seance = cabinet
+    ? euros(CLINICS[cabinet].prices.drainage, lang)
+    : ["paris15", "sevres"].map((k) => `${euros(CLINICS[k].prices.drainage, lang)} ${CLINICS[k].label}`).join(" · ");
+  return (
+    <div className={`${WRAP} py-11 lg:py-[88px]`}>
+      <aside aria-label={t.titre} className="flex flex-col gap-4 rounded-2xl bg-sable px-[22px] py-[26px] md:flex-row md:items-center md:justify-between md:gap-10 md:p-10 lg:px-14">
         <div className="flex flex-col gap-2.5">
-          <h2 className="!text-[26px] lg:!text-[34px]">{en ? "Give a Renata França drainage session" : "Offrez un drainage Renata França"}</h2>
-          <p className="max-w-[60ch] text-[16px] leading-[1.55] lg:text-[17px]">
-            {en
-              ? "A single session or a course of 5, as a gift card sent by email. Valid for 12 months."
-              : "Une séance ou une cure de 5 séances, en carte cadeau envoyée par e-mail. Valable 12 mois."}
-          </p>
+          <Surtitre>{t.sur}</Surtitre>
+          <h2 className="!text-[26px] lg:!text-[34px]">{t.titre}</h2>
+          <p className="max-w-[60ch] text-[16px] leading-[1.55] lg:text-[17px]">{t.texte}</p>
+          <ul className="text-[16px] font-semibold leading-[1.6] text-brun lg:text-[17px]">
+            <li>{t.seance} — {seance}</li>
+            <li>{t.cure} — {euros(CLINICS.paris15.prices.drainageCourse, lang)}</li>
+          </ul>
         </div>
-        <GiftCardLink
-          href={en ? "/en/carte-cadeau" : "/carte-cadeau"}
-          placement={placement}
-          className="inline-flex min-h-[44px] shrink-0 items-center self-start text-[16px] font-semibold text-lien underline underline-offset-4 hover:text-brun md:self-center md:rounded-xl md:border-[1.5px] md:border-lien md:px-7 md:py-3 md:no-underline md:hover:bg-lien md:hover:text-white"
-        >
-          {en ? "Give a drainage session" : "Offrir un drainage"}
-        </GiftCardLink>
+        <GiftLink href={t.href} placement={placement}>{t.bouton}</GiftLink>
       </aside>
     </div>
   );
 }
 
-/** Choix du cabinet pour le drainage : adresse, prix et lien vers la page du cabinet. */
-export function CabinetCards({ lang = "fr" }) {
-  const en = lang === "en";
-  const cartes = [
-    ["paris15", en ? "28 rue Letellier, metro Commerce" : "28 rue Letellier, métro Commerce"],
-    ["sevres", en ? "104 Grande Rue, bus 426 and 171" : "104 Grande Rue, bus 426 et 171"],
-  ];
+/** Cartes « prix + libellé » cliquables : [[prix, texte, href], …] */
+export function CartesPrix({ cartes, lang = "fr" }) {
   return (
     <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
-      {cartes.map(([cle, acces]) => (
-        <li key={cle}>
-          <Link href={`${en ? "/en" : ""}/drainage/${cle}`} className="group flex items-center justify-between gap-3.5 rounded-2xl bg-offwhite p-5 lg:p-8">
-            <span className="flex flex-col gap-0.5">
-              <span className="font-titres text-[24px] leading-[1.2] text-brun decoration-1 underline-offset-4 group-hover:underline lg:text-[30px]">{CLINICS[cle].label}</span>
-              <span className="text-[15px] lg:text-[17px]">{acces}</span>
+      {cartes.map(([prix, texte, href]) => (
+        <li key={href}>
+          <Link href={href} className="group flex items-center justify-between gap-3.5 rounded-2xl bg-offwhite p-5 lg:p-8">
+            <span className="flex flex-col gap-1">
+              <span className="whitespace-nowrap font-titres text-[30px] leading-none text-brun lg:text-[38px]">{euros(prix, lang)}</span>
+              <span className="text-[16px] decoration-1 underline-offset-4 group-hover:underline lg:text-[17px]">{texte}</span>
             </span>
-            <span className="flex items-center gap-3">
-              <span className="whitespace-nowrap font-titres text-[26px] leading-none text-brun lg:text-[34px]">{euros(CLINICS[cle].prices.drainage, lang)}</span>
-              <Chevron />
-            </span>
+            <Chevron />
           </Link>
         </li>
       ))}
@@ -479,38 +568,44 @@ export function CabinetCards({ lang = "fr" }) {
   );
 }
 
-export const Question = ({ source, lang = "fr" }) => (
-  <p className="text-[16px]">
-    {lang === "en" ? "Any questions? " : "Une question ? "}
-    <PhoneCallLink source={source} className="inline-flex min-h-[44px] items-center whitespace-nowrap font-semibold text-lien underline underline-offset-4 hover:text-brun">
-      {lang === "en" ? `+33 ${PHONE.slice(1)}` : PHONE}
-    </PhoneCallLink>
-  </p>
-);
-
-/** Résumé « En bref », en bas de page. */
-export const EnBref = ({ children, lang = "fr" }) => (
-  <div className={`${WRAP} pb-8 lg:pb-12`}>
-    <p className="max-w-[75ch] text-[15px] leading-[1.55] lg:text-[16px]">
-      <strong className="text-brun">{lang === "en" ? "In short:" : "En bref :"}</strong> {children}
-    </p>
-  </div>
-);
-
-const MENTIONS = {
-  osteo: {
-    fr: "L'ostéopathie ne remplace pas un avis médical. En cas de symptôme inhabituel, de fièvre ou de douleur intense, consultez d'abord votre médecin.",
-    en: "Osteopathy does not replace medical advice. If you have unusual symptoms, a fever or intense pain, see your doctor first.",
-  },
-  drainage: {
-    fr: "Le drainage Renata França est une pratique de bien-être, différente du drainage lymphatique médical. Ce contenu ne remplace pas un avis médical.",
-    en: "Renata França drainage is a wellbeing practice, different from medical lymphatic drainage. This content does not replace medical advice.",
-  },
-};
-export const Mention = ({ type, lang = "fr", nu = false }) =>
-  nu ? <Petit>{MENTIONS[type][lang]}</Petit> : (
-    <div className={`${WRAP} pb-9 lg:pb-14`}><Petit>{MENTIONS[type][lang]}</Petit></div>
+/** Chiffres clés : [[valeur, libellé], …], deux colonnes sur téléphone, quatre sur ordinateur. */
+export function Chiffres({ items }) {
+  return (
+    <div className="grid grid-cols-2 gap-x-5 gap-y-7 lg:grid-cols-4">
+      {items.map(([valeur, libelle]) => (
+        <div key={libelle}>
+          <p className="font-titres text-[36px] leading-none text-brun lg:text-[48px]">{valeur}</p>
+          <p className="mt-2 text-[15px] leading-snug lg:text-[16px]">{libelle}</p>
+        </div>
+      ))}
+    </div>
   );
+}
+
+/** Lien téléphone dans une phrase. */
+export const Tel = ({ source, lang = "fr", children }) => (
+  <PhoneCallLink source={source} className="inline-flex min-h-[44px] items-center whitespace-nowrap font-semibold text-lien underline underline-offset-4 hover:text-brun">
+    {children ?? (lang === "en" ? `+33 ${PHONE.slice(1)}` : PHONE)}
+  </PhoneCallLink>
+);
+
+/** Résumé « En bref » : la partie avant les deux-points est en gras. */
+export const EnBref = ({ children }) => {
+  const i = children.indexOf(":") + 1;
+  return (
+    <p className="max-w-[75ch] border-l-2 border-accent pl-4 text-[15px] leading-[1.55] lg:text-[16px]">
+      <strong className="text-brun">{nb(children.slice(0, i))}</strong>{nb(children.slice(i))}
+    </p>
+  );
+};
+
+/** Suite d'un texte long, repliée : reste entière dans le HTML. */
+export const Suite = ({ lang = "fr", children }) => (
+  <details className="group">
+    <summary className={`${LIEN} group-open:hidden`}>{lang === "en" ? "Read more" : "Lire la suite"}</summary>
+    <div className="flex flex-col gap-4 lg:gap-5">{children}</div>
+  </details>
+);
 
 export const JsonLd = ({ data }) => (
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />

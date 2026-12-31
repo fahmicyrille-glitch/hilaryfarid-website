@@ -1,23 +1,25 @@
-import { hreflangFor } from "@/config/i18n";
-import { CLINICS } from "@/config/siteConfig";
-import { faqPage } from "@/lib/schema";
+import Link from "next/link";
 import Faq from "@/components/Faq";
 import {
-  BookButton, Breadcrumb, GiftBlock, Hero, JsonLd, LinkRows, P, Petit,
-  PriceList, prixOsteo, RatingLine, Section,
+  BookButton, Chevron, Cta, Hero, JsonLd, P, Petit, PriceList, RatingLine, Section, TextLink, euros,
+  prixOsteo,
 } from "@/components/ui";
+import { CLINICS } from "@/config/siteConfig";
+import { hreflangFor } from "@/config/i18n";
+import { faqPage } from "@/lib/schema";
 
 export const metadata = {
   alternates: hreflangFor("/tarifs"),
 };
 
-// Tarifs identiques dans les deux cabinets, sauf la séance de drainage
 const P15 = CLINICS.paris15.prices;
+const SEV = CLINICS.sevres.prices;
 
+// Une seule source pour la FAQ affichée et le schéma FAQPage
 const FAQ = [
   {
     q: "Les tarifs sont-ils identiques dans les deux cabinets ?",
-    a: "Oui pour l'ostéopathie ! Les tarifs des consultations d'ostéopathie sont strictement identiques à Sèvres et Paris 15. En revanche, le tarif du drainage Renata França varie selon le cabinet : 160 € à Paris 15 et 180 € à Sèvres.",
+    a: `Oui pour l'ostéopathie ! Les tarifs des consultations d'ostéopathie sont strictement identiques à Sèvres et Paris 15. En revanche, le tarif du drainage Renata França varie selon le cabinet : ${euros(P15.drainage)} à Paris 15 et ${euros(SEV.drainage)} à Sèvres.`,
   },
   {
     q: "Les consultations d'ostéopathie sont-elles remboursées ?",
@@ -88,59 +90,47 @@ export default function TarifsPage() {
   return (
     <>
       <JsonLd data={SCHEMAS} />
-      <Hero
-        haut={<Breadcrumb items={[["Accueil", "/"], ["Tarifs"]]} />}
-        titre="Tarifs & Prestations"
-        intro="Des honoraires clairs et transparents. Les consultations d'ostéopathie sont prises en charge par la majorité des mutuelles."
-      >
+      <Hero titre="Tarifs & Prestations" intro="Des honoraires clairs et transparents. Les consultations d'ostéopathie sont prises en charge par la majorité des mutuelles.">
         <RatingLine />
-        <BookButton />
+        <BookButton>Prendre RDV Doctolib</BookButton>
       </Hero>
 
-      <Section id="consultations" ton="bleu" split titre="Ostéopathie">
-        <PriceList lignes={prixOsteo()} />
-        <Petit>Tarifs identiques à Paris 15 et à Sèvres. Une facture vous est remise pour votre mutuelle.</Petit>
+      <Section id="consultations" ton="bleu" split titre="Consultations d'Ostéopathie">
+        <PriceList lignes={prixOsteo(["adult", "child", "sunday", "postnatal"], "fr")} />
       </Section>
 
-      <Section
-        ton="sable"
-        split
-        titre="Drainage Renata França"
-        sous={<p>Séance corps entier de 90 minutes, dont 60 minutes de drainage.</p>}
-      >
+      <Section ton="sable" split titre="Drainage Lymphatique Renata França">
+        <h3>Séance de drainage Renata França corps entier (90 min, dont 60 min de drainage)</h3>
         <PriceList
           lignes={[
-            { label: "Cabinet de Paris 15", detail: "la séance", prix: P15.drainage },
-            { label: "Cabinet de Sèvres", detail: "la séance", prix: CLINICS.sevres.prices.drainage },
-            { label: "Cure de 5 séances", detail: "valable 12 mois", prix: P15.drainageCourse },
+            { label: "Cabinet de Paris 15", prix: P15.drainage },
+            { label: "Cabinet de Sèvres", prix: SEV.drainage },
           ]}
         />
-        <Petit>Paiement de la cure en plusieurs fois au cabinet. Prestation de bien-être, non remboursée.</Petit>
-        <LinkRows
-          liens={[
-            ["Le drainage à Paris 15", null, "/drainage/paris15"],
-            ["Le drainage à Sèvres", null, "/drainage/sevres"],
-          ]}
-        />
+        <div className="flex flex-wrap gap-x-7">
+          <TextLink href="/drainage/paris15">Drainage Renata França à Paris 15</TextLink>
+          <TextLink href="/drainage/sevres">Drainage Renata França à Sèvres</TextLink>
+        </div>
+        <PriceList lignes={[{ label: "Cure de 5 séances (corps entier)", detail: "Recommandé pour des résultats durables et un suivi métabolique.", prix: P15.drainageCourse }]} />
+        <Petit>* Cure valable 12 mois. Paiement en plusieurs fois au cabinet.</Petit>
+        <Link href="/carte-cadeau" className="group flex min-h-[60px] items-center justify-between gap-4 border-y border-sable-filet py-3.5 lg:py-5">
+          <span className="flex flex-col gap-0.5">
+            <span className="text-[18px] font-semibold leading-[1.35] text-brun decoration-1 underline-offset-4 group-hover:underline lg:text-[20px]">Offrez une séance</span>
+            <span className="text-[15px] leading-[1.45] lg:text-[16px]">Carte cadeau drainage Renata França</span>
+          </span>
+          <Chevron />
+        </Link>
       </Section>
 
-      <Section id="note" split titre="Bon à savoir">
-        <P>
-          Une facture vous est systématiquement délivrée en fin de consultation. Le règlement s&apos;effectue au cabinet, à
-          la fin de chaque séance.
-        </P>
+      <Section id="note" split titre="Informations importantes">
+        <P>{"Une facture vous sera systématiquement délivrée en fin de consultation pour votre mutuelle. Le règlement s'effectue au cabinet à la fin de chaque séance."}</P>
       </Section>
 
-      <GiftBlock />
-
-      <Section id="faq" etroit colle titre="Questions fréquentes">
+      <Section id="faq" etroit colle titre="FAQ – Tarifs & Remboursements">
         <Faq items={FAQ} />
       </Section>
 
-      <Section id="cta" ton="sable" titre="Prendre rendez-vous">
-        <P>Réservez directement votre consultation sur Doctolib, à Sèvres ou à Paris 15.</P>
-        <BookButton />
-      </Section>
+      <Cta id="cta" titre="Prendre rendez-vous" texte="Réservez directement votre consultation sur Doctolib à Sèvres ou Paris 15." bouton="Réserver sur Doctolib" />
     </>
   );
 }

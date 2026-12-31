@@ -1,17 +1,22 @@
-import { hreflangFor } from "@/config/i18n";
-import { CLINICS, clinicSchema } from "@/config/siteConfig";
-import { faqPage } from "@/lib/schema";
+import Image from "next/image";
 import Faq from "@/components/Faq";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import {
-  BookButton, Breadcrumb, CabinetCards, CheckList, EnBref, euros, GiftBlock, Hero,
-  InfoRows, JsonLd, Mention, P, Petit, PhotoTexte, Question, RatingLine,
-  Reviews, Section, Steps, TextLink,
+  BookButton, CartesPrix, CheckList, Cta, EnBref, GiftBlock, Hero, InfoRows, JsonLd, LinkRows, P, Petit,
+  PhotoTexte, RatingLine, Reviews, Section, Steps, Tel, TextLink, WRAP, choixAvis, euros,
 } from "@/components/ui";
+import { CLINICS, clinicSchema } from "@/config/siteConfig";
+import { hreflangFor } from "@/config/i18n";
+import { faqPage } from "@/lib/schema";
 
 export const metadata = {
   alternates: hreflangFor("/drainage"),
 };
 
+const P15 = CLINICS.paris15.prices;
+const SEV = CLINICS.sevres.prices;
+
+// Une seule source pour la FAQ affichée et le schéma FAQPage
 const FAQ = [
   {
     q: "En combien de séances peut-on ressentir une différence ?",
@@ -43,24 +48,39 @@ const FAQ = [
   },
 ];
 
-// Hors du schéma FAQPage : contre-indications, dépliables sous la FAQ.
-const PRECAUTIONS = {
-  id: "contraindications",
-  q: "Quelles sont les précautions ?",
-  a: "Demandez un avis médical avant de réserver en cas de fièvre importante ou infection aiguë, phlébite, suspicion de thrombose ou risque thrombotique, douleur inhabituelle ou inflammation importante, pathologie non stabilisée, ou opération très récente (selon l'avis du chirurgien).",
-};
-
 const BIENFAITS = [
-  ["Jambes légères", "Aide à diminuer la sensation de lourdeur et la rétention d'eau."],
-  ["Ventre dégonflé", "Un ventre plus confortable et moins tendu."],
-  ["Peau plus lisse", "Une sensation de peau plus lisse et tonique."],
-  ["Détente", "Récupération, sensation de lâcher-prise."],
+  ["Jambes lourdes", "Aide à diminuer la sensation de lourdeur et la rétention d’eau."],
+  ["Peau", "Sensation de peau plus lisse et tonique."],
+  ["Sensation de légèreté", "Un corps qui se sent plus léger après la séance."],
+  ["Stress & fatigue", "Effet relaxant : détente, récupération, sensation de lâcher-prise."],
+  ["Ventre", "Sensation de ventre dégonflé et plus confortable."],
+  ["Grossesse", "Sauf 1er trimestre, sensation de jambes plus légères (avis médical en cas de doute)."],
+];
+
+const IMAGES = [
+  ["/drainage/carousel/drainage-jambes.webp", "Drainage lymphatique des jambes"],
+  ["/drainage/carousel/drainage-mollet.webp", "Drainage lymphatique des mollets"],
+  ["/drainage/carousel/drainage-ventre.webp", "Drainage lymphatique du ventre"],
+  ["/drainage/carousel/drainage-bras.webp", "Drainage lymphatique des bras"],
+  ["/drainage/carousel/drainage-mains.webp", "Drainage lymphatique des mains"],
 ];
 
 const ETAPES = [
-  ["Échange", "On définit ensemble vos attentes : confort, légèreté, rétention d'eau, récupération."],
-  ["Drainage", "Manœuvres dynamiques et précises, adaptées à votre sensibilité."],
-  ["Conseils", "Des conseils simples pour prolonger la sensation de confort."],
+  ["Bilan & objectifs", "On définit ensemble vos attentes : confort, légèreté, rétention d’eau, récupération…", "Échange"],
+  ["Technique Renata França", "Manœuvres dynamiques et précises, adaptées à votre sensibilité.", "Drainage"],
+  ["Après la séance", "Conseils simples pour optimiser votre confort et prolonger les effets de confort et de fluidité.", "Conseils"],
+];
+
+const RAISONS = [
+  ["La sécurité d'une Ostéopathe D.O.", "Contrairement à un institut classique, ma connaissance de l’anatomie me permet d'adapter la pression et les gestes à votre morphologie."],
+  ["Méthode Renata França", "Technique structurée, dynamique et reconnue, avec un objectif de légèreté et de bien-être."],
+  ["Explications claires", "Vous repartez avec des conseils simples (hydratation, rythme, sensations attendues) pour optimiser le confort."],
+  ["Deux cabinets accessibles", "Séances à Paris 15 et Sèvres, proches transports. Prise de RDV rapide sur Doctolib."],
+];
+
+const AVANT_APRES = [
+  { avant: "/drainage/ba_jambe_avant.png", apres: "/drainage/ba_jambe_apres.png", alt: "Drainage Renata França jambes – résultats Hilary Farid", ratio: 432 / 1060, texte: "Exemple visuel – sensation de jambes plus légères." },
+  { avant: "/drainage/ba_ventre_avant.png", apres: "/drainage/ba_ventre_apres.png", alt: "Drainage Renata França ventre – résultats Hilary Farid", ratio: 432 / 648, texte: "Exemple visuel – sensation de ventre dégonflé." },
 ];
 
 const SCHEMAS = [
@@ -95,115 +115,160 @@ const SCHEMAS = [
   faqPage(FAQ),
 ];
 
-export default function DrainageLymphatiquePage() {
+export default function DrainagePage() {
   return (
     <>
       <JsonLd data={SCHEMAS} />
       <Hero
-        haut={<Breadcrumb items={[["Accueil", "/"], ["Drainage Renata França"]]} />}
         photo="/drainage/carousel/drainage-mollet.webp"
-        alt="Mains en train de drainer un mollet"
+        alt="Drainage Renata França par Hilary Farid ostéopathe à Sèvres et Paris 15"
         cadre="h-[260px] object-center"
+        sur="Légèreté, confort & sensation de corps plus léger."
         titre="Drainage lymphatique Renata França à Sèvres & Paris 15"
-        intro="Alliez la méthode Renata França à l'expertise anatomique d'une ostéopathe D.O."
-        pied="Séance de 90 minutes, dont 60 minutes de drainage"
+        intro="Alliez la méthode Renata França à l'expertise anatomique d’une ostéopathe D.O. Une méthode précise et adaptée, pour une sensation de jambes légères, de ventre dégonflé et de bien-être."
       >
-        <RatingLine prix={`dès ${euros(CLINICS.paris15.prices.drainage)}`} />
-        <BookButton />
+        <RatingLine suite=" Sèvres & Paris 15" />
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
+        <TextLink href="#bienfaits">Découvrir les bienfaits</TextLink>
+        <EnBref>{`En bref : Le drainage Renata França, réalisé par Hilary Farid (ostéopathe D.O.) à Sèvres et Paris 15, est une technique de drainage manuel brésilienne — différente du drainage lymphatique médical. À partir de ${euros(P15.drainage)} (Paris 15) / ${euros(SEV.drainage)} (Sèvres) pour le corps entier. Sur rendez-vous, réservation en ligne via Doctolib.`}</EnBref>
       </Hero>
 
-      <Section id="cta" ton="sable" titre="Choisissez votre cabinet">
-        <CabinetCards />
-        <div className="flex flex-col gap-2">
-          <P>{`Cure de 5 séances : ${euros(CLINICS.paris15.prices.drainageCourse)}, valable 12 mois.`}</P>
+      <section className="bg-sable py-10 lg:py-14">
+        <div className={`${WRAP} flex flex-col gap-8 lg:gap-10`}>
+          <CartesPrix
+            cartes={[
+              [P15.drainage, "Paris 15 (corps entier)", "/drainage/paris15"],
+              [SEV.drainage, "Sèvres (corps entier)", "/drainage/sevres"],
+            ]}
+          />
           <TextLink href="/tarifs">Voir tous les tarifs</TextLink>
+          <dl className="grid gap-4 border-t border-sable-filet pt-7 md:grid-cols-3 md:gap-8">
+            {[["Sensation de légèreté", "dès la 1ʳᵉ séance"], ["Méthode tonique", "adaptée à vous"], ["Deux cabinets", "Paris 15 & Sèvres"]].map(([titre, texte]) => (
+              <div key={titre}>
+                <dt className="font-semibold text-brun lg:text-[18px]">{titre}</dt>
+                <dd className="text-[16px]">{texte}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </Section>
+      </section>
 
-      <Section id="presentation" split titre="Une méthode manuelle dynamique">
-        <P>
-          Le drainage Renata França est une technique précise et rythmée, visant à stimuler la circulation
-          lymphatique et à favoriser une sensation de légèreté.
-        </P>
-        <P>Le travail se fait sur l&apos;ensemble du corps : jambes, ventre, bras et dos.</P>
-        <h3>Quand la lymphe ralentit</h3>
-        <CheckList
-          items={[
-            "Sensation de jambes lourdes et rétention d'eau",
+      <GiftBlock />
+
+      <Section id="presentation" colle split titre="La lymphe, c’est quoi ?">
+        <P>Le système lymphatique est un réseau essentiel à l’équilibre du corps. Il participe notamment à l’évacuation des liquides.</P>
+        <div className="flex flex-col gap-3">
+          <p className="font-semibold text-brun lg:text-[18px]">Quand la lymphe ralentit</p>
+          <CheckList neutre items={[
+            "Sensation de jambes lourdes et rétention d’eau",
             "Gonflements, inconfort, fatigue",
             "Ballonnements et digestion plus lente",
-            "Peau d'orange plus visible (cellulite)",
+            "Peau d’orange plus visible (cellulite)",
+          ]} />
+        </div>
+        <h3 className="pt-2">Une méthode manuelle dynamique</h3>
+        <P>Le drainage Renata França est une technique précise et rythmée, visant à stimuler la circulation lymphatique et à favoriser une sensation de légèreté et une meilleure aisance corporelle.</P>
+        <P>Le travail se fait sur l’ensemble du corps : jambes, ventre, bras et dos.</P>
+        <LinkRows
+          liens={[
+            ["Drainage Renata França à Paris 15", `28 rue Letellier · métro Commerce · ${euros(P15.drainage)} la séance`, "/drainage/paris15"],
+            ["Drainage Renata França à Sèvres", `104 Grande Rue · bus 426 et 171 · ${euros(SEV.drainage)} la séance`, "/drainage/sevres"],
           ]}
         />
+        <h3 className="pt-2">Qui est Renata França ?</h3>
+        <P>Renata França est une thérapeute brésilienne à l’origine du massage brésilien qui porte aujourd’hui son nom dans le monde entier. Formée aux techniques traditionnelles de drainage au Brésil, elle a développé une méthode propre — parfois appelée simplement « massage Renata » ou « drainage brésilien » — aujourd’hui enseignée dans plusieurs pays via son centre de formation, le SPA Renata França.</P>
+        <P>En France, la méthode Renata França s’est imposée comme une référence du bien-être corporel, entre détente et sensation de légèreté.</P>
+      </Section>
+
+      <Section id="bienfaits" ton="sable" titre="Bienfaits les plus recherchés" sous={<P>Les effets varient selon chacun. L’objectif est de favoriser le confort, la légèreté et le bien-être global.</P>}>
+        <InfoRows lignes={BIENFAITS} colonnes />
+        <TextLink href="/drainage/bienfaits">Guide complet des bienfaits</TextLink>
+      </Section>
+
+      <Section titre="Le drainage en images" sous={<P>Gestes précis, techniques manuelles dynamiques et approche respectueuse du corps, adaptées à chaque zone.</P>}>
+        <ul className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0">
+          {IMAGES.map(([src, alt]) => (
+            <li key={src} className="relative h-[280px] w-[72%] shrink-0 snap-center overflow-hidden rounded-[14px] md:w-auto lg:h-[320px]">
+              <Image src={src} alt={alt} fill sizes="(min-width: 768px) 20vw, 72vw" className="object-cover" />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="deroulement" ton="sable" titre="Comment se déroule une séance ?">
+        <Steps etapes={ETAPES} />
+        <P>Beaucoup de patients décrivent une sensation de légèreté dès la première séance. La fréquence idéale dépend de votre objectif et de votre ressenti.</P>
       </Section>
 
       <PhotoTexte
-        id="bienfaits"
-        ton="sable"
-        photo="/drainage/carousel/drainage-jambes.webp"
-        alt="Drainage des jambes, serviette blanche"
-        cadre="h-[240px] object-[40%_40%]"
-        titre="Les bienfaits les plus recherchés"
+        id="pour-qui"
+        photo="/drainage/drainage_jambe.webp"
+        alt="Séance de drainage Renata França sur les jambes – cabinet Hilary Farid"
+        cadre="h-[260px] object-center"
+        titre="Pour qui est fait le drainage ?"
       >
-        <InfoRows lignes={BIENFAITS} />
-        <div id="avant-apres"><Petit>Les effets varient selon chacun.</Petit></div>
-        <TextLink href="/drainage/bienfaits">Guide complet des bienfaits</TextLink>
+        <P>Le drainage Renata França est souvent choisi pour le confort, l’esthétique et le bien-être. Je l’adapte à votre situation et à votre sensibilité.</P>
+        <CheckList items={[
+          "Grossesse & Post-partum",
+          "Récupération Sportive",
+          "Sédentarité & Télétravail",
+          "Moments de vie (grossesse, ménopause)",
+          "Jambes lourdes & Rétention",
+        ]} />
+        <h3 className="pt-2">Objectif : confort & régularité</h3>
+        <P>Certaines personnes viennent ponctuellement (période de chaleur, fatigue, rétention), d’autres préfèrent un suivi régulier selon leurs besoins.</P>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
       </PhotoTexte>
-
-      <Section id="deroulement" titre="Comment se déroule une séance">
-        <Steps etapes={ETAPES} />
-      </Section>
 
       <PhotoTexte
         id="pourquoi-moi"
+        ton="sable"
         inverse
         photo="/cabinet-paris15/hilary-paris15.webp"
-        alt="Hilary Farid, ostéopathe D.O., dans son cabinet"
+        alt="Hilary Farid, ostéopathe D.O. au cabinet de Paris 15"
         cadre="h-[400px] object-[40%_0]"
-        titre="Pourquoi une ostéopathe D.O. ?"
+        titre="Pourquoi me consulter pour un drainage Renata França ?"
       >
-        <P>
-          Contrairement à un institut classique, ma connaissance de l&apos;anatomie me permet d&apos;adapter la pression et
-          les gestes à votre morphologie.
-        </P>
-        <h3>Formée à la méthode originale</h3>
-        <P>
-          Hilary a suivi la formation créée par Renata França. Seules les personnes formées à cette méthode ont le
-          droit d&apos;en utiliser le nom.
-        </P>
+        <InfoRows lignes={RAISONS} />
       </PhotoTexte>
 
-      <Reviews avis={[["Raphaël N.", "paris15"], ["Karime C.", "sevres"]]} ville drainage />
+      <Reviews avis={choixAvis([["Raphaël N.", "paris15"], ["Karime C.", "sevres"]])} drainage />
 
-      <Section id="pour-qui" split titre="Pour qui ?">
-        <CheckList
-          items={[
-            "Jambes lourdes et rétention d'eau",
-            "Grossesse (sauf 1er trimestre) et post-partum",
-            "Récupération sportive",
-            "Sédentarité et télétravail",
-            "Moments de vie : grossesse, ménopause",
-          ]}
-        />
-        <h3>Qui est Renata França ?</h3>
-        <P>
-          Une thérapeute brésilienne, à l&apos;origine du massage qui porte aujourd&apos;hui son nom dans le monde entier. Sa
-          méthode est enseignée dans plusieurs pays via son centre de formation, le SPA Renata França.
-        </P>
+      <Section id="avant-apres" titre="Résultats Avant / Après" sous={<P>Illustrations visuelles à titre indicatif. Les résultats peuvent varier selon les personnes, le contexte et la régularité des séances.</P>}>
+        <p className="font-semibold text-brun">Faites glisser le curseur pour comparer</p>
+        <div className="grid items-start gap-8 md:grid-cols-2 md:gap-10">
+          {AVANT_APRES.map((x) => (
+            <figure key={x.avant} className="mx-auto w-full max-w-[380px]">
+              <BeforeAfterSlider before={x.avant} after={x.apres} alt={x.alt} aspect={x.ratio} />
+              <figcaption className="mt-3 text-[15px]">{x.texte}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <P>Ces images ne constituent pas une promesse de résultat. Le drainage Renata França est une pratique de bien-être. Les effets ressentis dépendent de chaque personne et de sa situation.</P>
       </Section>
 
-      <Section id="faq" etroit colle titre="Questions fréquentes">
-        <Faq items={[...FAQ, PRECAUTIONS]} />
-        <Question source="page_drainage" />
+      <Section id="contraindications" ton="sable" split titre="Contre-indications & précautions">
+        <P>Le drainage est généralement bien toléré, mais certaines situations nécessitent précaution ou avis médical préalable. En cas de doute, contactez-moi avant de réserver.</P>
+        <CheckList neutre items={[
+          "Fièvre importante, infection aiguë",
+          "Phlébite / suspicion de thrombose / risque thrombotique",
+          "Douleur inhabituelle, inflammation importante",
+          "Pathologie non stabilisée : avis médical recommandé",
+          "Post-op très récent : selon indication et avis du chirurgien",
+        ]} />
+        <p className="text-[16px] lg:text-[17px]">
+          Si vous hésitez :{" "}<Tel source="page_drainage" />
+        </p>
       </Section>
 
-      <GiftBlock />
-      <EnBref>
-        Le drainage Renata França, réalisé par Hilary Farid (ostéopathe D.O.) à Sèvres et Paris 15, est une technique
-        de drainage manuel brésilienne — différente du drainage lymphatique médical. À partir de 160&nbsp;€ (Paris 15)
-        / 180&nbsp;€ (Sèvres) pour le corps entier. Sur rendez-vous, réservation en ligne via Doctolib.
-      </EnBref>
-      <Mention type="drainage" />
+      <Section id="faq" etroit titre="FAQ">
+        <Faq items={FAQ} />
+      </Section>
+
+      <Cta id="cta" titre="Prêt(e) à retrouver une sensation de légèreté ?" texte="Réservez votre séance de drainage lymphatique Renata França en quelques clics. Cabinets à Paris 15 et Sèvres." bouton="Prendre RDV sur Doctolib" liens={[["Voir les tarifs", "/tarifs"]]}>
+        <P>Séance de 90 minutes, dont 60 minutes de drainage – réservation en ligne sur Doctolib.</P>
+        <Petit>*Le drainage Renata França est une pratique de bien-être. Les effets peuvent varier selon les personnes. Ce contenu ne remplace pas un avis médical.</Petit>
+      </Cta>
     </>
   );
 }

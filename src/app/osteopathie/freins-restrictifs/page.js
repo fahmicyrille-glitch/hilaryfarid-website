@@ -1,14 +1,14 @@
-import Link from "next/link";
-import {
-  BookButton, Breadcrumb, CheckList, euros, Hero, InfoRows, JsonLd, LinkRows, Mention,
-  P, RatingLine, Reviews, Section, TextLink,
-} from "@/components/ui";
 import Faq from "@/components/Faq";
+import {
+  BookButton, Breadcrumb, CheckList, Cta, Hero, InfoRows, JsonLd, LinkRows, P, RatingLine, Reviews,
+  Section, TextLink, choixAvis, euros,
+} from "@/components/ui";
 import { CLINICS } from "@/config/siteConfig";
 import { faqPage } from "@/lib/schema";
 
-const PRIX = CLINICS.paris15.prices; // tarifs d'ostéopathie identiques à Sèvres
+const P15 = CLINICS.paris15.prices;
 
+// Une seule source pour la FAQ affichée et le schéma FAQPage
 const FAQ = [
   {
     q: "Mon bébé a un frein de langue — dois-je d'abord voir un chirurgien ou un ostéopathe ?",
@@ -24,12 +24,27 @@ const FAQ = [
   },
   {
     q: "Mon bébé a 3 mois — est-il trop tard pour agir ?",
-    a: "Non. Les priorités évoluent (allaitement, introduction des solides, langage) mais la prise en charge reste pertinente.",
+    a: "Non. L'ostéopathie et la frénectomie restent efficaces jusqu'à 6-12 mois et au-delà. Les priorités évoluent (allaitement, introduction solides, phonation) mais la prise en charge reste pertinente.",
   },
   {
     q: "Peut-on s'en occuper si j'allaite au biberon ?",
     a: "Oui. Les difficultés liées aux freins restrictifs touchent aussi l'alimentation au biberon (fatigue, prise d'air, reflux). La prise en charge est identique.",
   },
+];
+
+const SIGNES = [
+  ["Difficultés à l'allaitement", "Bébé ne maintient pas la prise, glisse du sein, doit recommencer. La tétée dure longtemps et bébé semble épuisé sans être rassasié."],
+  ["Clics pendant la tétée", "Bruits de succion anormaux (clics, smacks) signalant une mauvaise étanchéité buccale et une ingestion d'air excessive."],
+  ["Gaz et ballonnements", "L'air ingéré par mauvais joint labial distend l'intestin et provoque coliques, gaz et inconfort digestif."],
+  ["Tétées épuisantes", "Bébé se fatigue avant d'être rassasié, s'endort au sein mais réclame à nouveau très rapidement. Prise de poids insuffisante possible."],
+  ["Douleurs maternelles", "Crevasses, douleurs lors de la mise au sein persistant au-delà des premiers jours. Signe d'une mauvaise mécanique de succion."],
+  ["Reflux associé", "La succion inefficace crée une pression négative qui favorise les remontées gastriques. Un frein restrictif peut aggraver un RGO existant."],
+];
+
+const SPECIALITES = [
+  ["Plagiocéphalie", "Tête plate positionnelle : traitement ostéopathique doux et précoce.", "/osteopathie/plagiocephalie", "En savoir plus"],
+  ["Ostéopathie Nourrisson", "Coliques, reflux, torticolis, troubles de la succion. Formation Centre YGY.", "/osteopathie/nourrisson", "En savoir plus"],
+  ["Grossesse & Post-partum", "Accompagnement périnatal, sciatique, préparation à l'accouchement.", "/osteopathie/femme-enceinte", "En savoir plus"],
 ];
 
 const SCHEMAS = [
@@ -54,21 +69,6 @@ const SCHEMAS = [
   faqPage(FAQ),
 ];
 
-const SIGNES = [
-  ["Difficultés à l'allaitement", "Bébé ne maintient pas la prise, glisse du sein, doit recommencer."],
-  ["Clics pendant la tétée", "Des bruits de succion qui signalent une mauvaise étanchéité."],
-  ["Gaz et ballonnements", "L'air avalé provoque coliques et inconfort digestif."],
-  ["Tétées épuisantes", "Bébé s'endort au sein avant d'être rassasié, puis réclame très vite."],
-  ["Douleurs maternelles", "Crevasses ou douleurs qui persistent au-delà des premiers jours."],
-  ["Reflux associé", "Une succion inefficace peut favoriser les remontées."],
-];
-
-const LIRE = [
-  ["Plagiocéphalie", "Tête plate, idéalement avant 4 mois", "/osteopathie/plagiocephalie"],
-  ["Ostéopathie nourrisson", "Coliques, reflux, torticolis, succion", "/osteopathie/nourrisson"],
-  ["Grossesse & post-partum", "Lombalgies, sciatique, préparation à l'accouchement", "/osteopathie/femme-enceinte"],
-];
-
 export default function FreinsRestrictifsPage() {
   return (
     <>
@@ -76,58 +76,65 @@ export default function FreinsRestrictifsPage() {
       <Hero
         haut={<Breadcrumb items={[["Accueil", "/"], ["Ostéopathie", "/osteopathie"], ["Nourrisson", "/osteopathie/nourrisson"], ["Freins restrictifs"]]} />}
         photo="/osteopathie/nour.webp"
-        alt="Nourrisson allongé sur le ventre"
+        alt="Ostéopathie nourrisson freins restrictifs – Hilary Farid"
         cadre="h-[290px] object-[50%_40%]"
+        sur="Ostéopathie pédiatrique · Formation Centre YGY"
         titre="Freins restrictifs chez le nourrisson"
-        intro="Frein de langue, de lèvre ou de joue : trop court, il peut perturber l'allaitement et la succion. Hilary Farid vous accompagne avant et après la frénectomie."
-        pied="Paris 15 et Sèvres"
+        intro="Frein de langue, frein de lèvre, frein de joue — ces freins muqueux trop courts peuvent perturber l'allaitement, la succion et le confort de votre bébé. Hilary Farid vous accompagne avant et après la frénectomie pour optimiser la récupération."
+        pied="Cabinets à Paris 15 (75015) et Sèvres (92310)"
       >
-        <RatingLine prix={euros(PRIX.child)} />
+        <RatingLine point prix={euros(P15.child, "fr")} />
         <BookButton>Prendre RDV pour mon bébé</BookButton>
+        <TextLink href="/tarifs">Voir les tarifs</TextLink>
       </Hero>
 
-      <Section ton="bleu" titre="Les signes qui doivent alerter">
+      <Section ton="bleu" titre="Signes qui doivent alerter" sous={<P>Les freins restrictifs peuvent se manifester de nombreuses façons. Ces signes, isolés ou combinés, méritent une évaluation.</P>}>
         <InfoRows lignes={SIGNES} filet="bleu" colonnes />
       </Section>
 
-      <Section split titre="Le rôle de l'ostéopathie" sous={<P>L&apos;ostéopathie ne traite pas le frein lui-même : c&apos;est le rôle du chirurgien. Elle prépare et accompagne votre bébé.</P>}>
-        <div className="flex flex-col gap-3">
-          <h3>Avant la frénectomie</h3>
-          <CheckList items={["Libérer les tensions du cou et du crâne liées à la naissance", "Réduire les compensations (torticolis, tête tournée du même côté)", "Préparer une rééducation plus rapide"]} />
+      <Section titre="Le rôle de l'ostéopathie" sous={<P>{"L'ostéopathie ne traite pas le frein lui-même — c'est le rôle du chirurgien. Elle prépare et accompagne votre bébé pour des résultats optimaux."}</P>}>
+        <div className="grid gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
+          <div className="flex flex-col gap-3">
+            <h3>Avant la frénectomie</h3>
+            <CheckList items={[
+              "Libération des tensions cervicales et crâniennes liées à la naissance",
+              "Amélioration de la mobilité de l'os hyoïde et de la base du crâne",
+              "Réduction des compensations posturales (torticolis, rotation préférentielle)",
+              "Préparation à une rééducation plus rapide après le geste",
+            ]} />
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3>Après la frénectomie</h3>
+            <CheckList items={[
+              "Accompagnement de la cicatrisation pour éviter les rétractations",
+              "Libération des tensions musculaires et fasciales de la région buccale",
+              "Aide à l'intégration neurologique d'une nouvelle mobilité linguale",
+              "Travail en complément des exercices de mobilisation prescrits",
+            ]} />
+          </div>
         </div>
-        <div className="flex flex-col gap-3">
-          <h3>Après la frénectomie</h3>
-          <CheckList items={["Accompagner la cicatrisation", "Libérer les tensions de la région buccale", "Compléter les exercices de mobilisation prescrits"]} />
+        <div className="flex flex-col gap-2 border-t border-sable-filet pt-7">
+          <h3>Un accompagnement en réseau</h3>
+          <P>La prise en charge optimale des freins restrictifs est pluridisciplinaire : ostéopathe, consultante en lactation (IBCLC), praticien réalisant la frénectomie et parfois orthophoniste. Hilary travaille en lien étroit avec ces professionnels et peut vous orienter si nécessaire.</P>
         </div>
       </Section>
 
-      <Section ton="bleu">
-        <div className="grid gap-8 md:grid-cols-2 lg:gap-16">
-          <div className="flex flex-col gap-4">
-            <h2>Un travail en réseau</h2>
-            <P>Ostéopathe, consultante en lactation (IBCLC), praticien réalisant la frénectomie et parfois orthophoniste : Hilary travaille en lien étroit avec ces professionnels et peut vous orienter.</P>
-          </div>
-          <div className="flex flex-col gap-4">
-            <h2>Une formation spécialisée</h2>
-            <P>Centre YGY (Catherine Rybus, Paris) : évaluation et accompagnement des freins restrictifs, des troubles de la succion et de la mécanique buccale du nourrisson.</P>
-          </div>
-        </div>
-        <div className="flex flex-col gap-3">
-          <BookButton>Prendre RDV pour mon bébé</BookButton>
-          <TextLink href="/tarifs">Voir les tarifs</TextLink>
-        </div>
+      <Section ton="sable" split titre="Une formation spécialisée">
+        <P>{"Hilary Farid a suivi une formation spécialisée au Centre YGY (Catherine Rybus, Paris) — référence nationale pour la prise en charge ostéopathique périnatale et pédiatrique. Cette formation inclut spécifiquement l'évaluation et le traitement des dysfonctions liées aux freins restrictifs, aux troubles de la succion et à la mécanique buccale du nourrisson."}</P>
+        <p className="text-[16px] font-semibold leading-[1.6] text-brun">Centre YGY – Catherine Rybus · CFPCO · IDO Paris · SPA Renata França</p>
       </Section>
 
-      <Reviews avis={[["Lucie C.", "paris15"]]} />
+      <Reviews avis={choixAvis([["Lucie C.", "paris15"]])} />
 
       <Section etroit titre="Questions fréquentes">
         <Faq items={FAQ} />
       </Section>
 
-      <Section colle titre="À lire aussi">
-        <LinkRows colonnes liens={LIRE} />
+      <Cta ton="bleu" titre="Votre bébé a du mal à téter ?" texte="Une évaluation ostéopathique permet de faire le point sur les tensions présentes et d'orienter vers les bons professionnels. Cabinets à Paris 15 (75015) et Sèvres (92310)." bouton="Prendre RDV" liens={[["Ostéopathie nourrisson", "/osteopathie/nourrisson"]]} />
+
+      <Section titre="Pages spécialisées" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées.</P>}>
+        <LinkRows colonnes liens={SPECIALITES} />
       </Section>
-      <Mention type="osteo" />
     </>
   );
 }

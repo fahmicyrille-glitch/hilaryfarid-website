@@ -29,8 +29,8 @@ export default function Footer() {
         ["Home", "/en"],
         ["Osteopathy", "/en/osteopathie"],
         ["Renata França Drainage", "/en/drainage"],
-        ["Drainage in Paris 15", "/en/drainage/paris15"],
-        ["Drainage in Sèvres", "/en/drainage/sevres"],
+        ["Renata França drainage in Paris 15", "/en/drainage/paris15"],
+        ["Renata França drainage in Sèvres", "/en/drainage/sevres"],
         ["Give a drainage session", "/en/carte-cadeau"],
         ["Pricing", "/en/tarifs"],
         ["Blog", "/en/blog"],
@@ -46,8 +46,8 @@ export default function Footer() {
         ["Accueil", "/"],
         ["Ostéopathie", "/osteopathie"],
         ["Drainage Renata França", "/drainage"],
-        ["Drainage à Paris 15", "/drainage/paris15"],
-        ["Drainage à Sèvres", "/drainage/sevres"],
+        ["Drainage Renata França à Paris 15", "/drainage/paris15"],
+        ["Drainage Renata França à Sèvres", "/drainage/sevres"],
         ["Offrir un drainage", "/carte-cadeau"],
         ["Tarifs", "/tarifs"],
         ["Blog", "/blog"],
@@ -85,7 +85,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <h2 className={TITRE}>{isEn ? "Opening hours" : "Horaires"}</h2>
+          <h2 className={TITRE}>{isEn ? "Opening Hours" : "Horaires"}</h2>
           {cabinets.map(([nom, horaires]) => (
             <div key={nom}>
               <h3 className="mb-1.5 !text-[16px] !text-offwhite">{nom}</h3>
@@ -99,13 +99,19 @@ export default function Footer() {
               </dl>
             </div>
           ))}
+          <button type="button" className={`trigger-booking-modal text-left ${LIEN}`}>
+            {isEn ? "Book a slot on Doctolib" : "Réserver un créneau sur Doctolib"}
+          </button>
         </div>
 
         <div className="flex flex-col gap-1">
           <h2 className={TITRE}>Contact</h2>
           <Tel source="footer" className={LIEN}>{PHONE}</Tel>
           <Link href={isEn ? "/en/contact" : "/contact"} className={LIEN}>{isEn ? "Contact form" : "Formulaire de contact"}</Link>
-          <a href={CLINICS.paris15.mapsUrl} target="_blank" rel="noreferrer" className={LIEN}>{isEn ? "Paris 15 clinic" : "Cabinet de Paris 15"}</a>
+          <button type="button" className={`trigger-booking-modal text-left ${LIEN}`}>
+            {isEn ? "Book an Appointment" : "Prendre rendez-vous"}
+          </button>
+          <a href={CLINICS.paris15.mapsUrl} target="_blank" rel="noreferrer" className={LIEN}>{isEn ? "Paris 15 clinic" : "Cabinet Paris 15"}</a>
           <a href={CLINICS.sevres.mapsUrl} target="_blank" rel="noreferrer" className={LIEN}>{isEn ? "Sèvres clinic (92)" : "Cabinet de Sèvres (92)"}</a>
         </div>
 

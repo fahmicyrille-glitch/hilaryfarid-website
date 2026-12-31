@@ -1,20 +1,21 @@
-import {
-  BookButton, CheckList, DeuxPhotos, Hero, Hours, Itineraire, JsonLd, LinkRows, Mention, P, Petit,
-  PriceList, RatingLine, Reviews, Section, Steps, TextLink, WRAP, prixOsteo,
-} from "@/components/ui";
 import Faq from "@/components/Faq";
-import { CLINICS, OPEN_DAYS_SEVRES_FR, clinicSchema } from "@/config/siteConfig";
+import {
+  BookButton, CheckList, Cta, Hero, Hours, InfoRows, JsonLd, P, Petit, Photos, PriceList, RatingLine,
+  Reviews, Section, Steps, TextLink, euros,
+} from "@/components/ui";
+import { CLINICS, clinicSchema, OPEN_DAYS_SEVRES_FR } from "@/config/siteConfig";
 import { hreflangFor } from "@/config/i18n";
+import { faqPage } from "@/lib/schema";
 
 export const metadata = {
   alternates: hreflangFor("/sevres"),
 };
 
-const CABINET = CLINICS.sevres;
-const PRIX = CABINET.prices;
+const P15 = CLINICS.paris15.prices;
+const SEV = CLINICS.sevres.prices;
 
-// Une seule source pour la FAQ affichée et le schéma FAQPage (toujours identiques)
-const FAQ_SEVRES = [
+// Une seule source pour la FAQ affichée et le schéma FAQPage
+const FAQ = [
   {
     q: "Quels types de patients sont accueillis au cabinet de Sèvres ?",
     a: "Le cabinet accueille les adultes, les nourrissons, les femmes enceintes, les sportifs et les seniors pour des douleurs musculo-squelettiques, des troubles fonctionnels ou un suivi de prévention.",
@@ -29,7 +30,7 @@ const FAQ_SEVRES = [
   },
   {
     q: "Combien coûte une consultation à Sèvres ?",
-    a: `La consultation adulte est à ${PRIX.adult} €, nourrisson et enfant jusqu'à 12 ans à ${PRIX.child} €, dimanche et jours fériés à ${PRIX.sunday} €, et l'offre post-accouchement maman + bébé à ${PRIX.postnatal} €. Une facture est remise pour votre mutuelle.`,
+    a: `La consultation adulte est à ${euros(P15.adult)}, nourrisson et enfant jusqu'à 12 ans à ${euros(P15.child)}, dimanche et jours fériés à ${euros(P15.sunday)}, et l'offre post-accouchement maman + bébé à ${euros(P15.postnatal)}. Une facture est remise pour votre mutuelle.`,
   },
   {
     q: "Comment prendre rendez-vous au cabinet d'ostéopathie de Sèvres ?",
@@ -37,11 +38,35 @@ const FAQ_SEVRES = [
   },
   {
     q: "Proposez-vous le drainage Renata França à Sèvres ?",
-    a: `Oui, à ${PRIX.drainage} € la séance corps entier. Le drainage Renata França est une technique manuelle spécifique, différente du drainage lymphatique médical remboursé par la Sécurité sociale.`,
+    a: `Oui, à ${euros(SEV.drainage)} la séance corps entier. Le drainage Renata França est une technique manuelle spécifique, différente du drainage lymphatique médical remboursé par la Sécurité sociale.`,
   },
 ];
 
-const SEVRES_SCHEMAS = [
+const SOINS = [
+  ["Bébés et jeunes enfants", "Bébé tourne toujours la tête du même côté, tète difficilement ou semble tendu ? Les gestes sont très doux et vous restez à ses côtés. Pensez à apporter son carnet de santé.", [["Ostéopathe pour bébé", "/osteopathie/nourrisson"], ["Tête plate", "/osteopathie/plagiocephalie"], ["Freins restrictifs", "/osteopathie/freins-restrictifs"]]],
+  ["Grossesse et après l'accouchement", "Dos, bassin, respiration : la consultation s'adapte au stade de votre grossesse et aux semaines qui suivent la naissance. Une offre maman + bébé permet de venir à deux.", [["Ostéopathie et grossesse", "/osteopathie/femme-enceinte"]]],
+  ["Adultes et seniors", "Mal de dos, nuque raide, sciatique, tensions après une longue journée assise : le bilan sert à comprendre d'où vient la gêne avant de choisir les techniques.", [["Tous les motifs de consultation", "/osteopathie"]]],
+  ["Sportifs", "Course à pied, vélo, natation ou sport en salle : un accompagnement avant une échéance, pendant une reprise ou quand une gêne revient à l'effort.", [["Ostéopathie du sport", "/osteopathie/sport"]]],
+  ["Drainage Renata França", `La méthode brésilienne, pratiquée sur l'ensemble du corps, pour une sensation de légèreté. La séance est à ${euros(SEV.drainage)} au cabinet de la Grande Rue. C'est une pratique de bien-être, distincte de l'ostéopathie.`, [["Drainage Renata França à Sèvres", "/drainage/sevres"]]],
+];
+
+const ETAPES = [
+  ["Votre demande", "On commence par parler de ce qui vous amène, de vos antécédents et de vos habitudes. Vos comptes rendus d'examens récents sont utiles si vous en avez."],
+  ["L'examen", "Observation, tests de mobilité et palpation permettent de situer les tensions et de vérifier que l'ostéopathie est adaptée à votre situation."],
+  ["Les soins", "Les techniques sont choisies avec vous, selon votre âge et votre confort. Dites-le à tout moment si un geste vous gêne."],
+  ["La suite", "Vous repartez avec des conseils à appliquer chez vous. Un autre rendez-vous n'est proposé que s'il est utile."],
+];
+
+const TARIFS = [
+  { label: "Consultation adulte", prix: SEV.adult },
+  { label: "Nourrisson et enfant (jusqu'à 12 ans)", prix: SEV.child },
+  { label: "Offre post-accouchement maman + bébé", prix: SEV.postnatal },
+  { label: "Dimanche et jours fériés", prix: SEV.sunday },
+  { label: "Drainage Renata França, corps entier", prix: SEV.drainage },
+  { label: "Cure de 5 drainages Renata França", prix: SEV.drainageCourse },
+];
+
+const SCHEMAS = [
   clinicSchema("sevres", {
     withRating: true,
     extra: {
@@ -49,119 +74,85 @@ const SEVRES_SCHEMAS = [
         "Cabinet d'ostéopathie d'Hilary Farid à Sèvres. Consultations pour adultes, nourrissons, femmes enceintes, sportifs et seniors.",
     },
   }),
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ_SEVRES.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  },
-];
-
-const SOINS = [
-  ["Bébés et jeunes enfants", "Les gestes sont très doux et vous restez à ses côtés. Pensez à apporter son carnet de santé.", "/osteopathie/nourrisson"],
-  ["Grossesse et après l'accouchement", "Dos, bassin, respiration : la consultation s'adapte au stade de votre grossesse.", "/osteopathie/femme-enceinte"],
-  ["Adultes et seniors", "Mal de dos, nuque raide, sciatique, tensions après une longue journée assise.", "/osteopathie"],
-  ["Sportifs", "Avant une échéance, pendant une reprise ou quand une gêne revient à l'effort.", "/osteopathie/sport"],
-  ["Drainage Renata França", `Corps entier, ${CABINET.prices.drainage} € la séance.`, "/drainage/sevres"],
-  ["Tête plate du nourrisson", "Plagiocéphalie, idéalement avant 4 mois", "/osteopathie/plagiocephalie"],
-  ["Freins restrictifs", "Avant et après la frénectomie", "/osteopathie/freins-restrictifs"],
-];
-
-const ETAPES = [
-  ["Votre demande", "On commence par parler de ce qui vous amène, de vos antécédents et de vos habitudes."],
-  ["L'examen", "Observation, tests de mobilité et palpation permettent de situer les tensions."],
-  ["Les soins", "Les techniques sont choisies avec vous. Dites-le à tout moment si un geste vous gêne."],
-  ["La suite", "Des conseils à appliquer chez vous. Un autre rendez-vous n'est proposé que s'il est utile."],
+  faqPage(FAQ),
 ];
 
 export default function SevresPage() {
   return (
     <>
-      <JsonLd data={SEVRES_SCHEMAS} />
+      <JsonLd data={SCHEMAS} />
       <Hero
         photo="/cabinet-sevres/hilary-sevres.webp"
-        alt="Hilary Farid dans son cabinet de Sèvres"
+        alt="Cabinet d'ostéopathie à Sèvres – Hilary Farid, 104 Grande Rue"
         cadre="h-[330px] object-[55%_30%]"
         titre="Ostéopathe à Sèvres (92310) – 104 Grande Rue"
         intro="Un espace moderne, calme et lumineux pensé pour votre bien-être."
       >
-        <RatingLine rating={CABINET.rating} />
-        <BookButton />
+        <RatingLine rating={CLINICS.sevres.rating} />
+        <BookButton>Prendre RDV Doctolib</BookButton>
       </Hero>
 
-      <Section id="specialites" ton="bleu" titre="Pour qui et pour quoi consulter ?" sous={<P>Au milieu de la Grande Rue, le cabinet reçoit les habitants de Sèvres et des villes voisines, comme Meudon, Chaville ou Boulogne-Billancourt.</P>}>
-        <LinkRows liens={SOINS} filet="bleu" colonnes />
+      <Section id="specialites" ton="bleu" titre="Pour qui et pour quoi consulter à Sèvres ?" sous={<P>Au milieu de la Grande Rue, le cabinet reçoit les habitants de Sèvres et des villes voisines, comme Meudon, Chaville ou Boulogne-Billancourt.</P>}>
+        <InfoRows lignes={SOINS} filet="bleu" colonnes />
       </Section>
 
-      <Section id="osteopathe" split titre="Votre ostéopathe">
-        <div className="flex flex-col gap-4">
-          <P>Ostéopathe D.O. diplômée, je vous accueille au cabinet de Sèvres dans une approche globale, douce et personnalisée.</P>
-          <P>Mon objectif est de comprendre l&apos;origine de vos douleurs pour agir de manière durable, tout en respectant votre histoire et votre corps.</P>
-          <TextLink href="/a-propos">Mon parcours et mes formations</TextLink>
-        </div>
+      <Section id="cabinet" titre="Un cadre apaisant pour des soins de qualité" sous={<P>{"Le cabinet d'ostéopathie de Sèvres a été conçu pour offrir un lieu lumineux, chaleureux et propice au relâchement. Chaque détail a été pensé pour vous accueillir dans les meilleures conditions."}</P>}>
+        <Photos
+          photos={[
+            ["/cabinet-sevres/cabinet-sevres-1.webp", "Salle de consultation du cabinet d'ostéopathie à Sèvres – Hilary Farid"],
+            ["/cabinet-sevres/cabinet-sevres-2.webp", "Table de soin ostéopathie au cabinet de Sèvres – Hilary Farid"],
+            ["/cabinet-sevres/cabinet-sevres-3.webp", "Salle d'attente du cabinet d'ostéopathie Sèvres – 104 Grande Rue"],
+          ]}
+        />
       </Section>
 
-      <Reviews
-        id="avis"
-        titre="Les avis Google du cabinet"
-        rating={CABINET.rating}
-        avis={[["Fred G.", "sevres"], ["Laures", "sevres"], ["Karime C.", "sevres"]]}
-      />
+      <Section id="osteopathe" colle split titre="Votre ostéopathe – Hilary Farid">
+        <P>{"Ostéopathe DO diplômée, je vous accueille au cabinet de Sèvres dans une approche globale, douce et personnalisée. Mon objectif est de comprendre l'origine de vos douleurs pour agir de manière durable, tout en respectant votre histoire et votre corps."}</P>
+        <P>{"Formée aux techniques structurelles, viscérales, crâniennes et tissulaires, j'accompagne également les femmes enceintes, les nourrissons ainsi que les sportifs dans leur récupération physique."}</P>
+      </Section>
 
-      <Section id="consultation" titre="Une consultation à Sèvres">
+      <Section id="consultation" ton="sable" titre="Le déroulé de votre consultation à Sèvres">
         <Steps etapes={ETAPES} />
-        <Mention type="osteo" nu />
+        <Petit>{"L'ostéopathie ne remplace pas un avis médical. En cas de fièvre, de symptôme inhabituel ou de douleur intense, consultez d'abord votre médecin."}</Petit>
       </Section>
 
-      <Section id="tarifs" ton="bleu" split titre="Tarifs à Sèvres">
-        <PriceList lignes={prixOsteo({ cabinet: "sevres" })} />
-        <BookButton />
-        <Petit>Une facture est remise après chaque consultation d&apos;ostéopathie : selon votre contrat, votre mutuelle peut en prendre une partie en charge.</Petit>
+      <Reviews id="avis" cabinet="sevres" />
+
+      <Section id="tarifs" ton="bleu" split titre="Tarifs du cabinet de Sèvres">
+        <PriceList lignes={TARIFS} />
+        <Petit>{"Une facture est remise après chaque consultation d'ostéopathie : selon votre contrat, votre mutuelle peut en prendre une partie en charge. Le drainage Renata França n'est pas remboursé."}</Petit>
+        <BookButton>Réserver en ligne</BookButton>
         <TextLink href="/tarifs">Voir tous les tarifs</TextLink>
       </Section>
 
-      <div id="cabinet" className="lg:pt-[88px]">
-        <DeuxPhotos
-          photos={[
-            ["/cabinet-sevres/cabinet-sevres-3.webp", "Table de soin du cabinet de Sèvres"],
-            ["/cabinet-sevres/cabinet-sevres-1.webp", "Salle d'attente du cabinet de Sèvres"],
-          ]}
-        />
-      </div>
+      <Section id="pourquoi" split titre="Pourquoi consulter à Sèvres ?">
+        <CheckList items={[
+          "Cabinet lumineux, moderne et apaisant",
+          "Soins adaptés aux adultes, nourrissons & femmes enceintes",
+          "Situé en plein cœur de la Grande Rue de Sèvres",
+          "Matériel professionnel et salle de soin premium",
+          "Accueil chaleureux, écoute et accompagnement personnalisé",
+        ]} />
+      </Section>
 
-      <section className={`${WRAP} grid gap-7 pb-11 pt-8 md:grid-cols-2 md:gap-12 lg:gap-16 lg:pb-[88px] lg:pt-14`}>
-        <div id="pourquoi" className="flex flex-col gap-[18px]">
-          <h2>Un cadre apaisant, Grande Rue</h2>
-          <P>Un lieu lumineux, chaleureux et propice au relâchement.</P>
-          <CheckList items={["Adapté aux nourrissons et aux parents avec poussette", "En plein cœur de la Grande Rue de Sèvres"]} />
-        </div>
-        <div id="acces" className="flex flex-col gap-[18px]">
-          <p>
-            <strong className="text-brun">104 Grande Rue, 92310 Sèvres</strong>
-            <span className="block">Bus 426 (Square de la Forge), à 1 min à pied</span>
-            <span className="block">Bus 171 (Place Gabriel Péri), à 3 min à pied</span>
-          </p>
-          <Itineraire cabinet="sevres" />
-          <div className="flex flex-col gap-2 border-t border-sable-filet pt-[18px]">
-            <h3>Horaires</h3>
+      <Section id="acces" ton="sable" split titre="Adresse, accès et horaires">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+          <div className="flex flex-col gap-3">
+            <TextLink href={CLINICS.sevres.mapsUrl}>104 Grande Rue, 92310 Sèvres</TextLink>
+            <P>À 1 min à pied du bus 426 (Square de la Forge) et à 3 min du bus 171 (Place Gabriel Péri).</P>
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3>Horaires du cabinet</h3>
             <Hours cabinet="sevres" />
           </div>
         </div>
-      </section>
-
-      <Section id="faq" etroit colle titre="Questions fréquentes">
-        <Faq items={FAQ_SEVRES} />
       </Section>
 
-      <Section ton="bleu" titre={<>Prendre <span className="whitespace-nowrap">rendez-vous</span> à Sèvres</>}>
-        <div className="flex flex-col gap-[18px]">
-          <P>Réservation en ligne sur Doctolib, 24h/24.</P>
-          <BookButton />
-        </div>
+      <Section id="faq" etroit titre="FAQ – Cabinet d'ostéopathie à Sèvres">
+        <Faq items={FAQ} />
       </Section>
+
+      <Cta ton="bleu" titre="Prendre rendez-vous à Sèvres" texte={`Consultations le ${OPEN_DAYS_SEVRES_FR}.`} bouton="Réserver sur Doctolib" />
     </>
   );
 }

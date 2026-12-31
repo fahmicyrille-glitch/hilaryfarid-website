@@ -105,6 +105,7 @@ export default function ContactForm() {
           name="name"
           autoComplete="name"
           required
+          placeholder={isEn ? "Your name" : "Votre nom"}
           className={CHAMP}
         />
         </div>
@@ -120,6 +121,7 @@ export default function ContactForm() {
           name="email"
           autoComplete="email"
           required
+          placeholder={isEn ? "Your email" : "Votre e-mail"}
           className={CHAMP}
         />
         </div>
@@ -134,6 +136,7 @@ export default function ContactForm() {
           type="tel"
           name="telephone"
           autoComplete="tel"
+          placeholder={isEn ? "Your phone (optional)" : "Votre téléphone (optionnel)"}
           className={CHAMP}
         />
         </div>
@@ -148,6 +151,7 @@ export default function ContactForm() {
           name="message"
           rows={5}
           required
+          placeholder={isEn ? "Your message" : "Votre message"}
           className={CHAMP}
         />
         </div>

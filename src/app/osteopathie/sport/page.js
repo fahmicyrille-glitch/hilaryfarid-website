@@ -1,14 +1,14 @@
-import Link from "next/link";
-import {
-  BookButton, Breadcrumb, CheckList, euros, Hero, JsonLd, LinkRows, Mention, Paires,
-  Petit, PriceList, prixOsteo, RatingLine, Reviews, Section, TextLink,
-} from "@/components/ui";
 import Faq from "@/components/Faq";
+import {
+  BookButton, Breadcrumb, CheckList, Cta, Hero, JsonLd, LinkRows, P, Paires, PriceList, RatingLine,
+  Reviews, Section, Surtitre, TextLink, choixAvis, euros, prixOsteo,
+} from "@/components/ui";
 import { CLINICS } from "@/config/siteConfig";
 import { faqPage } from "@/lib/schema";
 
-const PRIX = CLINICS.paris15.prices; // tarifs d'ostéopathie identiques à Sèvres
+const P15 = CLINICS.paris15.prices;
 
+// Une seule source pour la FAQ affichée et le schéma FAQPage
 const FAQ = [
   {
     q: "Quand consulter un ostéopathe en tant que sportif ?",
@@ -16,11 +16,11 @@ const FAQ = [
   },
   {
     q: "L'ostéopathie peut-elle soigner une tendinite ?",
-    a: "L'ostéopathie travaille sur les déséquilibres mécaniques qui provoquent ou entretiennent la tendinite.",
+    a: "L'ostéopathie traite les déséquilibres mécaniques qui provoquent ou entretiennent la tendinite. En libérant les tensions en amont et en aval, elle accélère la récupération et prévient les récidives.",
   },
   {
     q: "L'ostéopathie améliore-t-elle les performances sportives ?",
-    a: "Elle favorise une meilleure mobilité globale et une respiration plus efficace. De nombreux sportifs l'intègrent à leur préparation.",
+    a: "Oui. Meilleure mobilité globale, respiration plus efficace, récupération neuromusculaire optimisée. De nombreux sportifs de haut niveau intègrent l'ostéopathie à leur préparation physique.",
   },
   {
     q: "Combien de temps avant une compétition consulter ?",
@@ -28,8 +28,46 @@ const FAQ = [
   },
   {
     q: "L'ostéopathie aide-t-elle à récupérer plus vite après l'effort ?",
-    a: "En libérant les tensions musculaires et en travaillant la mobilité articulaire, elle favorise la récupération après un effort intense.",
+    a: "Oui. En améliorant la circulation, libérant les tensions musculaires et optimisant la mobilité articulaire, l'ostéopathie favorise une récupération plus rapide après un effort intense.",
   },
+];
+
+const MOMENTS = [
+  { sur: "Avant", titre: "Bilan préventif", items: [
+    "Avant une compétition ou reprise d'activité",
+    "Bilan annuel de mobilité et d'équilibre",
+    "Détection des zones de compensation silencieuses",
+    "Optimisation de la chaîne posturale",
+  ] },
+  { sur: "Pendant", titre: "Traitement des blessures", items: [
+    "Tendinites (Achille, rotulienne, épaule)",
+    "Entorses et suites de traumatismes",
+    "Douleurs lombaires et cervicales du sportif",
+    "Pubalgie, périostite, syndrome de la bandelette",
+  ] },
+  { sur: "Après", titre: "Récupération", items: [
+    "Récupération post-compétition",
+    "Soulagement des tensions musculaires résiduelles",
+    "Amélioration de la qualité du sommeil et de la récupération",
+    "Réduction du temps de retour à l'entraînement",
+  ] },
+];
+
+const SPORTS = [
+  ["Course à pied", "Syndrome de la bandelette ilio-tibiale, périostite tibiale, douleur de genou du coureur"],
+  ["Natation", "Épaule du nageur, douleurs cervicales, blocages de la cage thoracique"],
+  ["Cyclisme", "Cervicalgie du cycliste, genoux, dos de selle, douleurs de poignets"],
+  ["Football / Rugby", "Entorses de cheville, pubalgie, douleurs lombaires, traumatismes crâniens légers"],
+  ["Tennis / Padel", "Épicondylite (tennis elbow), douleurs d'épaule, blocages dorsaux"],
+  ["CrossFit / Musculation", "Douleurs d'épaule, lombalgies, hanches, genoux"],
+  ["Danse / Arts martiaux", "Mobilité articulaire, entorses, tensions chroniques des chaînes postérieures"],
+  ["Tout sport de compétition", "Bilan semestriel préventif, préparation physique intégrative"],
+];
+
+const SPECIALITES = [
+  ["Ostéopathie Nourrisson", "Coliques, reflux, plagiocéphalie, freins restrictifs. Formation Centre YGY.", "/osteopathie/nourrisson", "En savoir plus"],
+  ["Grossesse & Post-partum", "Lombalgies, sciatique, préparation à l'accouchement, récupération post-partum. Formation CFPCO.", "/osteopathie/femme-enceinte", "En savoir plus"],
+  ["Drainage Renata França", "Récupération musculaire, jambes légères et bien-être profond.", "/drainage", "En savoir plus"],
 ];
 
 const SCHEMAS = [
@@ -71,77 +109,58 @@ const SCHEMAS = [
   faqPage(FAQ),
 ];
 
-const MOMENTS = [
-  ["Avant", "Bilan préventif", ["Avant une compétition ou une reprise d'activité", "Bilan annuel de mobilité et d'équilibre", "Détection des zones de compensation"]],
-  ["Pendant", "Traitement des blessures", ["Tendinites (Achille, rotulienne, épaule)", "Entorses et suites de traumatismes", "Douleurs lombaires et cervicales", "Pubalgie, périostite, syndrome de la bandelette"]],
-  ["Après", "Récupération", ["Récupération après une compétition", "Tensions musculaires résiduelles", "Retour à l'entraînement"]],
-];
-
-const SPORTS = [
-  ["Course à pied", "Bandelette ilio-tibiale, périostite, genou du coureur"],
-  ["Natation", "Épaule du nageur, cervicales, cage thoracique"],
-  ["Cyclisme", "Cervicales, genoux, dos, poignets"],
-  ["Football, rugby", "Entorses de cheville, pubalgie, lombaires"],
-  ["Tennis, padel", "Tennis elbow, épaule, blocages dorsaux"],
-  ["CrossFit, musculation", "Épaules, lombaires, hanches, genoux"],
-  ["Danse, arts martiaux", "Mobilité articulaire, entorses, tensions chroniques"],
-];
-
-const LIRE = [
-  ["Drainage Renata França", "Jambes légères et bien-être", "/drainage"],
-  ["Ostéopathie nourrisson", "Coliques, reflux, torticolis, succion", "/osteopathie/nourrisson"],
-  ["Grossesse & post-partum", "Lombalgies, sciatique, préparation à l'accouchement", "/osteopathie/femme-enceinte"],
-];
-
-export default function OsteopathieSportPage() {
+export default function SportPage() {
   return (
     <>
       <JsonLd data={SCHEMAS} />
       <Hero
         haut={<Breadcrumb items={[["Accueil", "/"], ["Ostéopathie", "/osteopathie"], ["Ostéopathie du Sport"]]} />}
         photo="/osteopathie/man.webp"
-        alt="Soin d'ostéopathie du dos et de la nuque"
+        alt="Ostéopathie du sport par Hilary Farid à Paris 15 et Sèvres"
         cadre="h-[300px] object-[50%_40%]"
+        sur="Ostéopathie du Sport · Prévention & Performance"
         titre="Ostéopathie du Sport à Paris 15 & Sèvres"
-        intro="Coureur du dimanche, nageur compétiteur ou pratiquant régulier : récupérer plus vite et prévenir les blessures qui bloquent votre progression."
-        pied="Paris 15 et Sèvres"
+        intro="Que vous soyez coureur du dimanche, nageur compétiteur ou pratiquant régulier, l'ostéopathie vous aide à performer sans douleur, récupérer plus vite et prévenir les blessures qui bloquent votre progression."
+        pied="Cabinets à Paris 15 (75015) et Sèvres (92310)"
       >
-        <RatingLine prix={euros(PRIX.adult)} />
-        <BookButton />
+        <RatingLine point prix={euros(P15.adult, "fr")} />
+        <BookButton>Prendre RDV</BookButton>
+        <TextLink href="/tarifs">Voir les tarifs</TextLink>
       </Hero>
 
-      <Section ton="bleu" titre="Quand consulter ?">
+      <Section ton="bleu" titre="Quand consulter un ostéopathe sportif ?">
         <div className="grid gap-[30px] md:grid-cols-3 md:gap-8 lg:gap-12">
-          {MOMENTS.map(([moment, titre, items]) => (
-            <div key={moment} className="flex flex-col gap-3">
-              <h3>{moment} : {titre.toLowerCase()}</h3>
+          {MOMENTS.map(({ sur, titre, items }) => (
+            <div key={titre} className="flex flex-col gap-3">
+              <div>
+                <Surtitre>{sur}</Surtitre>
+                <h3>{titre}</h3>
+              </div>
               <CheckList items={items} />
             </div>
           ))}
         </div>
       </Section>
 
-      <Section split titre="Votre sport, vos douleurs">
-        <Paires lignes={SPORTS} />
+      <Section split titre="Sports et pathologies fréquemment traités">
+        <Paires lignes={SPORTS} filet="sable" />
       </Section>
 
-      <Reviews avis={[["Majda F.", "paris15"], ["Raphaël N.", "paris15"]]} ville />
+      <Reviews avis={choixAvis([["Majda F.", "paris15"], ["Raphaël N.", "paris15"]])} />
 
-      <Section ton="bleu" split titre="Tarif">
-        <PriceList lignes={prixOsteo({ cles: ["adult"] })} />
-        <BookButton />
-        <Petit>Remboursement possible par la mutuelle, selon votre contrat.</Petit>
-        <TextLink href="/tarifs">Voir tous les tarifs</TextLink>
+      <Section ton="bleu" split titre="Consultations d'Ostéopathie">
+        <PriceList lignes={prixOsteo(["adult"], "fr")} />
       </Section>
 
       <Section etroit titre="Questions fréquentes">
         <Faq items={FAQ} />
       </Section>
 
-      <Section colle titre="À lire aussi">
-        <LinkRows colonnes liens={LIRE} />
+      <Section colle titre="Pages spécialisées" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
+        <LinkRows colonnes liens={SPECIALITES} />
       </Section>
-      <Mention type="osteo" />
+
+      <Cta ton="bleu" titre="Prêt(e) à performer sans douleur ?" texte="Cabinets à Paris 15 (75015) et Sèvres (92310). Prise de RDV en ligne sur Doctolib." bouton="Prendre RDV Doctolib" liens={[["Retour à l'ostéopathie", "/osteopathie"]]} />
     </>
   );
 }

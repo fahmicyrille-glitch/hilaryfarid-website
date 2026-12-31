@@ -1,110 +1,64 @@
 // src/components/ReviewsPage.jsx — contenu de /temoignages et /en/temoignages (composant serveur)
-import { BookButton, Breadcrumb, Hero, JsonLd, OutlineLink, RatingLine, Section, note } from "@/components/ui";
-import { CLINICS, clinicSchema } from "@/config/siteConfig";
-import { GOOGLE_REVIEWS, reviewDateEn } from "@/data/googleReviews";
-import { nb } from "@/lib/typo";
+import { BookButton, Hero, JsonLd, ListeAvis, OutlineLink, P, Section } from "@/components/ui";
+import { CLINICS, clinicSchema, ratingFr } from "@/config/siteConfig";
+import { GOOGLE_REVIEWS } from "@/data/googleReviews";
 
 const T = {
   fr: {
-    home: ["Accueil", "/"],
-    crumb: "Témoignages",
     h1: "Témoignages de patients",
     intro: "Des avis laissés sur Google par des patients venus en ostéopathie aux cabinets de Paris 15 et de Sèvres.",
-    count: (n) => `${n} avis Google`,
-    more: (n) => `Voir ${n} autres avis`,
-    google: "Voir sur Google",
+    book: "Prendre RDV Doctolib",
+    title: "Sélection d'avis Google 5 étoiles",
+    rating: (c) => `${ratingFr(c.rating.ratingValue)}/5, ${c.rating.reviewCount} avis Google`,
     ctaTitle: "Vous souhaitez partager votre expérience ?",
     ctaText: "Votre avis aide d'autres patients à faire leur choix.",
     cta: "Laisser un avis Google",
   },
   en: {
-    home: ["Home", "/en"],
-    crumb: "Testimonials",
     h1: "Patient Testimonials",
     intro: "Reviews left on Google by osteopathy patients of the Paris 15 and Sèvres clinics.",
-    count: (n) => `${n} Google reviews`,
-    more: (n) => `See ${n} more reviews`,
-    google: "See on Google",
+    book: "Book via Doctolib",
+    title: "A selection of 5-star Google reviews",
+    rating: (c) => `${c.rating.ratingValue}/5, ${c.rating.reviewCount} Google reviews`,
     ctaTitle: "Would you like to share your experience?",
     ctaText: "Your review helps other patients make their choice.",
     cta: "Leave a Google review",
   },
 };
 
-// Avis visibles avant « Voir N autres avis » : les plus récents, hors textes très longs
-const VISIBLES = { paris15: 5, sevres: 4 };
 const LONG = 350;
-
-function Avis({ review, lang, t }) {
-  return (
-    <figure data-review={review.id} className="flex flex-col gap-1.5 border-b border-sable-filet py-5 lg:py-7">
-      <blockquote lang="fr" data-review-text className="max-w-[65ch] text-[17px] leading-normal text-brun">
-        «{"\u00a0"}{nb(review.text)}{"\u00a0"}»
-      </blockquote>
-      <figcaption className="flex flex-wrap items-center gap-x-4 text-[14px] text-discret">
-        <span>
-          <span data-review-author>{review.author}</span>, <span data-review-date>{lang === "en" ? reviewDateEn(review.date) : review.date}</span>
-          {lang === "en" && <span className="italic"> – Original review in French</span>}
-        </span>
-        <a
-          href={CLINICS[review.cabinet].googleReviewsUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-[44px] items-center text-lien underline underline-offset-4 hover:text-brun"
-        >
-          {t.google}
-        </a>
-      </figcaption>
-    </figure>
-  );
-}
-
-const GRILLE = "lg:grid lg:grid-cols-2 lg:gap-x-16";
+// Les plus récents d'abord ; un avis très long ne passe pas dans les trois premiers.
+const ranger = (avis) => {
+  const debut = avis.filter((r) => r.text.length <= LONG).slice(0, 3);
+  return [...debut, ...avis.filter((r) => !debut.includes(r))];
+};
 
 export default function ReviewsPage({ lang = "fr" }) {
   const t = T[lang];
   return (
     <>
       <JsonLd data={["paris15", "sevres"].map((k) => clinicSchema(k, { withRating: true }))} />
-      <Hero haut={<Breadcrumb lang={lang} items={[t.home, [t.crumb]]} />} titre={t.h1} intro={t.intro}>
-        <RatingLine lang={lang} />
-        <BookButton lang={lang} />
+      <Hero titre={t.h1} intro={t.intro}>
+        <BookButton>{t.book}</BookButton>
       </Hero>
 
-      {["paris15", "sevres"].map((k) => {
-        const { label, rating } = CLINICS[k];
-        const avis = GOOGLE_REVIEWS.filter((r) => r.cabinet === k);
-        const debut = avis.filter((r) => r.text.length <= LONG).slice(0, VISIBLES[k]);
-        const suite = avis.filter((r) => !debut.includes(r));
-        return (
-          <Section key={k} ton={k === "paris15" ? "sable" : "clair"} className="[&_.flex]:lg:gap-y-4">
-            <div className="flex items-end justify-between gap-4">
-              <h2>{label}</h2>
-              <p className="text-right">
-                <span className="block font-titres text-[38px] leading-none text-[#8A5A30] lg:text-[56px]">{note(rating.ratingValue, lang)}/5</span>
-                <span className="text-[14px] text-discret">{t.count(rating.reviewCount)}</span>
+      <Section ton="sable" titre={t.title}>
+        <div className="flex flex-col gap-12 lg:gap-16">
+          {["paris15", "sevres"].map((k) => (
+            <div key={k} className="flex flex-col gap-5">
+              <p className="text-[17px] text-brun lg:text-[19px]">
+                <strong className="font-titres text-[26px] font-normal lg:text-[32px]">{CLINICS[k].label}</strong>
+                {lang === "en" ? ": " : "\u00a0: "}{t.rating(CLINICS[k])}
               </p>
+              <ListeAvis avis={ranger(GOOGLE_REVIEWS.filter((r) => r.cabinet === k))} lang={lang} />
             </div>
-            <div>
-              <div className={GRILLE}>
-                {debut.map((r) => <Avis key={r.id} review={r} lang={lang} t={t} />)}
-              </div>
-              <details className="group">
-                <summary className="flex min-h-[56px] items-center text-[16px] font-semibold text-lien underline underline-offset-4 hover:text-brun group-open:hidden">
-                  {t.more(suite.length)}
-                </summary>
-                <div className={GRILLE}>
-                  {suite.map((r) => <Avis key={r.id} review={r} lang={lang} t={t} />)}
-                </div>
-              </details>
-            </div>
-          </Section>
-        );
-      })}
+          ))}
+        </div>
+      </Section>
 
-      <Section ton="sable" titre={t.ctaTitle}>
-        <p className="max-w-[65ch]">{t.ctaText}</p>
-        <OutlineLink href="https://g.page/r/CdYpGglMJd2KEAE/review">{t.cta}</OutlineLink>
+      <Section titre={t.ctaTitle}>
+        <P>{t.ctaText}</P>
+        <div><OutlineLink href="https://g.page/r/CdYpGglMJd2KEAE/review">{t.cta}</OutlineLink></div>
       </Section>
     </>
   );

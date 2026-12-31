@@ -1,10 +1,11 @@
-import { faqPage } from "@/lib/schema";
 import Faq from "@/components/Faq";
 import {
-  BookButton, Breadcrumb, Hero, JsonLd, P, PhotoTexte, RatingLine, Reviews,
-  Section,
+  BookButton, CheckList, Cta, Hero, JsonLd, P, PhotoTexte, RatingLine, Section,
 } from "@/components/ui";
+import { faqPage } from "@/lib/schema";
+import { nb } from "@/lib/typo";
 
+// Une seule source pour la FAQ affichée et le schéma FAQPage
 const FAQ = [
   {
     q: "Hilary est-elle spécialisée pour les nourrissons ?",
@@ -16,17 +17,32 @@ const FAQ = [
   },
   {
     q: "Est-elle formée au drainage Renata França ?",
-    a: "Oui, elle est formée officiellement à la méthode Renata França, qu'elle pratique avec son expertise de l'anatomie.",
+    a: "Oui, elle est formée officiellement à la méthode Renata França pour allier l'efficacité du soin à la sécurité de l'expertise anatomique.",
   },
 ];
 
-// [année, titre, école, contenu]
 const FORMATIONS = [
-  ["2021", "Ostéopathie (D.O.)", "Institut Dauphine d'Ostéopathie, Paris", "5 années à temps plein, diplôme agréé RNCP niveau 7. Techniques structurelles, viscérales, crâniennes et tissulaires."],
-  ["2023", "Nourrissons et pédiatrie", "Centre YGY – Catherine Rybus", "De 0 à 1 an : tensions, asymétries, reflux, coliques."],
-  ["2023", "Drainage Renata França", "SPA Renata França", "Formation officielle à la méthode."],
-  ["2024", "Troubles de la succion", "Centre YGY – Catherine Rybus", "Allaitement, troubles mandibulaires, freins restrictifs."],
-  ["2025", "Grossesse et post-partum", "CFPCO", "Bassin, lombaires, respiration et mobilité."],
+  { titre: "Ostéopathie (D.O.)", lieu: "Institut Dauphine d'Ostéopathie – Paris (IDO Paris) - 2021", items: [
+    "Formation complète en 5 années à temps plein",
+    "Diplôme d'Ostéopathe agréé RNCP Niveau 7",
+    "Études approfondies en anatomie, physiologie et biomécanique",
+    "Pratique clinique encadrée en consultations réelles",
+    "Techniques structurelles, viscérales, crâniennes & tissulaires",
+    "Accompagnement de nourrissons, femmes enceintes, sportifs & adultes",
+  ] },
+  { titre: "Nourrissons – Pédiatrie", lieu: "Centre YGY – Catherine Rybus — 2023", items: [
+    "Prise en charge du nourrisson (0 à 1 an)",
+    "Tensions, asymétries, reflux, coliques",
+  ] },
+  { titre: "Troubles de la succion", lieu: "Centre YGY – Catherine Rybus — 2024", items: [
+    "Allaitement et troubles mandibulaires",
+    "Freins restrictifs (pré & post frénectomie)",
+  ] },
+  { titre: "Grossesse & Post-partum", lieu: "CFPCO — 2025", items: [
+    "Douleurs du bassin & lombaires",
+    "Respiration & mobilité (De l'inconfort au bien-être)",
+  ] },
+  { titre: "Drainage Lymphatique", lieu: "SPA Renata França — 2023", texte: "Formation officielle à la méthode de drainage Renata França." },
 ];
 
 const SCHEMAS = [
@@ -36,7 +52,8 @@ const SCHEMAS = [
     "@id": "https://www.hilaryfarid-osteopathe.fr/a-propos#page",
     url: "https://www.hilaryfarid-osteopathe.fr/a-propos",
     name: "À propos – Hilary Farid, Ostéopathe D.O.",
-    description: "Présentation d'Hilary Farid, ostéopathe D.O. installée à Sèvres et Paris 15. Formations, approche thérapeutique, spécialisations nourrissons, femmes enceintes, adultes et sportifs.",
+    description:
+      "Présentation d'Hilary Farid, ostéopathe D.O. installée à Sèvres et Paris 15. Formations, approche thérapeutique, spécialisations nourrissons, femmes enceintes, adultes et sportifs.",
     image: "https://www.hilaryfarid-osteopathe.fr/hilary.webp",
     about: {
       "@type": "Person",
@@ -69,70 +86,55 @@ export default function AProposPage() {
       <JsonLd data={SCHEMAS} />
       <Hero
         id="intro"
-        haut={<Breadcrumb items={[["Accueil", "/"], ["À propos"]]} />}
         photo="/hilary-cabinet.webp"
-        alt="Hilary Farid, ostéopathe D.O., souriante dans son cabinet"
+        alt="Hilary Farid, Ostéopathe DO"
         cadre="h-[380px] object-[50%_24%]"
         titre="Faisons connaissance"
         intro="Ostéopathe D.O. diplômée, je vous accompagne avec douceur et écoute à travers une pratique adaptée aux nourrissons, femmes enceintes, adultes et sportifs."
-        pied="Je vous reçois à Paris 15 et à Sèvres"
       >
-        <RatingLine />
-        <BookButton />
+        <RatingLine suite=" Sèvres & Paris 15" />
+        <BookButton>Prendre RDV Doctolib</BookButton>
       </Hero>
 
       <Section id="qui" ton="sable" split titre="Qui suis-je ?">
-        <P>Je suis Hilary Farid, ostéopathe D.O. installée à Sèvres et Paris 15.</P>
-        <P>
-          Passionnée par l&apos;humain, le mouvement et l&apos;accompagnement global, j&apos;ai à cœur de vous proposer une pratique
-          douce, précise et sécuritaire.
-        </P>
-        <P>
-          Adulte souffrant de maux de dos, sportif en récupération, femme enceinte cherchant du confort ou parent
-          souhaitant faire un bilan pour son nourrisson : mon approche s&apos;adapte à chaque étape de la vie.
-        </P>
+        <P>Je suis Hilary Farid, Ostéopathe D.O. installée à Sèvres et Paris 15.</P>
+        <P>{"Passionnée par l'humain, le mouvement et l'accompagnement global, j'ai à cœur de vous proposer une pratique douce, précise et sécuritaire."}</P>
+        <P>{"Mon approche s'adapte à chaque étape de la vie : que vous soyez un adulte souffrant de maux de dos, un sportif en récupération, une femme enceinte cherchant du confort, ou un parent souhaitant faire un bilan pour son nourrisson."}</P>
       </Section>
 
-      <Section id="formations" split titre="Formations et expertises">
-        <ol className="border-t border-sable-filet">
-          {FORMATIONS.map(([annee, titre, ecole, contenu]) => (
-            <li key={titre} className="grid grid-cols-[64px_minmax(0,1fr)] gap-x-3.5 border-b border-sable-filet py-[18px] md:grid-cols-[120px_minmax(0,1fr)] lg:py-6">
-              <span className="font-titres text-[24px] leading-[1.2] text-[#8A5A30] lg:text-[32px]">{annee}</span>
-              <div className="flex flex-col gap-[3px]">
+      <Section id="formations" split titre="Formations & Expertises">
+        <div>
+          {FORMATIONS.map(({ titre, lieu, items, texte }) => (
+            <div key={titre} className="flex flex-col gap-3 border-b border-sable-filet py-6 first:pt-0 last:border-0 last:pb-0">
+              <div className="flex flex-col gap-1">
                 <h3>{titre}</h3>
-                <p className="text-[15px] font-medium leading-[1.45] text-brun lg:text-[16px]">{ecole}</p>
-                <p className="text-[15px] leading-[1.55] lg:text-[16px]">{contenu}</p>
+                <p className="text-[15px] font-semibold text-[#8A5A30] lg:text-[16px]">{nb(lieu)}</p>
               </div>
-            </li>
+              {items && <CheckList items={items} />}
+              {texte && <P>{texte}</P>}
+            </div>
           ))}
-        </ol>
+        </div>
       </Section>
 
       <PhotoTexte
         id="approche"
+        ton="sable"
         photo="/cabinet-paris15/hilary-paris15.webp"
-        alt="Hilary Farid en soin dans son cabinet de Paris 15"
+        alt="Hilary Farid, ostéopathe D.O. au cabinet de Paris 15"
         cadre="h-[400px] object-[40%_0]"
         titre="Mon approche"
       >
-        <P>
-          Chaque patient est unique. Je prends le temps d&apos;écouter votre histoire, de comprendre vos douleurs et
-          d&apos;analyser votre posture, pour un traitement ciblé sur l&apos;origine du problème plutôt que sur le simple
-          symptôme.
-        </P>
-        <P>Mes techniques sont toujours appliquées avec respect et douceur, en adéquation avec vos besoins du moment.</P>
+        <P>{"Chaque patient est unique. Je prends le temps d'écouter votre histoire, de comprendre vos douleurs et d'analyser votre posture afin de proposer un traitement précis, ciblé sur l'origine du problème plutôt que sur le simple symptôme."}</P>
+        <P>Mes techniques (structurelles, viscérales, crâniennes et tissulaires) sont toujours appliquées avec respect et douceur, en totale adéquation avec vos besoins du moment.</P>
+        <P>{"L'objectif final ? Vous soulager durablement, restaurer la mobilité de vos tissus et vous permettre de retrouver un équilibre corporel optimal."}</P>
       </PhotoTexte>
 
-      <Reviews avis={[["Mayer A.", "paris15"], ["Karime C.", "sevres"]]} ville />
-
-      <Section id="faq" etroit titre="Questions fréquentes">
+      <Section id="faq" etroit titre="FAQ – À propos">
         <Faq items={FAQ} />
       </Section>
 
-      <Section id="cta" ton="sable" titre="Besoin d'un rendez-vous ?">
-        <P>Je vous reçois dans mes cabinets de Sèvres et Paris 15.</P>
-        <BookButton />
-      </Section>
+      <Cta id="cta" titre="Besoin d'un rendez-vous ?" texte="Je vous reçois dans mes cabinets de Sèvres et Paris 15." bouton="Réserver une séance" />
     </>
   );
 }
