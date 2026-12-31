@@ -2,12 +2,11 @@
 "use client";
 
 import { CLINICS, formatSiret } from "@/config/siteConfig";
-import { FadeIn } from "@/components/MotionWrapper";
 
 export default function MentionsLegalesPage() {
   return (
     <main className="bg-offwhite min-h-screen py-16 md:py-24 px-6 text-graywarm leading-relaxed">
-      <FadeIn>
+      <>
         <div className="max-w-4xl mx-auto text-center mb-12">
           <h1 className="text-3xl md:text-5xl font-semibold text-primary">
             Mentions légales
@@ -88,7 +87,7 @@ export default function MentionsLegalesPage() {
             </div>
           </section>
         </div>
-      </FadeIn>
+      </>
     </main>
   );
 }

@@ -475,7 +475,7 @@ export function Reviews({ id, cabinet, avis, premiers, drainage = false, childre
     <section id={id} className={`${TONS.sombre} py-11 md:py-16 lg:py-[88px]`}>
       <div className={`${WRAP} flex flex-col gap-[26px] lg:gap-12`}>
         <div className="flex flex-col gap-3">
-          <h2 className="!text-offwhite">{nb(t.titre)}</h2>
+          <h2 className="!text-offwhite">{nbTitre(t.titre)}</h2>
           <p className="text-[16px] text-dore lg:text-[18px]">{nb(phrase)}</p>
           {drainage && <p className="text-[14px] leading-normal text-[#D9C4AF]">{nb(t.origine)}</p>}
         </div>

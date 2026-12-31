@@ -1,32 +1,14 @@
-// src/app/en/page.js — English homepage (Server Component)
 import Image from "next/image";
 import Link from "next/link";
-import { FadeInNoShift } from "@/components/MotionWrapper";
-import GiftCardLink from "@/components/GiftCardLink";
-import BackToTop from "@/components/BackToTop";
-import GoogleReviewsCarousel from "@/components/GoogleReviewsCarousel";
 import StatsBand from "@/components/StatsBand";
-import NeedsLinks from "@/components/NeedsLinks";
-import { REVIEWS_HOME } from "@/data/googleReviews";
 import {
-  GLOBAL_REVIEW_COUNT,
-  GLOBAL_REVIEW_RATING,
-  SEVRES_RATING,
-  PARIS15_RATING,
-  RENATA_OFFICIAL_URL,
-  clinicSchema,
-} from "@/config/siteConfig";
+  BookButton, Cta, GiftLink, Hero, InfoRows, JsonLd, LinkRows, P, Petit, RatingLine, Reviews, Section,
+  Surtitre, TextLink, WRAP, euros,
+} from "@/components/ui";
+import { CLINICS, clinicSchema, RENATA_OFFICIAL_URL } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
-import {
-  IconBone,
-  IconDroplets,
-  IconMapPin,
-  IconBadgeCheck,
-  IconBaby,
-  IconHeartHands,
-  IconSparkle,
-  IconGift,
-} from "@/components/icons/UiIcons";
+import { nb } from "@/lib/typo";
+import { REVIEWS_HOME } from "@/data/googleReviews";
 
 export const metadata = {
   title: "Osteopath D.O. in Sèvres & Paris 15 — English Spoken",
@@ -35,18 +17,34 @@ export const metadata = {
   alternates: hreflangForEn("/en"),
 };
 
-const fadeCss = `
-@keyframes fadeInHero {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.fade-hero {
-  opacity: 0;
-  animation: fadeInHero .8s ease-out .1s forwards;
-}
-`;
+const P15 = CLINICS.paris15.prices;
 
-const HOME_SCHEMAS = [
+// Bleu doux pour l'ostéopathie, sable pour le drainage
+const SOINS = [
+  { titre: "Osteopathy", prix: `from ${euros(P15.child, "en")}`, texte: "A gentle, personalised approach to relieve joint and muscle pain, and digestive or stress-related issues. Adults, infants, pregnant women and athletes welcome.", lien: "Discover osteopathy", href: "/en/osteopathie", fond: "bg-bleu", photo: "/osteopathie/man.webp", alt: "Neck pain relieved by osteopathy", cadrage: "object-[50%_40%]" },
+  { titre: "Renata França Drainage", prix: `from ${euros(P15.drainage, "en")}`, texte: "An invigorating, dynamic manual massage with immediate results. Ideal for water retention, lighter legs, a flatter stomach and a metabolism boost.", lien: "Learn about Renata França drainage", href: "/en/drainage", fond: "bg-sable", photo: "/drainage/carousel/drainage-jambes.webp", alt: "Renata França drainage session on the legs – Hilary Farid's clinic", cadrage: "object-[40%_40%]" },
+];
+
+const BESOINS = [
+  ["Osteopath for babies", null, "/en/osteopathie/nourrisson"],
+  ["Pregnancy and after birth", null, "/en/osteopathie/femme-enceinte"],
+  ["Sports osteopathy", null, "/en/osteopathie/sport"],
+  ["Flat head in infants", null, "/en/osteopathie/plagiocephalie"],
+  ["Tongue-tie and lip-tie", null, "/en/osteopathie/freins-restrictifs"],
+];
+
+const CABINETS = [
+  {
+    titre: "Sèvres Clinic", ville: "Sèvres – 92310", adresse: "104 Grande Rue, 92310 Sèvres, France", voir: "View this location", href: "/en/sevres", carte: CLINICS.sevres.mapsUrl,
+    photos: [["/cabinet-sevres/cabinet-sevres-1.webp", "Consultation room at the Sèvres osteopathy clinic – Hilary Farid"], ["/cabinet-sevres/cabinet-sevres-2.webp", "Treatment table at the Sèvres osteopathy clinic"], ["/cabinet-sevres/cabinet-sevres-3.webp", "Waiting room at the Sèvres clinic"]],
+  },
+  {
+    titre: "Paris 15 Clinic", ville: "Paris 15 – 75015", adresse: "28 Rue Letellier, 75015 Paris, France", voir: "View this location", href: "/en/paris15", carte: CLINICS.paris15.mapsUrl,
+    photos: [["/cabinet-paris15/cabinet-paris15-1.webp", "Consultation room at the Paris 15 osteopathy clinic – Hilary Farid"], ["/cabinet-paris15/cabinet-paris15-2.webp", "Treatment table at the Paris 15 osteopathy clinic"], ["/cabinet-paris15/cabinet-paris15-3.webp", "Waiting room at the Paris 15 clinic"]],
+  },
+];
+
+const SCHEMAS = [
   {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
@@ -66,411 +64,105 @@ const HOME_SCHEMAS = [
 
 export default function HomeEn() {
   return (
-    <main>
-      <style>{fadeCss}</style>
+    <>
+      <JsonLd data={SCHEMAS} />
+      <Hero
+        photo="/hilary-cabinet.webp"
+        alt="Hilary Farid, osteopath and Renata França practitioner in Sèvres and Paris 15"
+        cadre="h-[330px] object-[50%_24%]"
+        titre="Osteopath D.O. in Sèvres (92) & Paris 15"
+        pied="IDO Paris Graduate · Certified Renata França · English Spoken"
+      >
+        <p className="-mt-2 text-[19px] font-semibold leading-snug text-brun lg:text-[22px]">Gentle Osteopathy & Renata França Drainage</p>
+        <P>Hilary Farid welcomes you in Sèvres (92) and Paris 15, near Paris, for comprehensive care — English spoken throughout your visit: relieve your pain with osteopathy, and regain lightness and vitality with the Renata França method.</P>
+        <RatingLine lang="en" />
+        <BookButton>Book an Appointment</BookButton>
+        <div className="flex flex-wrap gap-x-7">
+          <TextLink href="/en/drainage">Renata França Drainage</TextLink>
+          <TextLink href={RENATA_OFFICIAL_URL}>Certified Renata França Practitioner</TextLink>
+        </div>
+      </Hero>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_SCHEMAS) }}
-      />
-
-      {/* ================= HERO SECTION ================= */}
-      <section className="bg-primary text-offwhite relative overflow-hidden pb-24 md:pb-32">
-        <div className="absolute inset-0 opacity-[0.12] pointer-events-none bg-[radial-gradient(circle_at_top,_#ffffff_0,_transparent_55%)]" />
-
-        <div className="max-w-6xl mx-auto px-6 pt-16 md:pt-20 grid md:grid-cols-2 gap-10 items-center relative z-10">
-
-          <div className="fade-hero">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-offwhite">
-              Osteopath D.O.<br />
-              in Sèvres (92) &amp; Paris 15
-            </h1>
-
-            <a
-              href={RENATA_OFFICIAL_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 bg-offwhite/10 border border-offwhite/30 rounded-full px-4 py-1.5 text-xs md:text-sm text-offwhite/90 hover:bg-offwhite/20 transition-colors"
-            >
-              <IconBadgeCheck className="w-4 h-4 text-amber-300" />
-              Certified Renata França Practitioner
-            </a>
-
-            <h2 className="mt-5 text-xl md:text-2xl font-semibold text-offwhite/90 leading-snug">
-              Gentle Osteopathy &amp;<br />
-              Renata França Drainage
-            </h2>
-
-            <p className="mt-5 text-base md:text-lg text-offwhite/90">
-              Hilary Farid welcomes you in Sèvres (92) and Paris 15, near Paris, for comprehensive care — English spoken throughout your visit: relieve your pain with <strong>osteopathy</strong>, and regain lightness and vitality with the <strong>Renata França</strong> method.
-            </p>
-
-            <div className="mt-6 mb-2 flex items-center gap-2">
-              <div className="flex text-amber-400 text-lg drop-shadow-md">★★★★★</div>
-              <span className="text-offwhite/90 text-sm font-medium">
-                {GLOBAL_REVIEW_RATING}/5 on Google ({GLOBAL_REVIEW_COUNT} reviews)
-              </span>
+      <div className="mx-auto grid max-w-[1120px] md:grid-cols-2 md:gap-6 md:px-8 lg:gap-8 xl:px-0">
+        {SOINS.map((s) => (
+          <section key={s.href} className={`relative flex flex-col overflow-hidden md:rounded-2xl ${s.fond}`}>
+            <div className="relative h-[230px] w-full lg:h-[300px]">
+              <Image src={s.photo} alt={s.alt} fill sizes="(min-width: 1184px) 544px, (min-width: 768px) 50vw, 100vw" className={`object-cover ${s.cadrage}`} />
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <button
-                type="button"
-                className="trigger-booking-modal inline-flex items-center gap-2 bg-doctolib text-white px-8 py-4 rounded-full font-semibold text-sm md:text-base shadow-xl hover:bg-doctolib-dark transition-all transform hover:-translate-y-1"
-              >
-                Book an Appointment
-              </button>
-
-              <Link
-                href="/en/drainage"
-                className="inline-flex items-center px-6 py-3 rounded-full text-sm md:text-base text-offwhite border border-offwhite/50 bg-white/10 hover:bg-white/20 transition-colors"
-              >
-                Renata França Drainage
+            <div className="flex flex-1 flex-col gap-3 px-5 pb-[34px] pt-[26px] lg:gap-4 lg:p-10">
+              <h3 className="!font-titres !text-[28px] !font-normal !leading-[1.15] lg:!text-[34px]">{s.titre}</h3>
+              <p className="text-[16px] font-semibold text-brun">{nb(s.prix)}</p>
+              <p className="text-[16px] leading-[1.55] lg:text-[17px]">{nb(s.texte)}</p>
+              <Link href={s.href} className="mt-auto inline-flex min-h-[44px] items-center self-start text-[16px] font-semibold text-lien underline underline-offset-4 after:absolute after:inset-0 hover:text-brun">
+                {s.lien}
               </Link>
             </div>
+          </section>
+        ))}
+      </div>
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {[
-                "IDO Paris Graduate",
-                "Certified Renata França",
-                "English Spoken",
-              ].map((badge) => (
-                <span key={badge} className="inline-flex items-center gap-1.5 text-xs text-offwhite/80 bg-white/10 border border-offwhite/20 rounded-full px-3 py-1">
-                  <IconBadgeCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                  {badge}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="fade-hero md:fade-hero">
-            <div className="relative">
-              <div aria-hidden="true" className="absolute -inset-4 bg-offwhite/10 rounded-3xl blur-xl" />
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-offwhite/30 aspect-square">
-                <Image
-                  src="/noResize_hilary.webp"
-                  alt="Hilary Farid, osteopath and Renata França practitioner in Sèvres and Paris 15"
-                  fill
-                  priority
-                  fetchPriority="high"
-                  decoding="async"
-                  quality={85}
-                  sizes="(max-width: 768px) 90vw, 600px"
-                  className="object-cover object-top w-full h-full hero-zoom"
-                />
-              </div>
-            </div>
+      <div className="md:pt-6 lg:pt-8">
+        <div className={WRAP}>
+          <div className="flex flex-col gap-2 border-t border-sable-filet py-6 md:flex-row md:items-center md:justify-between md:gap-10 md:border-t-0">
+            <p className="max-w-[60ch] text-[16px] leading-[1.55] lg:text-[17px]">Give a drainage session — a single session or a course of 5, as a gift card sent by email.</p>
+            <GiftLink href="/en/carte-cadeau" placement="bloc_accueil">Give a drainage session</GiftLink>
           </div>
         </div>
+      </div>
+
+      <section className="bg-sable py-10 lg:py-14">
+        <div className={WRAP}><StatsBand lang="en" /></div>
       </section>
 
-      {/* ================= 2 SPECIALTIES ================= */}
-      <section className="relative z-20 -mt-16 md:-mt-24 max-w-6xl mx-auto px-6 pb-16">
-        <FadeInNoShift>
-          <div className="grid md:grid-cols-2 gap-6 md:gap-10">
+      <Section titre="When should you see an osteopath?" sous={<P>Osteopathy helps relieve a wide range of functional issues — after an awkward movement, during pregnancy, intense training, or when stress builds up.</P>}>
+        <InfoRows
+          colonnes
+          lignes={[
+            ["Pain & Posture", "Back, neck and shoulder pain, sciatica, stiffness, recurring tension, migraines…"],
+            ["Infants & Children", "Plagiocephaly, colic, reflux, sleep issues, unexplained crying…"],
+            ["Pregnancy & Post-partum", "Lower back pain, pelvic preparation, sciatica, breathing comfort…"],
+            ["Digestion & Stress", "Digestive issues, bloating, anxiety, restless sleep, fatigue…"],
+          ]}
+        />
+        <TextLink href="/en/osteopathie">See everything osteopathy can help with</TextLink>
+      </Section>
 
-            <Link
-              href="/en/osteopathie"
-              className="group bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-light/50 flex flex-col h-full transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
-            >
-              <div className="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6">
-                <IconBone className="w-7 h-7" />
-              </div>
-              <div className="flex items-start justify-between gap-2 mb-4">
-                <h3 className="text-2xl font-bold text-primary">Osteopathy</h3>
-                <span className="shrink-0 text-xs font-semibold text-primary bg-primary/10 rounded-full px-2.5 py-1">from €50</span>
-              </div>
-              <p className="text-graywarm mb-6 flex-grow">
-                A gentle, personalised approach to relieve joint and muscle pain, and digestive or stress-related issues. Adults, infants, pregnant women and athletes welcome.
-              </p>
-              <span className="font-semibold text-primary underline underline-offset-4 group-hover:text-secondary flex items-center gap-2">
-                Discover osteopathy <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </span>
-            </Link>
+      <Section ton="bleu" split titre="Consultations by need">
+        <LinkRows liens={BESOINS} filet="bleu" />
+      </Section>
 
-            <Link
-              href="/en/drainage"
-              className="group bg-cream rounded-3xl p-8 md:p-10 shadow-xl border border-cream-border flex flex-col h-full transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
-            >
-              <div className="w-14 h-14 bg-white text-secondary rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                <IconDroplets className="w-7 h-7" />
-              </div>
-              <div className="flex items-start justify-between gap-2 mb-4">
-                <h3 className="text-2xl font-bold text-ink">Renata França Drainage</h3>
-                <span className="shrink-0 text-xs font-semibold text-secondary bg-secondary/10 rounded-full px-2.5 py-1">from €160</span>
-              </div>
-              <p className="text-graywarm mb-6 flex-grow">
-                An invigorating, dynamic manual massage with immediate results. Ideal for water retention, lighter legs, a flatter stomach and a metabolism boost.
-              </p>
-              <span className="font-semibold text-ink underline underline-offset-4 group-hover:text-primary flex items-center gap-2">
-                Learn about Renata França drainage <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </span>
-            </Link>
+      <Reviews avis={REVIEWS_HOME} premiers={["Léa I.", "Laures", "Taraina F."]} lang="en">
+        <BookButton>Book an Appointment</BookButton>
+      </Reviews>
 
-          </div>
-          {/* Encart « Offrir un drainage » (carte cadeau) — rendu serveur, aucun décalage */}
-          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-cream-border rounded-2xl px-6 py-5 shadow-sm">
-            <p className="flex items-center gap-3 text-graywarm text-center sm:text-left">
-              <span className="w-10 h-10 shrink-0 rounded-xl bg-cream text-secondary flex items-center justify-center">
-                <IconGift className="w-5 h-5" />
-              </span>
-              <span>
-                <strong className="text-primary">Give a drainage session</strong>{" "}
-                — a single session or a course of 5, as a gift card sent by email.
-              </span>
-            </p>
-            <GiftCardLink
-              href="/en/carte-cadeau"
-              placement="bloc_accueil"
-              className="shrink-0 inline-flex items-center gap-2 font-semibold text-secondary underline underline-offset-4 hover:text-primary"
-            >
-              Give a drainage session →
-            </GiftCardLink>
-          </div>
-        </FadeInNoShift>
-      </section>
-
-      {/* ================= KEY NUMBERS ================= */}
-      <section className="py-12 md:py-16 bg-offwhite border-y border-light/60">
-        <div className="max-w-5xl mx-auto px-6">
-          <StatsBand lang="en" />
-        </div>
-      </section>
-
-      {/* ================= WHEN TO SEE AN OSTEOPATH ================= */}
-      <section className="py-10 md:py-16 bg-offwhite">
-        <FadeInNoShift>
-          <div className="max-w-6xl mx-auto px-6">
-            <h2 className="text-3xl md:text-4xl font-semibold text-primary text-center">
-              When should you see an osteopath?
-            </h2>
-            <p className="mt-4 text-center text-graywarm max-w-3xl mx-auto">
-              Osteopathy helps relieve a wide range of functional issues — after
-              an awkward movement, during pregnancy, intense training,
-              or when stress builds up.
-            </p>
-
-            <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                {
-                  icon: <IconBone className="w-6 h-6" />,
-                  title: "Pain & Posture",
-                  text: "Back, neck and shoulder pain, sciatica, stiffness, recurring tension, migraines…",
-                  accent: "bg-primary/10 text-primary",
-                  delay: 0.1,
-                },
-                {
-                  icon: <IconBaby className="w-6 h-6" />,
-                  title: "Infants & Children",
-                  text: "Plagiocephaly, colic, reflux, sleep issues, unexplained crying…",
-                  accent: "bg-blue-50 text-blue-600",
-                  delay: 0.2,
-                },
-                {
-                  icon: <IconHeartHands className="w-6 h-6" />,
-                  title: "Pregnancy & Post-partum",
-                  text: "Lower back pain, pelvic preparation, sciatica, breathing comfort…",
-                  accent: "bg-rose-50 text-rose-500",
-                  delay: 0.3,
-                },
-                {
-                  icon: <IconSparkle className="w-6 h-6" />,
-                  title: "Digestion & Stress",
-                  text: "Digestive issues, bloating, anxiety, restless sleep, fatigue…",
-                  accent: "bg-amber-50 text-amber-600",
-                  delay: 0.4,
-                },
-              ].map(({ icon, title, text, accent, delay }) => (
-                <FadeInNoShift key={title} delay={delay}>
-                  <div className="p-6 rounded-2xl bg-white shadow-sm border border-light/80 h-full flex flex-col gap-4 hover:shadow-md transition-shadow">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${accent}`}>
-                      {icon}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-primary">{title}</h3>
-                      <p className="mt-2 text-sm text-graywarm">{text}</p>
-                    </div>
+      <Section titre="Our Practice Locations" sous={<P>Osteopathy and Renata França drainage sessions in Sèvres and Paris 15.</P>}>
+        <div className="grid gap-10 md:grid-cols-2 md:gap-8">
+          {CABINETS.map((c) => (
+            <div key={c.titre} className="flex flex-col gap-3">
+              <div className="grid grid-cols-2 gap-2">
+                {c.photos.map(([src, alt], i) => (
+                  <div key={src} className={`relative overflow-hidden rounded-[12px] ${i ? "h-[120px] lg:h-[180px]" : "col-span-2 h-[220px] lg:h-[320px]"}`}>
+                    <Image src={src} alt={alt} fill sizes="(min-width: 1184px) 544px, (min-width: 768px) 46vw, 92vw" className="object-cover object-[50%_60%]" />
                   </div>
-                </FadeInNoShift>
-              ))}
-            </div>
-
-            <div className="mt-8 text-center">
-              <Link href="/en/osteopathie"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 hover:text-secondary">
-                See everything osteopathy can help with →
-              </Link>
-            </div>
-          </div>
-        </FadeInNoShift>
-      </section>
-
-      {/* ================= CONSULTATIONS PAR BESOIN ================= */}
-      <NeedsLinks lang="en" />
-
-      {/* ================= GOOGLE REVIEWS (2 locations) ================= */}
-      <section className="py-16 md:py-20 bg-light">
-        <div className="max-w-6xl mx-auto px-6">
-          <FadeInNoShift>
-            <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-semibold text-primary">
-                A selection of 5-star Google reviews
-              </h2>
-              <div className="mt-4 text-center">
-                <span className="text-graywarm font-medium">
-                  <span className="inline-block">Paris 15: {PARIS15_RATING.ratingValue}/5 ({PARIS15_RATING.reviewCount} reviews)</span> · <span className="inline-block">Sèvres: {SEVRES_RATING.ratingValue}/5 ({SEVRES_RATING.reviewCount} reviews)</span>
-                </span>
+                ))}
+              </div>
+              <div className="flex flex-col pt-1">
+                <Surtitre>{c.ville}</Surtitre>
+                <h3 className="!font-titres !text-[24px] !font-normal lg:!text-[28px]">{c.titre}</h3>
+                <p className="text-[16px]">{c.adresse}</p>
+                <p className="flex flex-wrap gap-x-7">
+                  <TextLink href={c.href}>{c.voir}</TextLink>
+                  <TextLink href={c.carte}>Google Maps</TextLink>
+                </p>
               </div>
             </div>
-
-            <GoogleReviewsCarousel reviews={REVIEWS_HOME} lang="en" />
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                className="trigger-booking-modal inline-flex items-center gap-2 bg-doctolib text-white px-8 py-3.5 rounded-full font-semibold shadow-lg hover:bg-doctolib-dark transition-all transform hover:-translate-y-0.5"
-              >
-                Book an Appointment
-              </button>
-              <Link
-                href="/en/temoignages"
-                className="inline-flex items-center gap-2 text-primary font-semibold underline underline-offset-4 hover:text-secondary"
-              >
-                All selected reviews →
-              </Link>
-            </div>
-          </FadeInNoShift>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      {/* ================= LOCATIONS ================= */}
-      <section className="py-16 md:py-20 bg-offwhite relative">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-semibold text-primary text-center">
-            Our Practice Locations
-          </h2>
-          <p className="mt-4 text-center text-graywarm">
-            Osteopathy and Renata França drainage sessions in Sèvres and Paris 15.
-          </p>
-
-          <div className="mt-12 grid md:grid-cols-2 gap-8">
-            {/* --------- SÈVRES CARD --------- */}
-            <div className="group rounded-2xl bg-white border border-light/80 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden">
-              <div className="relative h-52 overflow-hidden">
-                <Image
-                  src="/cabinet-sevres/cabinet-sevres-1.webp"
-                  fill
-                  alt="Consultation room at the Sèvres osteopathy clinic – Hilary Farid"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 bg-white/95 text-primary text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
-                  <IconMapPin className="w-3.5 h-3.5" /> Sèvres – 92310
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-1 px-1 pt-1">
-                <div className="relative h-24 rounded-lg overflow-hidden">
-                  <Image src="/cabinet-sevres/cabinet-sevres-2.webp" fill
-                    alt="Treatment table at the Sèvres osteopathy clinic" className="object-cover" loading="lazy" sizes="25vw" />
-                </div>
-                <div className="relative h-24 rounded-lg overflow-hidden">
-                  <Image src="/cabinet-sevres/cabinet-sevres-3.webp" fill
-                    alt="Waiting room at the Sèvres clinic" className="object-cover" loading="lazy" sizes="25vw" />
-                </div>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-primary">Sèvres Clinic</h3>
-                <p className="mt-1.5 text-sm text-graywarm">104 Grande Rue, 92310 Sèvres, France</p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Link href="/en/sevres"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-secondary group-hover:text-secondary">
-                    View this location →
-                  </Link>
-                  <a
-                    href="https://share.google/vyqDUNKOo1q0HmayO"
-                    target="_blank" rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-graywarm hover:text-primary border border-light rounded-full px-3 py-1"
-                  >
-                    <IconMapPin className="w-3 h-3" /> Google Maps
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* --------- PARIS 15 CARD --------- */}
-            <div className="group rounded-2xl bg-white border border-light/80 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 overflow-hidden">
-              <div className="relative h-52 overflow-hidden">
-                <Image
-                  src="/cabinet-paris15/cabinet-paris15-1.webp"
-                  fill
-                  alt="Consultation room at the Paris 15 osteopathy clinic – Hilary Farid"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 bg-white/95 text-primary text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
-                  <IconMapPin className="w-3.5 h-3.5" /> Paris 15 – 75015
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-1 px-1 pt-1">
-                <div className="relative h-24 rounded-lg overflow-hidden">
-                  <Image src="/cabinet-paris15/cabinet-paris15-2.webp" fill
-                    alt="Treatment table at the Paris 15 osteopathy clinic" className="object-cover" loading="lazy" sizes="25vw" />
-                </div>
-                <div className="relative h-24 rounded-lg overflow-hidden">
-                  <Image src="/cabinet-paris15/cabinet-paris15-3.webp" fill
-                    alt="Waiting room at the Paris 15 clinic" className="object-cover" loading="lazy" sizes="25vw" />
-                </div>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-primary">Paris 15 Clinic</h3>
-                <p className="mt-1.5 text-sm text-graywarm">28 Rue Letellier, 75015 Paris, France</p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Link href="/en/paris15"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-secondary group-hover:text-secondary">
-                    View this location →
-                  </Link>
-                  <a
-                    href="https://share.google/fQuSNhyJKa5uEN5gK"
-                    target="_blank" rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-graywarm hover:text-primary border border-light rounded-full px-3 py-1"
-                  >
-                    <IconMapPin className="w-3 h-3" /> Google Maps
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= FINAL CTA ================= */}
-      <section className="py-16 md:py-20 px-6 bg-light">
-        <FadeInNoShift>
-          <div className="max-w-4xl mx-auto bg-cream border border-cream-border rounded-3xl shadow-md text-center p-10 md:p-14">
-            <h2 className="text-3xl md:text-4xl font-semibold text-primary">
-              Ready to take care of yourself?
-            </h2>
-            <p className="mt-4 max-w-2xl mx-auto text-graywarm">
-              A first session is a great way to assess your needs — whether for pain relief or Renata França drainage.
-            </p>
-            <button
-              type="button"
-              className="trigger-booking-modal mt-8 inline-block bg-doctolib text-white font-bold px-10 py-4 rounded-full shadow-lg hover:bg-doctolib-dark transition-all transform hover:-translate-y-0.5"
-            >
-              Book an Appointment
-            </button>
-            <p className="mt-4 text-sm text-graywarm">
-              Online via Doctolib or by phone — whichever suits you best.
-            </p>
-          </div>
-        </FadeInNoShift>
-      </section>
-
-      <BackToTop />
-
-    </main>
+      <Cta titre="Ready to take care of yourself?" texte="A first session is a great way to assess your needs — whether for pain relief or Renata França drainage." bouton="Book an Appointment">
+        <Petit>Online via Doctolib or by phone — whichever suits you best.</Petit>
+      </Cta>
+    </>
   );
 }

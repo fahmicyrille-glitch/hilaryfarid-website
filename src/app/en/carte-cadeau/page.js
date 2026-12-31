@@ -1,32 +1,46 @@
-// src/app/en/carte-cadeau/page.js — Server Component
-// "Give a drainage session": gift card sold all year round, sent by email
-// after a request (form on the page or phone). No online payment.
-// The root layout already provides <main>: this page uses a <div>.
-import Link from "next/link";
-import { FadeInNoShift } from "@/components/MotionWrapper";
-import BackToTop from "@/components/BackToTop";
+import Image from "next/image";
+import GiftRequestForm from "@/components/GiftRequestForm";
 import GiftCardLink from "@/components/GiftCardLink";
 import GiftPhoneLink from "@/components/GiftPhoneLink";
-import GiftDrainageIntro from "@/components/GiftDrainageIntro";
-import GiftRequestForm from "@/components/GiftRequestForm";
-import { PHONE } from "@/config/contact";
-import { PARIS15_RATING, SEVRES_RATING } from "@/config/siteConfig";
 import {
-  IconGift,
-  IconPhone,
-  IconMail,
-  IconDroplets,
-  IconSparkle,
-  IconCheck,
-  IconStar,
-} from "@/components/icons/UiIcons";
+  BOUTON_BRUN, CheckList, Hero, JsonLd, P, Petit, Section, Steps, TextLink, euros,
+} from "@/components/ui";
+import { CLINICS, SEVRES_RATING, PARIS15_RATING } from "@/config/siteConfig";
+import { PHONE } from "@/config/contact";
+import { nb } from "@/lib/typo";
+
+const P15 = CLINICS.paris15.prices;
+const SEV = CLINICS.sevres.prices;
 
 const PAGE_URL = "https://www.hilaryfarid-osteopathe.fr/en/carte-cadeau";
-// Boutons « Offrir un drainage » : vers le formulaire de la page (#demande).
-// Les boutons des cartes de formule présélectionnent la formule (#demande-seance / #demande-cure).
-const DEMANDE = "#demande";
 
-const SCHEMA = [
+const FORMULES = [
+  { titre: "A drainage session", texte: "A 90-minute session (including 60 minutes of full-body Renata França drainage), an immediate feeling of lightness. Very popular for post-partum, a birthday, or ahead of a big event.", prix: `${euros(P15.drainage, "en")} in Paris 15 · ${euros(SEV.drainage, "en")} in Sèvres`, bouton: "Give a drainage session", appel: "By phone", href: "#demande-seance" },
+  { titre: "A course of 5 sessions", texte: "The exceptional gift: lasting results for water retention, silhouette and energy. A true wellness programme spread over several weeks.", prix: `${euros(P15.drainageCourse, "en")} · valid for 12 months`, bouton: "Give a drainage session", appel: "By phone", href: "#demande-cure" },
+];
+
+const ETAPES = [
+  ["Fill in the request", "Option, clinic, the person's first name."],
+  ["Pay", "By bank transfer, or in cash when you drop by the practice."],
+  ["Hilary sends the card", "By email, to you so you can give it yourself, or directly to the person."],
+  ["The person books", "On Doctolib or by phone, in Sèvres or Paris 15, within 12 months."],
+];
+
+const Carte = () => (
+  <div className="bg-sable px-7 py-8 md:order-2 md:rounded-2xl md:px-10 md:py-16 lg:px-14 lg:py-24">
+    <div aria-hidden="true" className="mx-auto max-w-[440px] rounded-2xl bg-brun p-2.5">
+      <div className="flex flex-col items-center gap-3 rounded-[9px] border border-[#A9845C] px-5 pb-5 pt-[22px] text-center lg:py-10">
+        <Image src="/hilary-logo.png" alt="" width={76} height={76} priority className="h-[76px] w-[76px] object-contain invert" />
+        <span className="font-titres text-[26px] leading-[1.15] text-offwhite lg:text-[34px]">Gift card</span>
+        <span className="text-[15px] text-dore">Renata França Drainage</span>
+      </div>
+    </div>
+  </div>
+);
+
+const TEL = "inline-flex min-h-[44px] items-center whitespace-nowrap font-semibold text-lien underline underline-offset-4 hover:text-brun";
+
+const SCHEMAS = [
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -57,217 +71,71 @@ const SCHEMA = [
   },
 ];
 
-const OCCASIONS = [
-  "Birthday or celebration",
-  "Birth & post-partum",
-  "A thank-you or thoughtful gesture",
-  "Preparing for an event (wedding, photoshoot…)",
-  "Sports recovery",
-  "Simply to feel good",
-];
-
-const STEPS = [
-  { step: "1. Fill in the request", text: "Option, clinic, the person's first name." },
-  { step: "2. Pay", text: "By bank transfer, or in cash when you drop by the practice." },
-  { step: "3. Hilary sends the card", text: "By email, to you so you can give it yourself, or directly to the person." },
-  { step: "4. The person books", text: "On Doctolib or by phone, in Sèvres or Paris 15, within 12 months." },
-];
-
-const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 bg-primary text-offwhite font-bold px-7 py-3.5 rounded-full shadow-md hover:bg-secondary transition";
-const BTN_SECONDARY =
-  "inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-primary/30 text-primary font-semibold hover:bg-primary/5 transition-colors";
-
-export default function CarteCadeauEnPage() {
+export default function GiftCardPageEn() {
   return (
-    <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
-      />
+    <>
+      <JsonLd data={SCHEMAS} />
+      <Hero visuel={<Carte />} titre="Give a Renata França drainage session" intro="The wellness gift that truly delights: a single session or a course of Renata França drainage, to give in Sèvres or Paris 15, all year round.">
+        <p className="text-[15px] text-brun lg:text-[17px]">
+          {`Rated ${PARIS15_RATING.ratingValue}/5 on Google · ${PARIS15_RATING.reviewCount} reviews (Paris 15) | ${SEVRES_RATING.ratingValue}/5 · ${SEVRES_RATING.reviewCount} reviews (Sèvres)`}
+        </p>
+        <GiftCardLink href="#demande" placement="bouton_formulaire" className={BOUTON_BRUN}>Give a drainage session</GiftCardLink>
+        <p><GiftPhoneLink className={TEL}>{PHONE}</GiftPhoneLink></p>
+      </Hero>
 
-      {/* ================= HERO ================= */}
-      <section className="bg-primary text-offwhite relative overflow-hidden py-16 md:py-20 px-6">
-        <div className="absolute inset-0 opacity-[0.12] pointer-events-none bg-[radial-gradient(circle_at_top,_#ffffff_0,_transparent_55%)]" />
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <span className="mx-auto w-16 h-16 rounded-2xl bg-offwhite/10 border border-offwhite/30 flex items-center justify-center mb-6">
-            <IconGift className="w-8 h-8 text-amber-300" />
-          </span>
-          <h1 className="text-4xl md:text-5xl font-semibold text-offwhite">
-            Give a Renata França drainage session
-          </h1>
-          <p className="mt-5 text-lg text-offwhite/90 max-w-2xl mx-auto">
-            The wellness gift that truly delights: a single session or a course of
-            Renata França drainage, to give in Sèvres or Paris 15, all year round.
-          </p>
+      <Section id="drainage-renata-franca" ton="sable" split titre="What is Renata França drainage?">
+        <p className="font-semibold text-brun lg:text-[18px]">{["Whole body", "90 minutes", "Tailored to you"].join(" · ")}</p>
+        <P>Renata França drainage is a precise, rhythmic Brazilian manual technique that works on the whole body: legs, abdomen, arms and back. Its aim is a feeling of lightness and comfort.</P>
+        <P>{"In practice: a session lasts 90 minutes, including 60 minutes of whole-body drainage. Hilary Farid practises only this method, with an Osteopath D.O.'s eye: pressure and movements are adapted to your body and your sensitivity."}</P>
+        <P>Hilary completed the original training created by Renata França, a Brazilian therapist. Only people who have completed this training are entitled to use the Renata França name: it attests to training in the original method.</P>
+        <Petit>Renata França drainage is a wellbeing service and is not reimbursed by French Social Security or mutuelles.</Petit>
+        <TextLink href="/en/drainage">Learn more about drainage</TextLink>
+      </Section>
 
-          {/* Trust: values from siteConfig, no hard-coded figures */}
-          <p className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-offwhite/90 bg-white/10 border border-offwhite/20 rounded-full px-4 py-2">
-            <span className="inline-flex items-center gap-1">
-              <IconStar className="w-4 h-4 text-amber-300" />
-              <strong>Rated {PARIS15_RATING.ratingValue}/5 on Google</strong> · {PARIS15_RATING.reviewCount} reviews (Paris 15)
-            </span>
-            <span aria-hidden="true" className="opacity-50">|</span>
-            <span>
-              <strong>{SEVRES_RATING.ratingValue}/5</strong> · {SEVRES_RATING.reviewCount} reviews (Sèvres)
-            </span>
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <GiftCardLink
-              href={DEMANDE}
-              placement="bouton_formulaire"
-              className="inline-flex items-center gap-2 bg-offwhite text-primary px-8 py-4 rounded-full font-bold shadow-xl hover:bg-white transition"
-            >
-              <IconGift className="w-5 h-5" /> Give a drainage session
-            </GiftCardLink>
-            <GiftPhoneLink className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-offwhite border border-offwhite/50 bg-white/10 hover:bg-white/20 transition-colors">
-              <IconPhone className="w-5 h-5" /> {PHONE}
-            </GiftPhoneLink>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= WHAT IS IT? ================= */}
-      <GiftDrainageIntro isEn />
-
-      {/* ================= THE 2 OPTIONS ================= */}
-      <section id="formules" className="py-16 px-6 bg-offwhite">
-        <FadeInNoShift>
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl font-semibold text-primary text-center">
-              Two options to choose from
-            </h2>
-            <div className="mt-10 grid md:grid-cols-2 gap-8">
-              <div className="bg-cream rounded-3xl p-8 border border-cream-border shadow-md flex flex-col">
-                <div className="w-14 h-14 bg-white text-secondary rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                  <IconDroplets className="w-7 h-7" />
-                </div>
-                <h3 className="text-2xl font-bold text-ink">A drainage session</h3>
-                <p className="mt-3 text-graywarm flex-grow">
-                  A 90-minute session (including 60 minutes of full-body
-                  Renata França drainage), an immediate feeling of lightness.
-                  Very popular for post-partum, a birthday, or ahead of a big event.
-                </p>
-                <p className="mt-5 text-lg font-bold text-ink">€160 in Paris 15 · €180 in Sèvres</p>
-                <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                  <GiftCardLink href="#demande-seance" placement="bouton_formulaire" className={BTN_PRIMARY}>
-                    <IconGift className="w-5 h-5" /> Give a drainage session
-                  </GiftCardLink>
-                  <GiftPhoneLink className={BTN_SECONDARY} aria-label={`Call Hilary on ${PHONE}`}>
-                    <IconPhone className="w-4 h-4" /> By phone
-                  </GiftPhoneLink>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-3xl p-8 border border-light/70 shadow-md flex flex-col">
-                <div className="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6">
-                  <IconSparkle className="w-7 h-7" />
-                </div>
-                <h3 className="text-2xl font-bold text-primary">A course of 5 sessions</h3>
-                <p className="mt-3 text-graywarm flex-grow">
-                  The exceptional gift: lasting results for water retention,
-                  silhouette and energy. A true wellness programme
-                  spread over several weeks.
-                </p>
-                <p className="mt-5 text-lg font-bold text-primary">€800 · valid for 12 months</p>
-                <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                  <GiftCardLink href="#demande-cure" placement="bouton_formulaire" className={BTN_PRIMARY}>
-                    <IconGift className="w-5 h-5" /> Give a drainage session
-                  </GiftCardLink>
-                  <GiftPhoneLink className={BTN_SECONDARY} aria-label={`Call Hilary on ${PHONE}`}>
-                    <IconPhone className="w-4 h-4" /> By phone
-                  </GiftPhoneLink>
-                </div>
-              </div>
+      <Section id="formules" titre="Two options to choose from">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+          {FORMULES.map((f) => (
+            <div key={f.titre} className="flex flex-col gap-2.5 rounded-2xl bg-sable px-5 py-[22px] lg:gap-4 lg:p-10">
+              <h3>{f.titre}</h3>
+              <p className="text-[16px] leading-[1.55] lg:text-[17px]">{nb(f.texte)}</p>
+              <p className="mt-auto font-titres text-[24px] leading-[1.25] text-brun lg:text-[28px]">{nb(f.prix)}</p>
+              <GiftCardLink href={f.href} placement="bouton_formulaire" className={BOUTON_BRUN}>{f.bouton}</GiftCardLink>
+              <p><GiftPhoneLink className={TEL}>{f.appel}</GiftPhoneLink></p>
             </div>
-            <p className="mt-6 text-center text-sm text-graywarm">
-              <Link href="/en/tarifs" className="underline underline-offset-4 text-secondary hover:text-primary">
-                See all pricing
-              </Link>
-            </p>
-          </div>
-        </FadeInNoShift>
-      </section>
+          ))}
+        </div>
+        <TextLink href="/en/tarifs">See all pricing</TextLink>
+      </Section>
 
-      {/* ================= REQUEST FORM ================= */}
-      <section id="demande" className="relative py-16 px-6 bg-light scroll-mt-24">
+      <Section id="demande" ton="sable" split titre="Request my gift card" sous={<P>Fill in this form: Hilary gets back to you about payment, then prepares the gift card.</P>} className="relative">
         {/* Ancres de présélection de la formule (lues par GiftRequestForm) */}
-        <span id="demande-seance" className="absolute top-0 scroll-mt-24" aria-hidden="true" />
-        <span id="demande-cure" className="absolute top-0 scroll-mt-24" aria-hidden="true" />
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-3xl font-semibold text-primary text-center">Request my gift card</h2>
-          <p className="mt-3 text-center text-graywarm">
-            Fill in this form: Hilary gets back to you about payment, then prepares the gift card.
-          </p>
-          <div className="mt-8 bg-white rounded-3xl border border-light/70 shadow-md p-6 sm:p-8">
-            <GiftRequestForm isEn />
-          </div>
+        <span id="demande-seance" className="absolute top-0" aria-hidden="true" />
+        <span id="demande-cure" className="absolute top-0" aria-hidden="true" />
+        <GiftRequestForm isEn />
+      </Section>
+
+      <Section titre="How does it work?">
+        <Steps etapes={ETAPES} />
+        <div className="flex flex-col gap-4 border-t border-sable-filet pt-8">
+          <h3>For which occasions?</h3>
+          <CheckList colonnes items={[
+            "Birthday or celebration",
+            "Birth & post-partum",
+            "A thank-you or thoughtful gesture",
+            "Preparing for an event (wedding, photoshoot…)",
+            "Sports recovery",
+            "Simply to feel good",
+          ]} />
         </div>
-      </section>
+      </Section>
 
-      {/* ================= HOW IT WORKS ================= */}
-      <section className="py-16 px-6 bg-offwhite">
-        <FadeInNoShift>
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl font-semibold text-primary text-center">
-              How does it work?
-            </h2>
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {STEPS.map((c) => (
-                <div key={c.step} className="bg-white rounded-2xl border border-light/70 p-6 shadow-sm">
-                  <p className="text-xs uppercase tracking-[0.25em] text-secondary">{c.step}</p>
-                  <p className="mt-3 text-base text-graywarm leading-relaxed">{c.text}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* Occasions */}
-            <div className="mt-12 bg-white rounded-3xl border border-light/70 p-8 shadow-sm">
-              <h3 className="text-xl font-semibold text-primary text-center">
-                For which occasions?
-              </h3>
-              <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {OCCASIONS.map((o) => (
-                  <p key={o} className="flex items-center gap-2 text-sm text-graywarm">
-                    <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                      <IconCheck className="w-3.5 h-3.5" />
-                    </span>
-                    {o}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </FadeInNoShift>
-      </section>
-
-      {/* ================= FINAL CTA ================= */}
-      <section className="py-16 md:py-20 px-6 bg-light">
-        <FadeInNoShift>
-          <div className="max-w-4xl mx-auto bg-cream border border-cream-border rounded-3xl shadow-md text-center p-10 md:p-14">
-            <span className="mx-auto w-14 h-14 rounded-2xl bg-white text-secondary shadow-sm flex items-center justify-center mb-6">
-              <IconGift className="w-7 h-7" />
-            </span>
-            <h2 className="text-3xl md:text-4xl font-semibold text-primary">
-              Ready to give the gift of wellness?
-            </h2>
-            <p className="mt-4 max-w-2xl mx-auto text-graywarm">
-              Just a message or a call: Hilary prepares the gift card and sends it to you by email.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <GiftCardLink href={DEMANDE} placement="bouton_formulaire" className={BTN_PRIMARY}>
-                <IconMail className="w-5 h-5" /> Give a drainage session
-              </GiftCardLink>
-              <GiftPhoneLink className={BTN_SECONDARY}>
-                <IconPhone className="w-5 h-5" /> {PHONE}
-              </GiftPhoneLink>
-            </div>
-          </div>
-        </FadeInNoShift>
-      </section>
-
-      <BackToTop />
-    </div>
+      <Section ton="sable" titre="Ready to give the gift of wellness?">
+        <P>Just a message or a call: Hilary prepares the gift card and sends it to you by email.</P>
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
+          <GiftCardLink href="#demande" placement="bouton_formulaire" className={BOUTON_BRUN}>Give a drainage session</GiftCardLink>
+          <GiftPhoneLink className={TEL}>{PHONE}</GiftPhoneLink>
+        </div>
+      </Section>
+    </>
   );
 }

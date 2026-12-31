@@ -1,5 +1,5 @@
 import DrainageCityPage, { buildDrainageCityMetadata } from "@/components/DrainageCityPage";
-import { CLINICS } from "@/config/siteConfig";
+import { CLINICS, OPEN_DAYS_PARIS15_EN } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
 
 const PARIS15_EN = {
@@ -9,24 +9,22 @@ const PARIS15_EN = {
   metaTitle: `Renata França Lymphatic Drainage in Paris 15 – €${CLINICS.paris15.prices.drainage} | Hilary Farid`,
   metaDescription:
     `Renata França drainage in Paris 15, 28 rue Letellier (Commerce and La Motte-Picquet metro). Lighter legs, flatter tummy. €${CLINICS.paris15.prices.drainage} per session. English spoken. Book on Doctolib.`,
+  eyebrow: "Paris 15 • 28 rue Letellier",
   h1: "Renata França Lymphatic Drainage in Paris 15",
+  intro:
+    "At the rue Letellier clinic, Hilary Farid, Osteopath D.O., practises drainage using the Renata França method: a firm, precise session for lighter legs, a flatter tummy and a real feeling of lightness. English spoken.",
   addressLine: "28 rue Letellier, 75015 Paris",
   clinic: "paris15",
-  // heroImage et heroAlt : partage (Open Graph) uniquement
   heroImage: "/drainage/drainage_ventre.webp",
   heroAlt: "Renata França drainage at the Paris 15 clinic – Hilary Farid, rue Letellier",
-  photo: "/drainage/carousel/drainage-jambes.webp",
-  cadre: "h-[248px] object-[40%_40%]",
-  portrait: "/cabinet-paris15/hilary-paris15.webp",
-  portraitCadre: "h-[420px] object-[40%_0%]",
-  cabinetPhoto: "/cabinet-paris15/cabinet-paris15-1.webp",
-  avis: [["Raphaël N.", "paris15"], ["Mayer A.", "paris15"]],
-  photoAlt: "Hands draining a leg, with a white towel beside it",
-  portraitAlt: "Hilary Farid, Osteopath D.O., treating a patient at her Paris 15 clinic",
-  cabinetPhotoAlt: "The Paris 15 clinic: treatment table, desk and leather armchair",
-  reperes: "28 rue Letellier, 3 minutes from Commerce metro",
-  accessTitle: "A calm, bright clinic on rue Letellier",
-  accessItems: ["Commerce (line 8), about a 3-minute walk", "La Motte-Picquet – Grenelle (6, 8 and 10)", "Émile Zola (line 10)"],
+  methodLocal:
+    "The calm, bright clinic in the 15th is a few minutes' walk from Commerce and La Motte-Picquet – Grenelle metro stations.",
+  accessItems: [
+    "Commerce metro (line 8): about a 3-minute walk",
+    "La Motte-Picquet – Grenelle metro (lines 6, 8 and 10)",
+    "Émile Zola metro (line 10)",
+    `Open on ${OPEN_DAYS_PARIS15_EN}`,
+  ],
   faqAccess:
     "The clinic is at 28 rue Letellier, 75015 Paris, about a 3-minute walk from Commerce metro (line 8), and close to La Motte-Picquet – Grenelle (lines 6, 8 and 10) and Émile Zola (line 10).",
   cabinetPage: "/en/paris15",

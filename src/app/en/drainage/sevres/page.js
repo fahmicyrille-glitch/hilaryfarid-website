@@ -1,5 +1,5 @@
 import DrainageCityPage, { buildDrainageCityMetadata } from "@/components/DrainageCityPage";
-import { CLINICS } from "@/config/siteConfig";
+import { CLINICS, OPEN_DAYS_SEVRES_EN } from "@/config/siteConfig";
 import { hreflangForEn } from "@/config/i18n";
 
 const SEVRES_EN = {
@@ -9,24 +9,25 @@ const SEVRES_EN = {
   metaTitle: `Renata França Lymphatic Drainage in Sèvres – €${CLINICS.sevres.prices.drainage} | Hilary Farid`,
   metaDescription:
     `Renata França drainage in Sèvres, 104 Grande Rue (bus 426 and 171). Lighter legs, flatter tummy. €${CLINICS.sevres.prices.drainage} per session. English spoken. Book on Doctolib.`,
+  eyebrow: "Sèvres • 104 Grande Rue",
   h1: "Renata França Lymphatic Drainage in Sèvres",
+  intro:
+    "At the Grande Rue clinic, Hilary Farid, Osteopath D.O., practises drainage using the Renata França method: a firm, precise session for lighter legs, a flatter tummy and a real feeling of lightness. English spoken.",
   addressLine: "104 Grande Rue, 92310 Sèvres",
   clinic: "sevres",
-  // heroImage et heroAlt : partage (Open Graph) uniquement
   heroImage: "/drainage/drainage_jambe.webp",
   heroAlt: "Renata França drainage at the Sèvres clinic – Hilary Farid, 104 Grande Rue",
-  photo: "/drainage/drainage_jambe.webp",
-  cadre: "h-[248px] object-center",
-  portrait: "/cabinet-sevres/hilary-sevres.webp",
-  portraitCadre: "h-[420px] object-[55%_30%]",
-  cabinetPhoto: "/cabinet-sevres/cabinet-sevres-3.webp",
-  avis: [["Fred G.", "sevres"], ["Karime C.", "sevres"]],
-  photoAlt: "Hands draining a leg",
-  portraitAlt: "Hilary Farid, Osteopath D.O., at her Sèvres clinic",
-  cabinetPhotoAlt: "The Sèvres clinic: treatment table and desk",
-  reperes: "104 Grande Rue, 1 minute from bus 426",
-  accessTitle: "A bright clinic in the heart of Sèvres",
-  accessItems: ["Bus 426 (Square de la Forge), a 1-minute walk", "Bus 171 (Place Gabriel Péri), a 3-minute walk"],
+  methodLocal:
+    "The Sèvres clinic is at 104 Grande Rue, a 1-minute walk from the \"Square de la Forge\" bus stop (line 426).",
+  accessItems: [
+    "Bus 426: \"Square de la Forge\" stop, a 1-minute walk",
+    "Bus 171: \"Place Gabriel Péri\" stop, a 3-minute walk",
+    "Transilien N: Sèvres Rive Gauche station, about a 12-minute walk",
+    "Transilien L and U: Sèvres – Ville-d'Avray station, about a 14-minute walk",
+    "From Pont de Sèvres metro (line 9) or the T2 tram (Musée de Sèvres): bus 426 or 171, about 7 minutes",
+    "Stroller-friendly access",
+    `Open on ${OPEN_DAYS_SEVRES_EN}`,
+  ],
   faqAccess:
     "The clinic is at 104 Grande Rue, 92310 Sèvres, a 1-minute walk from the \"Square de la Forge\" stop (bus 426) and 3 minutes from the \"Place Gabriel Péri\" stop (bus 171). Sèvres Rive Gauche station (Transilien N) and Sèvres – Ville-d'Avray station (Transilien L and U) are about a 12- and 14-minute walk away. From Pont de Sèvres metro (line 9) or the T2 tram (Musée de Sèvres), take bus 426 or 171, about 7 minutes.",
   cabinetPage: "/en/sevres",
