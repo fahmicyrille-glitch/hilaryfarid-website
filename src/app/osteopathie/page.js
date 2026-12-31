@@ -3,6 +3,7 @@ import Faq from "@/components/Faq";
 import {
   BookButton, CheckList, Chiffres, Cta, EnBref, Hero, InfoRows, JsonLd, LinkRows, P, Petit, PhotoTexte,
   RatingLine, Reviews, Section, Steps, Surtitre, TextLink, WRAP, choixAvis, euros,
+  MentionOsteo,
 } from "@/components/ui";
 import { CLINICS } from "@/config/siteConfig";
 import { faqPage } from "@/lib/schema";
@@ -76,11 +77,11 @@ const RAISONS = [
 ];
 
 const SPECIALITES = [
-  ["Ostéopathie Nourrisson", "Coliques, reflux, torticolis, troubles de la succion. Formation Centre YGY.", "/osteopathie/nourrisson", "En savoir plus"],
-  ["Freins restrictifs", "Frein de langue, frein de lèvre : accompagnement avant et après frénectomie.", "/osteopathie/freins-restrictifs", "En savoir plus"],
-  ["Plagiocéphalie", "Tête plate positionnelle : traitement ostéopathique doux et précoce avant 4 mois.", "/osteopathie/plagiocephalie", "En savoir plus"],
-  ["Grossesse & Post-partum", "Lombalgies, sciatique, préparation à l'accouchement, récupération post-partum.", "/osteopathie/femme-enceinte", "En savoir plus"],
-  ["Ostéopathie du Sport", "Prévention, récupération, tendinites, entorses. Pour amateurs et compétiteurs.", "/osteopathie/sport", "En savoir plus"],
+  ["Ostéopathie Nourrisson", "Coliques, reflux, torticolis, troubles de la succion. Formation Centre YGY.", "/osteopathie/nourrisson"],
+  ["Freins restrictifs", "Frein de langue, frein de lèvre : accompagnement avant et après frénectomie.", "/osteopathie/freins-restrictifs"],
+  ["Plagiocéphalie", "Tête plate positionnelle : traitement ostéopathique doux et précoce avant 4 mois.", "/osteopathie/plagiocephalie"],
+  ["Grossesse & Post-partum", "Lombalgies, sciatique, préparation à l'accouchement, récupération post-partum.", "/osteopathie/femme-enceinte"],
+  ["Ostéopathie du Sport", "Prévention, récupération, tendinites, entorses. Pour amateurs et compétiteurs.", "/osteopathie/sport"],
 ];
 
 const SCHEMAS = [
@@ -121,7 +122,7 @@ export default function OsteopathiePage() {
         intro="L'ostéopathie est une approche manuelle douce visant à améliorer la mobilité, diminuer la douleur et rééquilibrer le corps dans sa globalité. Adaptée à tous les âges : nourrissons, enfants, adolescents, adultes, femmes enceintes et sportifs."
       >
         <RatingLine />
-        <BookButton>Prendre RDV Doctolib</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
         <TextLink href="/tarifs">Voir les tarifs</TextLink>
       </Hero>
 
@@ -132,7 +133,7 @@ export default function OsteopathiePage() {
               [euros(P15.adult, "fr"), "Adulte"],
               [euros(P15.child, "fr"), "Nourrisson / Enfant"],
               [euros(P15.postnatal, "fr"), "Maman + Bébé"],
-              [euros(P15.sunday, "fr"), "Dimanche / Férié"],
+              [euros(P15.sunday, "fr"), "Dimanche et jours fériés"],
             ]}
           />
           <Petit>Remboursement possible par la mutuelle · Sèvres & Paris 15</Petit>
@@ -187,7 +188,7 @@ export default function OsteopathiePage() {
 
       <Reviews avis={choixAvis([["Léa I.", "paris15"], ["Laures", "sevres"]])} />
 
-      <Section id="specialites" titre="Pages spécialisées" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
+      <Section id="specialites" titre="À découvrir aussi" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
         <LinkRows colonnes liens={SPECIALITES} />
       </Section>
 
@@ -203,11 +204,13 @@ export default function OsteopathiePage() {
         <P>{"En cas de doute, n'hésitez pas à m'appeler directement. Je saurai vous orienter vers la meilleure prise en charge."}</P>
       </Section>
 
-      <Section id="faq" etroit titre="Questions Fréquentes (FAQ)">
+      <Section id="faq" etroit titre="Questions fréquentes">
         <Faq items={FAQ} />
       </Section>
 
-      <Cta titre="Vous hésitez encore à consulter ?" texte="Vous avez un doute sur votre motif ou souhaitez un premier avis avant de sauter le pas ? Je reste disponible pour répondre à vos questions." bouton="Prendre rendez-vous" liens={[["Me poser une question", "/contact"]]} />
+      <Cta titre="Vous hésitez encore à consulter ?" texte="Vous avez un doute sur votre motif ou souhaitez un premier avis avant de sauter le pas ? Je reste disponible pour répondre à vos questions." bouton="Prendre rendez-vous" liens={[["Me poser une question", "/contact"]]}>
+        <MentionOsteo />
+      </Cta>
     </>
   );
 }

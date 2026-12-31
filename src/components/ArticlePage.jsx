@@ -16,7 +16,7 @@ const T = {
     titre: "Ostéopathe D.O. — Sèvres & Paris 15",
     services: "Consulter et réserver",
     faq: "Questions fréquentes",
-    cta: { titre: "Prendre rendez-vous", texte: "Consultations à Sèvres (92310) et Paris 15 (75015).", bouton: "RDV Doctolib", liens: [["Voir les tarifs", "/tarifs"]] },
+    cta: { titre: "Prendre rendez-vous", texte: "Consultations à Sèvres (92310) et Paris 15 (75015).", bouton: "Prendre RDV sur Doctolib", liens: [["Voir les tarifs", "/tarifs"]] },
     similaires: "Articles similaires",
     lire: "Lire",
     retour: "Retour au blog",

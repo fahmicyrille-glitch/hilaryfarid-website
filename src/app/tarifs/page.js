@@ -92,11 +92,12 @@ export default function TarifsPage() {
       <JsonLd data={SCHEMAS} />
       <Hero titre="Tarifs & Prestations" intro="Des honoraires clairs et transparents. Les consultations d'ostéopathie sont prises en charge par la majorité des mutuelles.">
         <RatingLine />
-        <BookButton>Prendre RDV Doctolib</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
       </Hero>
 
       <Section id="consultations" ton="bleu" split titre="Consultations d'Ostéopathie">
         <PriceList lignes={prixOsteo(["adult", "child", "sunday", "postnatal"], "fr")} />
+        <Petit>Tarifs identiques à Paris 15 et à Sèvres.</Petit>
       </Section>
 
       <Section ton="sable" split titre="Drainage Lymphatique Renata França">
@@ -126,7 +127,7 @@ export default function TarifsPage() {
         <P>{"Une facture vous sera systématiquement délivrée en fin de consultation pour votre mutuelle. Le règlement s'effectue au cabinet à la fin de chaque séance."}</P>
       </Section>
 
-      <Section id="faq" etroit colle titre="FAQ – Tarifs & Remboursements">
+      <Section id="faq" etroit colle titre="Questions fréquentes">
         <Faq items={FAQ} />
       </Section>
 

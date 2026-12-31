@@ -2,6 +2,7 @@ import Faq from "@/components/Faq";
 import {
   BookButton, Breadcrumb, CheckList, Cta, Hero, InfoRows, JsonLd, LinkRows, P, Paires, PriceList,
   RatingLine, Reviews, Section, TextLink, choixAvis, euros, prixOsteo,
+  MentionOsteo,
 } from "@/components/ui";
 import { CLINICS } from "@/config/siteConfig";
 import { faqPage } from "@/lib/schema";
@@ -49,9 +50,9 @@ const PROGRAMME = [
 ];
 
 const SPECIALITES = [
-  ["Ostéopathie Nourrisson", "Coliques, reflux, plagiocéphalie, freins restrictifs. Formation Centre YGY.", "/osteopathie/nourrisson", "En savoir plus"],
-  ["Ostéopathie du Sport", "Prévention, récupération, tendinites, entorses. Pour amateurs et compétiteurs.", "/osteopathie/sport", "En savoir plus"],
-  ["Drainage Renata França", "Soulager les jambes lourdes et œdèmes de grossesse. Détox et bien-être.", "/drainage", "En savoir plus"],
+  ["Ostéopathie Nourrisson", "Coliques, reflux, plagiocéphalie, freins restrictifs. Formation Centre YGY.", "/osteopathie/nourrisson"],
+  ["Ostéopathie du Sport", "Prévention, récupération, tendinites, entorses. Pour amateurs et compétiteurs.", "/osteopathie/sport"],
+  ["Drainage Renata França", "Soulager les jambes lourdes et œdèmes de grossesse. Détox et bien-être.", "/drainage"],
 ];
 
 const SCHEMAS = [
@@ -143,11 +144,13 @@ export default function FemmeEnceintePage() {
         <Faq items={FAQ} />
       </Section>
 
-      <Section colle titre="Pages spécialisées" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
+      <Section colle titre="À découvrir aussi" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
         <LinkRows colonnes liens={SPECIALITES} />
       </Section>
 
-      <Cta ton="bleu" titre="Vous êtes enceinte ou venez d'accoucher ?" texte="Prenez soin de vous et de votre bébé dès maintenant. Cabinets à Paris 15 (75015) et Sèvres (92310)." bouton="Prendre RDV Doctolib" liens={[["Retour à l'ostéopathie", "/osteopathie"]]} />
+      <Cta ton="bleu" titre="Vous êtes enceinte ou venez d'accoucher ?" texte="Prenez soin de vous et de votre bébé dès maintenant. Cabinets à Paris 15 (75015) et Sèvres (92310)." bouton="Prendre RDV sur Doctolib" liens={[["Retour à l'ostéopathie", "/osteopathie"]]}>
+        <MentionOsteo />
+      </Cta>
     </>
   );
 }

@@ -270,7 +270,7 @@ export function PriceList({ lignes, lang = "fr" }) {
 
 // Libellés de la page Tarifs
 const PRIX_OSTEO = {
-  fr: { adult: "Adulte - Consultation d'ostéopathie", child: "Nourrisson et enfant (jusqu'à 12 ans) - Consultation d'ostéopathie", sunday: "Jours fériés et Dimanches - Consultation d'ostéopathie", postnatal: "Offre post-accouchement Maman + Bébé" },
+  fr: { adult: "Adulte", child: "Nourrisson et enfant (jusqu'à 12 ans)", sunday: "Dimanche et jours fériés", postnatal: "Offre post-accouchement Maman + Bébé" },
   en: { adult: "Adult — Osteopathy Consultation", child: "Infant & Child (up to 12) — Osteopathy Consultation", sunday: "Public Holidays & Sundays — Osteopathy Consultation", postnatal: "Post-Birth Package: Mother + Baby" },
 };
 /** Tarifs d'ostéopathie (identiques aux deux adresses). cles : adult, child, sunday, postnatal. */
@@ -386,7 +386,7 @@ export function Hours({ cabinet, lang = "fr", sombre = false }) {
 /* ---------- Avis Google ---------- */
 
 const AVIS = {
-  fr: { titre: "Sélection d'avis Google 5 étoiles", plus: (n) => `Voir ${n} autres avis`, moins: "Réduire les avis", google: "Voir sur Google", tous: "Tous les avis sélectionnés", page: "/temoignages", origine: "Des avis laissés sur Google par des patients venus en ostéopathie aux cabinets de Paris 15 et de Sèvres." },
+  fr: { titre: "Sélection d'avis Google 5 étoiles", plus: (n) => `Voir ${n} autres avis`, moins: "Réduire les avis", google: "Voir sur Google", tous: "Lire plus d'avis", page: "/temoignages", origine: "Des avis laissés sur Google par des patients venus en ostéopathie aux cabinets de Paris 15 et de Sèvres." },
   en: { titre: "A selection of 5-star Google reviews", plus: (n) => `Show ${n} more reviews`, moins: "Show fewer reviews", google: "See on Google", tous: "All selected reviews", page: "/en/temoignages", origine: "Reviews left on Google by osteopathy patients of the Paris 15 and Sèvres clinics." },
 };
 
@@ -605,6 +605,11 @@ export const Suite = ({ lang = "fr", children }) => (
     <summary className={`${LIEN} group-open:hidden`}>{lang === "en" ? "Read more" : "Lire la suite"}</summary>
     <div className="flex flex-col gap-4 lg:gap-5">{children}</div>
   </details>
+);
+
+/** Rappel des pages d'ostéopathie françaises (même phrase que /paris15). */
+export const MentionOsteo = () => (
+  <Petit>{"L'ostéopathie ne remplace pas un avis médical. En cas de symptôme inhabituel, de fièvre ou de douleur intense, consultez d'abord votre médecin."}</Petit>
 );
 
 export const JsonLd = ({ data }) => (

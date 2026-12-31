@@ -88,7 +88,7 @@ export default function CarteCadeauPage() {
         <P>{"Concrètement : une séance dure 90 minutes, dont 60 minutes de drainage corps entier. Hilary Farid pratique uniquement cette méthode, avec son regard d'ostéopathe D.O. : la pression et les manœuvres sont adaptées à votre morphologie et à votre sensibilité."}</P>
         <P>{"Hilary a suivi la formation originale créée par Renata França, thérapeute brésilienne. Seules les personnes ayant suivi cette formation ont le droit d'utiliser ce nom : c'est la garantie d'une formation à la méthode d'origine."}</P>
         <Petit>Le drainage Renata França est une prestation de bien-être, non remboursée par la Sécurité sociale ni par la mutuelle.</Petit>
-        <TextLink href="/drainage">En savoir plus sur le drainage</TextLink>
+        <TextLink href="/drainage">Découvrir le drainage</TextLink>
       </Section>
 
       <Section id="formules" titre="Deux formules au choix">

@@ -137,11 +137,11 @@ export default function DrainageBienfaitsPage() {
         <Faq items={FAQ} />
       </Section>
 
-      <Section colle titre="À explorer aussi">
+      <Section colle titre="À découvrir aussi">
         <LinkRows colonnes liens={LIRE} />
       </Section>
 
-      <Cta titre="Prêt(e) à retrouver légèreté et bien-être ?" texte="Séances de drainage Renata França à Paris 15 (75015) et Sèvres (92310)." bouton="Prendre RDV Doctolib" liens={[["Voir les tarifs", "/tarifs"]]} />
+      <Cta titre="Prêt(e) à retrouver légèreté et bien-être ?" texte="Séances de drainage Renata França à Paris 15 (75015) et Sèvres (92310)." bouton="Réserver ma séance" liens={[["Voir les tarifs", "/tarifs"]]} />
     </>
   );
 }

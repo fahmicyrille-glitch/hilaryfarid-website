@@ -89,7 +89,7 @@ export default function SevresPage() {
         intro="Un espace moderne, calme et lumineux pensé pour votre bien-être."
       >
         <RatingLine rating={CLINICS.sevres.rating} />
-        <BookButton>Prendre RDV Doctolib</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
       </Hero>
 
       <Section id="specialites" ton="bleu" titre="Pour qui et pour quoi consulter à Sèvres ?" sous={<P>Au milieu de la Grande Rue, le cabinet reçoit les habitants de Sèvres et des villes voisines, comme Meudon, Chaville ou Boulogne-Billancourt.</P>}>
@@ -121,7 +121,7 @@ export default function SevresPage() {
       <Section id="tarifs" ton="bleu" split titre="Tarifs du cabinet de Sèvres">
         <PriceList lignes={TARIFS} />
         <Petit>{"Une facture est remise après chaque consultation d'ostéopathie : selon votre contrat, votre mutuelle peut en prendre une partie en charge. Le drainage Renata França n'est pas remboursé."}</Petit>
-        <BookButton>Réserver en ligne</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
         <TextLink href="/tarifs">Voir tous les tarifs</TextLink>
       </Section>
 
@@ -148,7 +148,7 @@ export default function SevresPage() {
         </div>
       </Section>
 
-      <Section id="faq" etroit titre="FAQ – Cabinet d'ostéopathie à Sèvres">
+      <Section id="faq" etroit titre="Questions fréquentes – Ostéopathe Sèvres">
         <Faq items={FAQ} />
       </Section>
 

@@ -2,6 +2,7 @@ import Faq from "@/components/Faq";
 import {
   BookButton, Breadcrumb, CheckList, Cta, Hero, InfoRows, JsonLd, LinkRows, P, PriceList, RatingLine,
   Reviews, Section, Steps, TextLink, choixAvis, euros, prixOsteo,
+  MentionOsteo,
 } from "@/components/ui";
 import { CLINICS } from "@/config/siteConfig";
 import { faqPage } from "@/lib/schema";
@@ -53,10 +54,10 @@ const ETAPES = [
 ];
 
 const SPECIALITES = [
-  ["Freins restrictifs", "Frein de langue, frein de lèvre : accompagnement ostéopathique avant et après frénectomie.", "/osteopathie/freins-restrictifs", "En savoir plus"],
-  ["Plagiocéphalie", "Tête plate positionnelle : traitement doux et précoce, idéalement avant 4 mois.", "/osteopathie/plagiocephalie", "En savoir plus"],
-  ["Grossesse & Post-partum", "Lombalgies, sciatique, préparation à l'accouchement, récupération post-partum.", "/osteopathie/femme-enceinte", "En savoir plus"],
-  ["Drainage Renata França", "Technique manuelle douce pour jambes légères, détox et bien-être profond.", "/drainage", "En savoir plus"],
+  ["Freins restrictifs", "Frein de langue, frein de lèvre : accompagnement ostéopathique avant et après frénectomie.", "/osteopathie/freins-restrictifs"],
+  ["Plagiocéphalie", "Tête plate positionnelle : traitement doux et précoce, idéalement avant 4 mois.", "/osteopathie/plagiocephalie"],
+  ["Grossesse & Post-partum", "Lombalgies, sciatique, préparation à l'accouchement, récupération post-partum.", "/osteopathie/femme-enceinte"],
+  ["Drainage Renata França", "Technique manuelle douce pour jambes légères, détox et bien-être profond.", "/drainage"],
 ];
 
 const SCHEMAS = [
@@ -130,7 +131,7 @@ export default function NourrissonPage() {
           "Travail avec les parents : conseils portage, positionnement, tétée",
           "Réseau pluridisciplinaire : orthophonistes, podologues, sages-femmes",
         ]} />
-        <BookButton>Prendre RDV</BookButton>
+        <BookButton>Prendre RDV pour mon bébé</BookButton>
       </Section>
 
       <Section ton="sable" titre="Déroulement d'une séance">
@@ -147,11 +148,13 @@ export default function NourrissonPage() {
         <Faq items={FAQ} />
       </Section>
 
-      <Section colle titre="Pages spécialisées" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
+      <Section colle titre="À découvrir aussi" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
         <LinkRows colonnes liens={SPECIALITES} />
       </Section>
 
-      <Cta ton="bleu" titre="Votre bébé a besoin d'une consultation ?" texte="Cabinets à Paris 15 (75015) et Sèvres (92310). Prise de RDV en ligne sur Doctolib." bouton="Prendre RDV Doctolib" liens={[["Retour à l'ostéopathie", "/osteopathie"]]} />
+      <Cta ton="bleu" titre="Votre bébé a besoin d'une consultation ?" texte="Cabinets à Paris 15 (75015) et Sèvres (92310). Prise de RDV en ligne sur Doctolib." bouton="Prendre RDV pour mon bébé" liens={[["Retour à l'ostéopathie", "/osteopathie"]]}>
+        <MentionOsteo />
+      </Cta>
     </>
   );
 }

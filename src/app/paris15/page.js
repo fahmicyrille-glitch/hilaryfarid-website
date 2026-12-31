@@ -42,10 +42,10 @@ const FAQ = [
 ];
 
 const SOINS = [
-  ["Nourrissons et bébés", "Des gestes très doux, souvent pendant que bébé dort, pour les motifs fréquents des premiers mois : inconfort digestif, pleurs, tête qui tourne toujours du même côté, difficultés de succion. Les parents restent présents tout au long de la séance.", [["En savoir plus", "/osteopathie/nourrisson"]]],
-  ["Grossesse et post-partum", "Un accompagnement adapté à chaque trimestre pour le confort du dos, du bassin et de la respiration, puis après l'accouchement pour aider le corps à retrouver ses repères. L'offre maman + bébé permet de consulter ensemble.", [["En savoir plus", "/osteopathie/femme-enceinte"]]],
-  ["Adultes : dos, nuque, sciatique", "Tensions dans le dos ou la nuque, gêne le long de la jambe, raideurs liées au travail sur écran, maux de tête de tension : la séance cherche l'origine mécanique de l'inconfort pour redonner de la mobilité.", [["En savoir plus", "/osteopathie"]]],
-  ["Sportifs", "Préparation d'une compétition, récupération après l'effort, gêne articulaire ou musculaire qui revient : un suivi adapté à votre pratique, du coureur du Champ-de-Mars au pratiquant de sports de raquette.", [["En savoir plus", "/osteopathie/sport"]]],
+  ["Nourrissons et bébés", "Des gestes très doux, souvent pendant que bébé dort, pour les motifs fréquents des premiers mois : inconfort digestif, pleurs, tête qui tourne toujours du même côté, difficultés de succion. Les parents restent présents tout au long de la séance.", [["Découvrir", "/osteopathie/nourrisson"]]],
+  ["Grossesse et post-partum", "Un accompagnement adapté à chaque trimestre pour le confort du dos, du bassin et de la respiration, puis après l'accouchement pour aider le corps à retrouver ses repères. L'offre maman + bébé permet de consulter ensemble.", [["Découvrir", "/osteopathie/femme-enceinte"]]],
+  ["Adultes : dos, nuque, sciatique", "Tensions dans le dos ou la nuque, gêne le long de la jambe, raideurs liées au travail sur écran, maux de tête de tension : la séance cherche l'origine mécanique de l'inconfort pour redonner de la mobilité.", [["Découvrir", "/osteopathie"]]],
+  ["Sportifs", "Préparation d'une compétition, récupération après l'effort, gêne articulaire ou musculaire qui revient : un suivi adapté à votre pratique, du coureur du Champ-de-Mars au pratiquant de sports de raquette.", [["Découvrir", "/osteopathie/sport"]]],
 ];
 
 const MOTIFS = [
@@ -95,7 +95,7 @@ export default function Paris15Page() {
         intro="Nourrissons, grossesse, adultes et sportifs, à 3 minutes des métros Commerce et La Motte-Picquet."
       >
         <RatingLine rating={CLINICS.paris15.rating} />
-        <BookButton>Prendre RDV Doctolib</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
       </Hero>
 
       <Section id="specialites" ton="bleu" titre="Ostéopathe à Paris 15 : bébés, grossesse, adultes et sportifs">
@@ -104,7 +104,7 @@ export default function Paris15Page() {
           <h3 className="!text-[20px] lg:!text-[22px]">Motifs de consultation fréquents</h3>
           <CheckList items={MOTIFS} colonnes />
         </div>
-        <BookButton>Prendre RDV Doctolib</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
       </Section>
 
       <Section id="osteopathe" split titre="Votre ostéopathe – Hilary Farid">
@@ -136,7 +136,7 @@ export default function Paris15Page() {
       <Section id="tarifs" ton="bleu" split titre="Tarifs du cabinet de Paris 15">
         <PriceList lignes={TARIFS} />
         <Petit>{"Une facture est remise après chaque consultation d'ostéopathie : de nombreuses mutuelles en remboursent une partie, selon votre contrat. Le drainage Renata França est une prestation de bien-être, non remboursée."}</Petit>
-        <BookButton>Réserver en ligne</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
         <div className="flex flex-wrap gap-x-7">
           <TextLink href="/tarifs">Voir tous les tarifs</TextLink>
           <TextLink href="/drainage/paris15">Drainage Renata França à Paris 15</TextLink>

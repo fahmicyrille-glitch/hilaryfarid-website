@@ -93,7 +93,7 @@ export default function AProposPage() {
         intro="Ostéopathe D.O. diplômée, je vous accompagne avec douceur et écoute à travers une pratique adaptée aux nourrissons, femmes enceintes, adultes et sportifs."
       >
         <RatingLine suite=" Sèvres & Paris 15" />
-        <BookButton>Prendre RDV Doctolib</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
       </Hero>
 
       <Section id="qui" ton="sable" split titre="Qui suis-je ?">
@@ -130,7 +130,7 @@ export default function AProposPage() {
         <P>{"L'objectif final ? Vous soulager durablement, restaurer la mobilité de vos tissus et vous permettre de retrouver un équilibre corporel optimal."}</P>
       </PhotoTexte>
 
-      <Section id="faq" etroit titre="FAQ – À propos">
+      <Section id="faq" etroit titre="Questions fréquentes">
         <Faq items={FAQ} />
       </Section>
 

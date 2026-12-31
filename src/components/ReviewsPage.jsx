@@ -7,7 +7,7 @@ const T = {
   fr: {
     h1: "Témoignages de patients",
     intro: "Des avis laissés sur Google par des patients venus en ostéopathie aux cabinets de Paris 15 et de Sèvres.",
-    book: "Prendre RDV Doctolib",
+    book: "Prendre RDV sur Doctolib",
     title: "Sélection d'avis Google 5 étoiles",
     rating: (c) => `${ratingFr(c.rating.ratingValue)}/5, ${c.rating.reviewCount} avis Google`,
     ctaTitle: "Vous souhaitez partager votre expérience ?",

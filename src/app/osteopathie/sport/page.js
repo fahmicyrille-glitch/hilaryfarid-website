@@ -2,6 +2,7 @@ import Faq from "@/components/Faq";
 import {
   BookButton, Breadcrumb, CheckList, Cta, Hero, JsonLd, LinkRows, P, Paires, PriceList, RatingLine,
   Reviews, Section, Surtitre, TextLink, choixAvis, euros, prixOsteo,
+  MentionOsteo,
 } from "@/components/ui";
 import { CLINICS } from "@/config/siteConfig";
 import { faqPage } from "@/lib/schema";
@@ -65,9 +66,9 @@ const SPORTS = [
 ];
 
 const SPECIALITES = [
-  ["Ostéopathie Nourrisson", "Coliques, reflux, plagiocéphalie, freins restrictifs. Formation Centre YGY.", "/osteopathie/nourrisson", "En savoir plus"],
-  ["Grossesse & Post-partum", "Lombalgies, sciatique, préparation à l'accouchement, récupération post-partum. Formation CFPCO.", "/osteopathie/femme-enceinte", "En savoir plus"],
-  ["Drainage Renata França", "Récupération musculaire, jambes légères et bien-être profond.", "/drainage", "En savoir plus"],
+  ["Ostéopathie Nourrisson", "Coliques, reflux, plagiocéphalie, freins restrictifs. Formation Centre YGY.", "/osteopathie/nourrisson"],
+  ["Grossesse & Post-partum", "Lombalgies, sciatique, préparation à l'accouchement, récupération post-partum. Formation CFPCO.", "/osteopathie/femme-enceinte"],
+  ["Drainage Renata França", "Récupération musculaire, jambes légères et bien-être profond.", "/drainage"],
 ];
 
 const SCHEMAS = [
@@ -156,11 +157,13 @@ export default function SportPage() {
         <Faq items={FAQ} />
       </Section>
 
-      <Section colle titre="Pages spécialisées" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
+      <Section colle titre="À découvrir aussi" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées et des réponses à vos questions spécifiques.</P>}>
         <LinkRows colonnes liens={SPECIALITES} />
       </Section>
 
-      <Cta ton="bleu" titre="Prêt(e) à performer sans douleur ?" texte="Cabinets à Paris 15 (75015) et Sèvres (92310). Prise de RDV en ligne sur Doctolib." bouton="Prendre RDV Doctolib" liens={[["Retour à l'ostéopathie", "/osteopathie"]]} />
+      <Cta ton="bleu" titre="Prêt(e) à performer sans douleur ?" texte="Cabinets à Paris 15 (75015) et Sèvres (92310). Prise de RDV en ligne sur Doctolib." bouton="Prendre RDV sur Doctolib" liens={[["Retour à l'ostéopathie", "/osteopathie"]]}>
+        <MentionOsteo />
+      </Cta>
     </>
   );
 }

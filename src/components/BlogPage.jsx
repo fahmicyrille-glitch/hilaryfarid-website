@@ -14,7 +14,7 @@ const T = {
     lecture: (duree) => `${duree} de lecture`,
     locale: "fr-FR",
     lire: "Lire l'article",
-    cta: { titre: "Une question ? Prenez RDV", texte: "Consultations à Sèvres (92310) et Paris 15 (75015).", bouton: "Prendre RDV Doctolib", liens: [["Nos spécialités", "/osteopathie"]] },
+    cta: { titre: "Une question ? Prenez RDV", texte: "Consultations à Sèvres (92310) et Paris 15 (75015).", bouton: "Prendre RDV sur Doctolib", liens: [["Nos spécialités", "/osteopathie"]] },
   },
   en: {
     home: ["Home", "/en"],

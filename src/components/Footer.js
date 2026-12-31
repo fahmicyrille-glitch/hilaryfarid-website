@@ -140,7 +140,7 @@ export default function Footer() {
             </Pli>
           ))}
           <button type="button" className={`trigger-booking-modal border-b border-[#655143] text-left max-lg:min-h-[56px] lg:border-0 ${LIEN}`}>
-            {isEn ? "Book a slot on Doctolib" : "Réserver un créneau sur Doctolib"}
+            {isEn ? "Book a slot on Doctolib" : "Prendre RDV sur Doctolib"}
           </button>
         </div>
 

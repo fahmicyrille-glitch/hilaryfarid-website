@@ -91,7 +91,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={SCHEMAS} />
       <Hero titre="Contact & Rendez-vous" intro="Une question, un besoin d'information ou un doute sur votre motif ? Je vous réponds avec écoute et bienveillance.">
-        <BookButton>Prendre RDV Doctolib</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
       </Hero>
 
       <Section id="coordonnees" ton="sable" split titre="Coordonnées">
@@ -108,7 +108,7 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section id="formulaire" split titre="Formulaire de contact" sous={<P>{"Vous pouvez m'envoyer un message directement depuis ce formulaire. Je vous répondrai dès que possible."}</P>}>
+      <Section id="formulaire" split titre="Écrire à Hilary" sous={<P>{"Vous pouvez m'envoyer un message directement depuis ce formulaire. Je vous répondrai dès que possible."}</P>}>
         <ContactForm />
       </Section>
 
@@ -138,7 +138,7 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section id="faq" etroit colle titre="FAQ – Contact">
+      <Section id="faq" etroit colle titre="Questions fréquentes">
         <Faq items={FAQ} />
       </Section>
 

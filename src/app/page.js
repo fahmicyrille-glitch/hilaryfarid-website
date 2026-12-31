@@ -20,7 +20,7 @@ const P15 = CLINICS.paris15.prices;
 // Bleu doux pour l'ostéopathie, sable pour le drainage
 const SOINS = [
   { titre: "Ostéopathie D.O", prix: `à partir de ${euros(P15.child)}`, texte: "Une approche douce et personnalisée pour soulager vos douleurs articulaires, musculaires, et vos troubles digestifs ou liés au stress. Prise en charge des adultes, nourrissons, femmes enceintes et sportifs.", lien: "Découvrir l'ostéopathie", href: "/osteopathie", fond: "bg-bleu", photo: "/osteopathie/man.webp", alt: "Douleurs cervicales soulagées par l'ostéopathie", cadrage: "object-[50%_40%]" },
-  { titre: "Drainage Renata França", prix: `à partir de ${euros(P15.drainage)}`, texte: "Un massage manuel tonique et exclusif aux résultats immédiats. Idéal pour lutter contre la rétention d'eau, obtenir des jambes légères, un ventre dégonflé et relancer le métabolisme.", lien: "Tout savoir sur le drainage Renata", href: "/drainage", fond: "bg-sable", photo: "/drainage/carousel/drainage-jambes.webp", alt: "Séance de drainage Renata França sur les jambes – cabinet Hilary Farid", cadrage: "object-[40%_40%]" },
+  { titre: "Drainage Renata França", prix: `à partir de ${euros(P15.drainage)}`, texte: "Un massage manuel tonique et exclusif aux résultats immédiats. Idéal pour lutter contre la rétention d'eau, obtenir des jambes légères, un ventre dégonflé et relancer le métabolisme.", lien: "Découvrir le drainage", href: "/drainage", fond: "bg-sable", photo: "/drainage/carousel/drainage-jambes.webp", alt: "Séance de drainage Renata França sur les jambes – cabinet Hilary Farid", cadrage: "object-[40%_40%]" },
 ];
 
 const BESOINS = [
@@ -149,7 +149,7 @@ export default function Home() {
                 <p className="text-[16px]">{c.adresse}</p>
                 <p className="flex flex-wrap gap-x-7">
                   <TextLink href={c.href}>{c.voir}</TextLink>
-                  <TextLink href={c.carte}>Google Maps</TextLink>
+                  <TextLink href={c.carte}>{"Voir l'itinéraire"}</TextLink>
                 </p>
               </div>
             </div>

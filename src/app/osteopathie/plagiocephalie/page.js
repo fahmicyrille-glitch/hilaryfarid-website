@@ -2,6 +2,7 @@ import Faq from "@/components/Faq";
 import {
   BookButton, Breadcrumb, CheckList, Cta, Hero, InfoRows, JsonLd, LinkRows, P, Paires, RatingLine,
   Reviews, Section, TextLink, choixAvis, euros,
+  MentionOsteo,
 } from "@/components/ui";
 import { CLINICS } from "@/config/siteConfig";
 import { faqPage } from "@/lib/schema";
@@ -54,9 +55,9 @@ const SEANCES = [
 ];
 
 const SPECIALITES = [
-  ["Freins restrictifs", "Frein de langue, frein de lèvre : accompagnement avant et après frénectomie.", "/osteopathie/freins-restrictifs", "En savoir plus"],
-  ["Ostéopathie Nourrisson", "Coliques, reflux, torticolis, troubles de la succion. Formation Centre YGY.", "/osteopathie/nourrisson", "En savoir plus"],
-  ["Grossesse & Post-partum", "Accompagnement périnatal, sciatique, préparation à l'accouchement.", "/osteopathie/femme-enceinte", "En savoir plus"],
+  ["Freins restrictifs", "Frein de langue, frein de lèvre : accompagnement avant et après frénectomie.", "/osteopathie/freins-restrictifs"],
+  ["Ostéopathie Nourrisson", "Coliques, reflux, torticolis, troubles de la succion. Formation Centre YGY.", "/osteopathie/nourrisson"],
+  ["Grossesse & Post-partum", "Accompagnement périnatal, sciatique, préparation à l'accouchement.", "/osteopathie/femme-enceinte"],
 ];
 
 const SCHEMAS = [
@@ -129,9 +130,11 @@ export default function PlagiocephaliePage() {
         <Faq items={FAQ} />
       </Section>
 
-      <Cta ton="bleu" titre="Votre bébé a la tête plate ?" texte="Plus tôt on commence, plus les résultats sont rapides. N'attendez pas. Cabinets à Paris 15 (75015) et Sèvres (92310)." bouton="Prendre RDV" liens={[["Ostéopathie nourrisson", "/osteopathie/nourrisson"]]} />
+      <Cta ton="bleu" titre="Votre bébé a la tête plate ?" texte="Plus tôt on commence, plus les résultats sont rapides. N'attendez pas. Cabinets à Paris 15 (75015) et Sèvres (92310)." bouton="Prendre RDV pour mon bébé" liens={[["Ostéopathie nourrisson", "/osteopathie/nourrisson"]]}>
+        <MentionOsteo />
+      </Cta>
 
-      <Section titre="Pages spécialisées" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées.</P>}>
+      <Section titre="À découvrir aussi" sous={<P>Consultez les pages dédiées à chaque spécialité pour des informations détaillées.</P>}>
         <LinkRows colonnes liens={SPECIALITES} />
       </Section>
     </>
