@@ -56,6 +56,19 @@ summary { list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 details[open] > summary .faq-plus { transform: rotate(45deg); }
 
+/* Ouverture et fermeture douces, là où le navigateur le permet ; immédiates ailleurs. */
+@media (prefers-reduced-motion: no-preference) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    overflow-clip-margin: 6px;
+    transition: height 0.2s ease, opacity 0.2s ease, content-visibility 0.2s allow-discrete;
+  }
+  details[open]::details-content { height: auto; opacity: 1; }
+}
+
 /* Bulle du chat : au-dessus de la barre fixe, sur téléphone et tablette. */
 @media (max-width: 1023px) {
   #chatbase-bubble-button {

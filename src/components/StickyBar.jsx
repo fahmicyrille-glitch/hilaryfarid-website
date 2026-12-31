@@ -70,6 +70,29 @@ export default function StickyBar() {
     };
   }, []);
 
+  // Un seul bouton de rendez-vous à la fois : la barre reste cachée tant qu'un grand bouton de la
+  // page (« Offrir » sur la carte cadeau) est visible sous l'en-tête. Cachée au départ, elle
+  // s'affiche dès la première mesure si aucun bouton n'est à l'écran.
+  const cadeau = page === "/carte-cadeau";
+  const [boutonVisible, setBoutonVisible] = useState(true);
+  useEffect(() => {
+    const boutons = document.querySelectorAll(cadeau ? 'main a[href^="#demande"]' : "main .trigger-booking-modal");
+    if (!boutons.length) {
+      setBoutonVisible(false);
+      return undefined;
+    }
+    const visibles = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.intersectionRatio >= 0.6 ? visibles.add(e.target) : visibles.delete(e.target)));
+        setBoutonVisible(visibles.size > 0);
+      },
+      { rootMargin: "-64px 0px 0px 0px", threshold: [0, 0.6] }
+    );
+    boutons.forEach((b) => observer.observe(b));
+    return () => observer.disconnect();
+  }, [pathname, cadeau]);
+
   const p = PRIX[page];
   const rating = page in NOTES ? NOTES[page] : GLOBAL;
   let haut = null;
@@ -83,7 +106,7 @@ export default function StickyBar() {
     bas = `${rating.reviewCount} ${isEn ? "reviews" : "avis"}`;
   }
 
-  const cadeau = page === "/carte-cadeau";
+  const cachee = fieldFocused || boutonVisible;
   const action = "flex min-h-[50px] flex-1 items-center justify-center rounded-xl px-3 text-[17px] font-semibold leading-tight text-white";
   const tel = "flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-xl border-[1.5px] border-[#CBB299]";
   const telLabel = isEn ? "Call Hilary Farid" : "Appeler Hilary Farid";
@@ -91,8 +114,8 @@ export default function StickyBar() {
   return (
     <div
       data-sticky-bar
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#E3D3C2] bg-offwhite pb-[env(safe-area-inset-bottom)] transition-opacity duration-200 lg:hidden ${
-        fieldFocused ? "invisible opacity-0" : "opacity-100"
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#E3D3C2] bg-offwhite pb-[env(safe-area-inset-bottom)] transition-[transform,visibility] duration-200 ease-out lg:hidden ${
+        cachee ? "invisible translate-y-full" : "visible translate-y-0"
       }`}
     >
       <div className="mx-auto flex max-w-[640px] items-center gap-3 px-4 py-2.5">
