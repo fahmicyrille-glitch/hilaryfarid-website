@@ -131,7 +131,7 @@ export default function TarifsPage() {
         <Faq items={FAQ} />
       </Section>
 
-      <Cta id="cta" titre="Prendre rendez-vous" texte="Réservez directement votre consultation sur Doctolib à Sèvres ou Paris 15." bouton="Réserver sur Doctolib" />
+      <Cta id="cta" titre="Prendre rendez-vous" texte="Réservez directement votre consultation sur Doctolib à Sèvres ou Paris 15." bouton="Prendre RDV sur Doctolib" />
     </>
   );
 }

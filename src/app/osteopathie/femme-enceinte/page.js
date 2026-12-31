@@ -34,7 +34,7 @@ const FAQ = [
 ];
 
 const MOTIFS = [
-  ["Lombalgies & sciatique gravidique", "Douleurs lombaires, sciatique, névralgie crurales… liées aux tensions sacro-iliaques et au déplacement du centre de gravité. L'ostéopathie libère ces structures en toute sécurité."],
+  ["Lombalgies & sciatique gravidique", "Douleurs lombaires, sciatique, névralgie crurale… liées aux tensions sacro-iliaques et au déplacement du centre de gravité. L'ostéopathie libère ces structures en toute sécurité."],
   ["Douleurs du bassin & pubis", "Symphyse pubienne douloureuse, diastasis de la symphyse, instabilité pelvienne. Travail spécifique sur les ligaments et l'équilibre du bassin."],
   ["Nausées & inconfort digestif", "Au 1er trimestre, les tensions diaphragmatiques et viscérales peuvent aggraver les nausées. L'ostéopathie viscérale douce peut améliorer significativement le confort."],
   ["Gêne respiratoire", "Au 3ème trimestre, l'utérus comprime le diaphragme. Des techniques de libération diaphragmatique améliorent l'amplitude respiratoire et le confort."],
@@ -109,7 +109,7 @@ export default function FemmeEnceintePage() {
         pied="Cabinets à Paris 15 (75015) et Sèvres (92310)"
       >
         <RatingLine point prix={euros(P15.adult, "fr")} />
-        <BookButton>Prendre RDV</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
         <TextLink href="/tarifs">Voir les tarifs</TextLink>
       </Hero>
 
@@ -127,7 +127,7 @@ export default function FemmeEnceintePage() {
           "Optimisation de la posture pour l'allaitement et le portage",
         ]} />
         <P>{"Idéalement 4 à 8 semaines après l'accouchement, sur accord médical."}</P>
-        <BookButton>Prendre RDV</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
       </Section>
 
       <Section ton="sable" split titre="Programme type">

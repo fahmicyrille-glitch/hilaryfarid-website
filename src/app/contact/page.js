@@ -142,7 +142,7 @@ export default function ContactPage() {
         <Faq items={FAQ} />
       </Section>
 
-      <Cta titre="Besoin d'un rendez-vous ?" texte="Je vous accueille à Sèvres et Paris 15 du lundi au samedi." bouton="Réserver sur Doctolib" />
+      <Cta titre="Besoin d'un rendez-vous ?" texte="Je vous accueille à Sèvres et Paris 15 du lundi au samedi." bouton="Prendre RDV sur Doctolib" />
     </>
   );
 }

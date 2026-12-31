@@ -99,7 +99,7 @@ export default function ContactPageEn() {
         <div className="text-[16px] lg:text-[17px]">
           <p>
             Phone:{" "}
-            <PhoneCallLink source="page_contact" className={LIEN}>+33 06 72 01 45 39</PhoneCallLink>
+            <PhoneCallLink source="page_contact" className={LIEN}>+33 6 72 01 45 39</PhoneCallLink>
           </p>
           <p>
             Email:{" "}

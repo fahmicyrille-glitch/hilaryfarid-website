@@ -152,7 +152,7 @@ export default function SevresPage() {
         <Faq items={FAQ} />
       </Section>
 
-      <Cta ton="bleu" titre="Prendre rendez-vous à Sèvres" texte={`Consultations le ${OPEN_DAYS_SEVRES_FR}.`} bouton="Réserver sur Doctolib" />
+      <Cta ton="bleu" titre="Prendre rendez-vous à Sèvres" texte={`Consultations le ${OPEN_DAYS_SEVRES_FR}.`} bouton="Prendre RDV sur Doctolib" />
     </>
   );
 }

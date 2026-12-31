@@ -125,7 +125,7 @@ export default function SportPage() {
         pied="Cabinets à Paris 15 (75015) et Sèvres (92310)"
       >
         <RatingLine point prix={euros(P15.adult, "fr")} />
-        <BookButton>Prendre RDV</BookButton>
+        <BookButton>Prendre RDV sur Doctolib</BookButton>
         <TextLink href="/tarifs">Voir les tarifs</TextLink>
       </Hero>
 

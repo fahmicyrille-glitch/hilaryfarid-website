@@ -154,7 +154,7 @@ export const articles = [
             a: "Non. Même si un traitement précoce est toujours préférable, l'ostéopathie et la frénectomie restent efficaces jusqu'à 6-12 mois, voire au-delà. Les priorités évoluent (allaitement, introduction solides, phonation) mais la prise en charge reste pertinente.",
           },
           {
-            q: "Peut-on s'en occuper si j'allaite au biberon ?",
+            q: "Peut-on s'en occuper si je donne le biberon ?",
             a: "Oui. Les difficultés liées aux freins restrictifs touchent aussi l'alimentation au biberon (fatigue pendant la tétée, prise d'air, reflux). La prise en charge est identique.",
           },
         ],

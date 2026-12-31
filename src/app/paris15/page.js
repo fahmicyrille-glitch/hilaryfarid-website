@@ -175,7 +175,7 @@ export default function Paris15Page() {
         <Faq items={FAQ} />
       </Section>
 
-      <Cta ton="bleu" titre="Prendre rendez-vous à Paris 15" texte={`Réservation en ligne sur Doctolib, 24h/24. Consultations le ${OPEN_DAYS_PARIS15_FR}.`} bouton="Réserver sur Doctolib" />
+      <Cta ton="bleu" titre="Prendre rendez-vous à Paris 15" texte={`Réservation en ligne sur Doctolib, 24h/24. Consultations le ${OPEN_DAYS_PARIS15_FR}.`} bouton="Prendre RDV sur Doctolib" />
     </>
   );
 }

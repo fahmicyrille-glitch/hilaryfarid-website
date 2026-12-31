@@ -10,8 +10,9 @@ import Image from "next/image";
  * @param after   src de l'image APRÈS
  * @param alt     description de la comparaison
  * @param aspect  ratio largeur/hauteur des images (ex: 432/1060)
+ * @param lang    langue des étiquettes : "fr" ou "en"
  */
-export default function BeforeAfterSlider({ before, after, alt, aspect = 432 / 1060 }) {
+export default function BeforeAfterSlider({ before, after, alt, aspect = 432 / 1060, lang = "fr" }) {
   const containerRef = useRef(null);
   const [pos, setPos] = useState(50); // % de la largeur révélant l'AVANT
   const draggingRef = useRef(false);
@@ -79,10 +80,10 @@ export default function BeforeAfterSlider({ before, after, alt, aspect = 432 / 1
 
       {/* Étiquettes */}
       <span className="absolute top-3 left-3 bg-black/55 text-white text-[11px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full pointer-events-none">
-        Avant
+        {lang === "en" ? "Before" : "Avant"}
       </span>
       <span className="absolute top-3 right-3 bg-white/80 text-ink text-[11px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full pointer-events-none">
-        Après
+        {lang === "en" ? "After" : "Après"}
       </span>
 
       {/* Ligne + poignée */}

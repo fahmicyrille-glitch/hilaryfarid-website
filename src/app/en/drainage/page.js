@@ -236,7 +236,7 @@ export default function DrainagePageEn() {
         <div className="grid items-start gap-8 md:grid-cols-2 md:gap-10">
           {AVANT_APRES.map((x) => (
             <figure key={x.avant} className="mx-auto w-full max-w-[380px]">
-              <BeforeAfterSlider before={x.avant} after={x.apres} alt={x.alt} aspect={x.ratio} />
+              <BeforeAfterSlider before={x.avant} after={x.apres} alt={x.alt} aspect={x.ratio} lang="en" />
               <figcaption className="mt-3 text-[15px]">{x.texte}</figcaption>
             </figure>
           ))}
